@@ -1,0 +1,113 @@
+{
+ "view": {
+  "warned": [
+   "pc",
+   "mcp",
+   "allow",
+   "ha",
+   "bots"
+  ]
+ },
+ "app": {
+  "check_updates": false,
+  "port": 8798,
+  "setup_done": true,
+  "tray": false
+ },
+ "claude": {},
+ "desktop": {
+  "on": true
+ },
+ "host": "127.0.0.1",
+ "layout": {
+  "order": [
+   "p0",
+   "p1",
+   "settings"
+  ],
+  "start": "face",
+  "system_known": true,
+  "usage_known": true
+ },
+ "pages": [
+  {
+   "buttons": [
+    {
+     "action": {
+      "keys": "playpause",
+      "type": "key"
+     },
+     "icon": "play",
+     "id": "a",
+     "label": "Play / pause"
+    },
+    {
+     "action": {
+      "keys": "nexttrack",
+      "type": "key"
+     },
+     "icon": "next",
+     "id": "b",
+     "label": "Next"
+    },
+    {
+     "action": {
+      "minutes": 5,
+      "type": "timer"
+     },
+     "icon": "timer",
+     "id": "c",
+     "label": "5 minutes"
+    },
+    {
+     "action": {
+      "keys": "ctrl+c",
+      "type": "key"
+     },
+     "icon": "clip",
+     "id": "d",
+     "label": "Copy"
+    }
+   ],
+   "title": "Media"
+  },
+  {
+   "buttons": [
+    {
+     "action": {
+      "type": "shutdown"
+     },
+     "icon": "power",
+     "id": "e",
+     "label": "Shut down"
+    }
+   ],
+   "title": "Work"
+  }
+ ],
+ "port": 8797,
+ "token": "test-token-123",
+ "voice": {
+  "stt": [
+   "/bin/bash",
+   "-c",
+   "cat /tmp/e2e/said",
+   "{wav}"
+  ],
+  "commands": true,
+  "wake_stt": [
+   "/bin/bash",
+   "-c",
+   "cat /tmp/e2e/woke",
+   "{wav}"
+  ],
+  "tts": [
+   "/tmp/e2e/tts.sh",
+   "{wav}"
+  ],
+  "speak": "voice",
+  "wake_word": true,
+  "ai_control": true,
+  "wake_phrase": "Hey Buddy"
+ }
+}

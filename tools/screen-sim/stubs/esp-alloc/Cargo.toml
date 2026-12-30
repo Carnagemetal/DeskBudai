@@ -1,0 +1,9 @@
+# Stands in for esp-alloc on the PC: "PSRAM" and internal memory are both the PC's own memory.
+[package]
+name = "esp-alloc"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+allocator-api2 = { version = "0.3", default-features = false, features = ["alloc"] }

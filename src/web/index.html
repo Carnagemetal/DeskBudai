@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeskBudai</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/fresh.css">
+</head>
+<body class="beta">
+<header>
+  <div class="logo"><img src="/icon.svg" alt=""><svg viewBox="0 0 542 78" role="img" aria-label="DeskBudai"><path d="M69.3 39.9Q69.3 50.2 64.8 58.2Q60.2 66.2 51.9 70.6Q43.5 75 32.5 75H6.2V4.8H32.5Q43.6 4.8 51.9 9.2Q60.2 13.6 64.8 21.5Q69.3 29.5 69.3 39.9ZM51.9 39.9Q51.9 30.2 46.5 24.8Q41.1 19.4 31.4 19.4H23.3V60.2H31.4Q41.1 60.2 46.5 54.9Q51.9 49.6 51.9 39.9ZM130.2 51.2H91.5Q91.9 56.4 94.9 59.1Q97.8 61.9 102.1 61.9Q108.5 61.9 111 56.5H129.2Q127.8 62 124.2 66.4Q120.5 70.8 115 73.3Q109.5 75.8 102.7 75.8Q94.5 75.8 88.1 72.3Q81.7 68.8 78.1 62.3Q74.5 55.8 74.5 47.1Q74.5 38.4 78.1 31.9Q81.6 25.4 88 21.9Q94.4 18.4 102.7 18.4Q110.8 18.4 117.1 21.8Q123.4 25.2 127 31.5Q130.5 37.8 130.5 46.2Q130.5 48.6 130.2 51.2ZM113 41.7Q113 37.3 110 34.7Q107 32.1 102.5 32.1Q98.2 32.1 95.2 34.6Q92.3 37.1 91.6 41.7ZM135.5 56.7H152.4Q152.7 59.6 155.1 61.4Q157.5 63.2 161 63.2Q164.2 63.2 166 62Q167.7 60.7 167.7 58.7Q167.7 56.3 165.2 55.1Q162.7 54 157.1 52.6Q151.1 51.2 147.1 49.6Q143.1 48.1 140.2 44.8Q137.3 41.4 137.3 35.7Q137.3 30.9 140 26.9Q142.6 23 147.8 20.7Q152.9 18.4 160 18.4Q170.5 18.4 176.6 23.6Q182.6 28.8 183.5 37.4H167.7Q167.3 34.5 165.2 32.8Q163 31.1 159.5 31.1Q156.5 31.1 154.9 32.2Q153.3 33.4 153.3 35.4Q153.3 37.8 155.9 39Q158.4 40.2 163.8 41.4Q170 43 173.9 44.5Q177.8 46.1 180.8 49.5Q183.7 53 183.8 58.8Q183.8 63.7 181.1 67.6Q178.3 71.4 173.2 73.6Q168 75.8 161.2 75.8Q153.9 75.8 148.2 73.3Q142.5 70.8 139.2 66.5Q135.9 62.1 135.5 56.7ZM227.4 75 210.4 51.6V75H193.3V1H210.4V41.9L227.3 19.2H248.4L225.2 47.2L248.6 75ZM310.1 55.9Q310.1 64.7 304 69.8Q297.8 75 286.8 75H254.1V4.8H285.7Q296.4 4.8 302.5 9.7Q308.5 14.6 308.5 23Q308.5 29.2 305.3 33.3Q302 37.4 296.6 39Q302.7 40.3 306.4 45Q310.1 49.8 310.1 55.9ZM271.2 33.2H282.4Q286.6 33.2 288.9 31.3Q291.1 29.5 291.1 25.9Q291.1 22.3 288.9 20.4Q286.6 18.5 282.4 18.5H271.2ZM292.8 53.6Q292.8 49.9 290.4 47.8Q287.9 45.7 283.6 45.7H271.2V61.2H283.8Q288.1 61.2 290.5 59.2Q292.8 57.3 292.8 53.6ZM374.1 19.2V75H357V67.4Q354.4 71.1 350 73.3Q345.5 75.6 340.1 75.6Q333.7 75.6 328.8 72.8Q323.9 69.9 321.2 64.5Q318.5 59.1 318.5 51.8V19.2H335.5V49.5Q335.5 55.1 338.4 58.2Q341.3 61.3 346.2 61.3Q351.2 61.3 354.1 58.2Q357 55.1 357 49.5V19.2ZM406.6 18.4Q412.1 18.4 416.7 20.7Q421.2 23 423.8 26.9V1H440.9V75H423.8V67Q421.4 71 417 73.4Q412.5 75.8 406.6 75.8Q399.7 75.8 394.1 72.2Q388.5 68.7 385.3 62.1Q382 55.6 382 47Q382 38.4 385.3 31.9Q388.5 25.4 394.1 21.9Q399.7 18.4 406.6 18.4ZM411.6 33.3Q406.5 33.3 403 37Q399.4 40.6 399.4 47Q399.4 53.4 403 57.1Q406.5 60.9 411.6 60.9Q416.7 60.9 420.3 57.2Q423.8 53.5 423.8 47.1Q423.8 40.7 420.3 37Q416.7 33.3 411.6 33.3Z" fill="currentColor"/><path d="M473.5 18.4Q479.4 18.4 483.9 20.8Q488.3 23.2 490.7 27.1V19.2H507.8V75H490.7V67.1Q488.2 71 483.8 73.4Q479.3 75.8 473.4 75.8Q466.6 75.8 461 72.2Q455.4 68.7 452.2 62.1Q448.9 55.6 448.9 47Q448.9 38.4 452.2 31.9Q455.4 25.4 461 21.9Q466.6 18.4 473.5 18.4ZM478.5 33.3Q473.4 33.3 469.9 37Q466.3 40.6 466.3 47Q466.3 53.4 469.9 57.1Q473.4 60.9 478.5 60.9Q483.6 60.9 487.2 57.2Q490.7 53.5 490.7 47.1Q490.7 40.7 487.2 37Q483.6 33.3 478.5 33.3ZM517.6 4.2Q517.6 0.2 520.5 -2.5Q523.3 -5.1 527.8 -5.1Q532.2 -5.1 535 -2.5Q537.9 0.2 537.9 4.2Q537.9 8.1 535 10.7Q532.2 13.4 527.8 13.4Q523.3 13.4 520.5 10.7Q517.6 8.1 517.6 4.2ZM536.3 19.2V75H519.2V19.2Z" class="ai"/></svg><span id="hdName" hidden></span></div>
+  <div class="status">
+    <span id="saved" aria-live="polite"></span>
+    <button class="chip" id="updBadge" hidden title="A new version is out">Update available</button>
+    <div class="cols">
+      <button id="conn" type="button" aria-expanded="false" aria-controls="botMenu"><small>Bot Status</small><b><span class="dot"></span><span id="connText">Connecting…</span></b></button>
+      <div><small>App</small><b id="connApp">–</b></div>
+      <div id="connBotAt"><small>Bot</small><b id="connBot">–</b></div>
+      <label id="barStudio" title="Pauses the wake word and calms the Companion while you do music or video work" hidden><small>Studio Mode</small><span class="switch"><input type="checkbox" id="barStudioOn"><span></span></span></label>
+    </div>
+    <div class="hist"><button class="ib" id="histBtn" type="button" aria-label="History" aria-expanded="false" aria-controls="histBox" title="History: what the app has done lately"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 108-8 8 8 0 00-7 4M4 4v4h4"/><path d="M12 8v4l3 2"/></svg></button>
+      <div id="histBox" role="region" aria-label="History" hidden><div class="hist-top"><b>History</b><button class="btn small" id="histClear" type="button">Clear</button></div><div id="histList"></div></div></div>
+    <button class="ib" id="disconnect" type="button" aria-label="Disconnect" title="Disconnect: stop the bridge. The bot shows it's offline until you open DeskBudai again."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v8M7 7a7 7 0 1010 0"/></svg></button>
+    <div class="whobox"><button id="whoBtn" type="button" aria-expanded="false" aria-controls="whoMenu" title="Who is using DeskBudai" hidden></button><div id="whoMenu" role="region" aria-label="Profiles" hidden></div></div>
+  </div>
+</header>
+<div class="banner" id="down" role="alert">Lost the bridge. It starts again by itself within a few seconds and this window reconnects. If this stays, open DeskBudai from the desktop shortcut.</div>
+<div class="wrap">
+  <nav aria-label="Sections">
+    <button class="b-only" data-s="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Home</button>
+    <button class="b-only" data-s="overview">Overview</button>
+    <button class="b-only" data-s="bots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="14" rx="5"/><path d="M9.5 10v3.5M14.5 10v3.5"/></svg>Bots</button>
+    <button class="b-only" data-s="companion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8.5 21h7M12 17v4"/><rect x="8" y="8" width="2.6" height="5" rx="1.3"/><rect x="13.4" y="8" width="2.6" height="5" rx="1.3"/></svg>Windows Companion</button>
+    <button class="b-only" data-s="links">Linked Screens</button>
+    <button class="b-only" data-s="taskgroups">Task Groups</button>
+    <button class="b-only" data-s="intercom">Intercom</button>
+    <button class="b-only" data-s="connect">Connectivity</button>
+    <button class="b-only" data-s="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 9a4 4 0 010 6M19 6.5a7.5 7.5 0 010 11"/></svg>Sound</button>
+    <button class="b-only" data-s="aiusage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"/><path d="M4 21h16"/></svg>AI and usage</button>
+    <button class="b-only" data-s="pb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Pages and buttons</button>
+    <button data-s="integrations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/><path d="M10.5 7h4a2.5 2.5 0 012.5 2.5v4M13.5 17h-4A2.5 2.5 0 017 14.5v-4"/></svg>Integrations</button>
+    <button class="b-only" data-s="routines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h10M4 18h7M17 14l4 3-4 3z"/></svg>Routines</button>
+    <button class="b-only" data-s="nfc">NFC Tags</button>
+    <button class="b-only" data-s="organiser">Organiser</button>
+    <div class="sp"></div>
+    <button type="button" id="navListen" hidden><i></i><span></span></button>
+    <button class="b-only" data-s="device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 17h6"/></svg>Settings and updates</button>
+  </nav>
+  <div class="divider" data-pane="nav" role="separator" aria-orientation="vertical" aria-label="Resize the sections list" tabindex="0" title="Drag to resize, double-click to reset"></div>
+
+  <main>
+    <!-- PAGES -->
+    <section id="s-pages" hidden>
+      <h1>Pages</h1>
+      <p class="lead">Drag to change the order you swipe through them. Switch a page off to hide it. The face always comes first.</p>
+      <div class="card">
+        <label class="field" style="margin:0"><span class="l">Page open on start up</span>
+          <select id="startPage" style="max-width:260px"></select></label>
+      </div>
+    </section>
+
+    <!-- BUTTONS -->
+    <section id="s-buttons" hidden>
+      <h1>Buttons</h1>
+      <p class="lead">Pick a page, then a place on it. Choose a ready-made button for it, or make your own. Drag buttons to swap their places. Each page holds six.</p>
+      <div class="chips" id="btnPages" role="group" aria-label="Button pages"></div>
+      <div class="crumb" id="btnCrumb" hidden><button class="btn small" id="crumbBack">‹ Back</button><span id="crumbWhere"></span>
+        <span class="hint">On the bot, Back is the first button in a folder.</span></div>
+      <div class="grid" id="slots"></div>
+      <div class="card" id="library">
+        <h2>Ready-made buttons</h2>
+        <p class="hint">Click one to put it on the selected place, or drag it onto any place. You can change it afterwards.</p>
+        <div class="libbar"><input type="search" id="libFind" placeholder="Find a button, for example volume or translate" aria-label="Find a ready-made button"></div>
+        <div class="chips" id="libCats" role="group" aria-label="Kinds of button"></div>
+        <div class="tiles" id="libTiles"></div>
+        <div class="libdone" id="libDone" hidden role="status"><span id="libDoneText"></span> <button class="btn small" id="libUndo">Undo</button></div>
+      </div>
+      <div class="card" id="pageApps">
+        <h2>Show this page for an app</h2>
+        <p class="hint">When one of these apps is in front on the PC, the bot switches to this page, and back again when you leave it.</p>
+        <div class="chips" id="paList"></div>
+        <div class="pa-add">
+          <select id="paPick" aria-label="Add an app"><option value="">Add an app…</option></select>
+          <input type="text" id="paExe" placeholder="or a program name, like spotify.exe" aria-label="Program name">
+          <button class="btn small" id="paAdd">Add</button>
+        </div>
+        <div class="line" style="border-top:0;padding:10px 0 0">
+          <div class="what"><b>Follow the app in front</b><small>Turn off to stop pages switching by themselves (for every page).</small></div>
+          <label class="switch"><input type="checkbox" id="followApps" aria-label="Follow the app in front"><span></span></label>
+        </div>
+      </div>
+      <div class="card" id="edEmpty" hidden>
+        <h2 id="edEmptyTitle">Empty place</h2>
+        <p class="hint">Choose a ready-made button, or make your own.</p>
+        <div class="toolbar"><button class="btn small" id="edMake">Make my own</button></div>
+      </div>
+      <div class="card" id="editor" hidden>
+        <h2 id="edTitle">Button</h2>
+        <p class="hint" id="edHint"></p>
+        <label class="field"><span class="l">Label</span><input type="text" id="edLabel" maxlength="40"></label>
+        <div class="field" style="margin-bottom:6px"><span class="l" style="color:var(--text);font-weight:500;font-size:13px">Icon</span></div>
+        <div class="icons" id="edIcons" role="group" aria-label="Icon"></div>
+        <label class="field"><span class="l">When pressed</span>
+          <select id="edType">
+            <option value="key">Press keys on the PC</option>
+            <option value="launch">Open an app, file or web page</option>
+            <option value="volume">Change the PC's volume</option>
+            <option value="claude">Ask the AI (answer on the bot)</option>
+            <option value="ai_clip">Ask the AI about copied text (answer to the clipboard)</option>
+            <option value="screen_ask">Ask the AI about the screen</option>
+            <option value="next_ai">Switch to the next AI</option>
+            <option value="timer">Start a timer on the bot</option>
+            <option value="mic_mute">Microphone off or on</option>
+            <option value="studio">Studio mode on or off</option>
+            <option value="screens_off">Turn the screens off</option>
+            <option value="shell">Run a program</option>
+            <option value="app">Open an app</option>
+            <option value="spotify">Spotify (connected)</option>
+            <option value="discord">Discord (connected)</option>
+            <option value="teams">Teams meeting control</option>
+            <option value="home_assistant">Home Assistant</option>
+            <option value="github">GitHub</option>
+            <option value="tailscale">Tailscale</option>
+            <option value="obs">OBS Studio</option>
+            <option value="truenas">TrueNAS</option>
+            <option value="day">Daily Planner and weather</option><option value="celebrate">Celebrate</option>
+            <option value="focus">Focus session</option>
+            <option value="folder">Folder of more buttons</option>
+            <option value="lock">Lock the PC</option>
+            <option value="reset_chat">Start a new chat with Claude</option>
+            <option value="restart">Restart the PC</option>
+            <option value="shutdown">Shut down the PC</option>
+          </select></label>
+        <div id="edFields"></div>
+        <div class="line" style="border-top:0;padding-top:0">
+          <div class="what"><b>Ask for a second tap</b><small>For buttons you don't want to press by accident. Restart and shut down always ask.</small></div>
+          <label class="switch"><input type="checkbox" id="edConfirm" aria-label="Ask for a second tap"><span></span></label>
+        </div>
+        <div class="err" id="edErr" role="alert"></div>
+        <div class="toolbar"><button class="btn danger small" id="edDelete">Delete button</button></div>
+      </div>
+    </section>
+
+    <!-- FACE -->
+    <section id="s-face" hidden>
+      <h1>Face</h1>
+      <p class="lead">Changes show on the bot straight away.</p>
+      <div class="note" id="faceOff" hidden>Connect the bot to change its face.</div>
+      <div class="card">
+        <h2>Style</h2><p class="hint">How the eyes look and move.</p>
+        <div class="styles" id="styles"></div>
+      </div>
+      <div class="card">
+        <h2>Eye colour</h2><p class="hint">The first one keeps the style's own colour.</p>
+        <div class="swatches" id="swatches"></div>
+      </div>
+    </section>
+
+    <!-- DISPLAY -->
+    <section id="s-display" hidden>
+      <h1>Display</h1>
+      <p class="lead">Brightness and when the screen sleeps.</p>
+      <div class="note" id="dispOff" hidden>Connect the bot to change its display.</div>
+      <div class="card">
+        <div class="line"><div class="what"><b>Brightness</b></div>
+          <input type="range" id="bright" min="6" max="100" step="1" aria-label="Brightness"><span class="val" id="brightV"></span></div>
+        <div class="line"><div class="what"><b>Turn the screen off after</b><small>A touch, a button, the wake word, a reply or Claude Code needing you turns it back on.</small></div>
+          <select id="screenOff" aria-label="Turn the screen off after">
+            <option value="0">Never</option><option value="1">1 minute</option><option value="2">2 minutes</option><option value="5">5 minutes</option>
+            <option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option>
+          </select></div>
+        <div class="line"><div class="what"><b>Sleep with the PC</b><small>When nobody has used this PC's keyboard or mouse for a while, the screen dims and goes off after a minute. It wakes as soon as you're back.</small></div>
+          <label class="switch"><input type="checkbox" id="pcSleep" aria-label="Sleep with the PC"><span></span></label>
+          <select id="pcAway" aria-label="Away after">
+            <option value="2">after 2 minutes</option><option value="5">after 5 minutes</option><option value="10">after 10 minutes</option><option value="15">after 15 minutes</option><option value="30">after 30 minutes</option>
+          </select></div>
+        <div class="line"><div class="what"><b>Motion reactions</b><small>The face reacts when the bot is picked up, knocked or shaken, and the screen wakes. Off keeps it still.</small></div>
+          <label class="switch"><input type="checkbox" id="motion" aria-label="Motion reactions"><span></span></label></div>
+        <div id="tapBox">
+          <div class="line"><div class="what"><b>Tap gestures</b><small>Tap the bot's body twice or three times, not its screen. <span id="tapSeen"></span></small></div>
+            <label class="switch"><input type="checkbox" id="tapOn" aria-label="Tap gestures"><span></span></label></div>
+          <div class="line"><div class="what"><b>Double tap</b><small id="tapWhy_double"></small></div><select id="tap_double" aria-label="Double tap"></select></div>
+          <div class="line"><div class="what"><b>Triple tap</b><small id="tapWhy_triple"></small></div><select id="tap_triple" aria-label="Triple tap"></select></div>
+          <div class="line"><div class="what"><b>How firm</b><small>Go firmer if knocking the desk sets it off, or lighter if your taps are missed.</small></div>
+            <select id="tapFirm" aria-label="How firm a tap has to be"><option value="1">Light</option><option value="2">Normal</option><option value="3">Firm</option></select></div>
+          <div class="line"><div class="what"><b>Hold the screen</b><small>On any page except the face, where a hold always means talk. Hold for just over half a second. <span id="tapWhy_hold"></span></small></div><select id="tap_hold" aria-label="Hold the screen"></select></div>
+        </div>
+        <div id="apTapTest" class="taptest">
+          <div class="tt-head"><b>Live Tap Test</b><button class="btn" id="ttGo" type="button">Start Test</button></div>
+          <p>This is a live test, so you can fine-tune the taps to your preference. Tap the bot, then knock the desk, and change How Firm until only your taps go past the line. Nothing you tap sets anything off while the test is on, and it stops by itself after two minutes.</p>
+          <div class="tt-bar" role="img" aria-label="How hard the last knock was"><i id="ttFill"></i><span data-f="1">Light</span><span data-f="2">Normal</span><span data-f="3">Firm</span></div>
+          <div id="ttList" aria-live="polite"></div>
+        </div>
+        <div id="idleBox">
+          <p class="hint" style="margin-top:0">What the bot and the Windows Companion do by themselves when nothing's going on. On its battery the bot does none of these.</p>
+          <div class="line"><div class="what"><b>How often</b><small id="idEveryV"></small></div>
+            <input type="range" id="idEvery" min="0" max="10" step="1" aria-label="How often"></div>
+          <div class="line"><div class="what"><b>How many at a time</b><small id="idManyV"></small></div>
+            <input type="range" id="idMany" min="1" max="4" step="1" aria-label="How many at a time"></div>
+          <div class="line"><div class="what"><b>How Fast</b><small id="idPaceV"></small></div>
+            <input type="range" id="idPace" min="50" max="200" step="10" aria-label="How fast the idle animations go"></div>
+          <h3 class="idh">Which ones</h3>
+          <div class="idg" id="idFace"></div>
+          <h3 class="idh">Games, on the Windows Companion only</h3>
+          <div class="line"><div class="what"><b>How often it plays</b><small id="idPlayV"></small></div>
+            <input type="range" id="idPlay" min="0" max="7" step="1" aria-label="How often it plays"></div>
+          <div class="idg" id="idGames"></div>
+          <button class="btn small" id="idUsual" style="margin-top:12px">Reset</button>
+        </div>
+        <div id="partyBox">
+          <div class="line"><div class="what"><b>Celebrate with confetti</b><small>The eyes tremble with excitement and burst up, and confetti pops out of the top, on the bot and the Windows Companion.</small></div>
+            <label class="switch"><input type="checkbox" id="ptOn" aria-label="Celebrate with confetti"><span></span></label></div>
+          <div id="ptKinds"></div>
+          <div class="line"><div class="what"><b>Update animation</b><small>What the bot does while an update comes in, and once it's there. Level Up collects experience, Evolution hatches from an egg, and Power Up goes up in a blaze. Choose one, or Random to let the bot pick.</small></div>
+            <div class="toolbar" style="flex:none"><select id="upStyle" aria-label="Update animation"><option value="surprise">Random</option><option value="level">Level Up</option><option value="evolve">Evolution</option><option value="power">Power Up</option></select>
+              <button class="btn small" id="upTry">Try It</button></div></div>
+          <div class="line"><div class="what"><b>Update sounds</b><small>The sound effects that go with the update animation, on the bot and on the Windows Companion when the app updates.</small></div>
+            <label class="switch"><input type="checkbox" id="upSound" aria-label="Update sounds"><span></span></label></div>
+          <h3 class="sub">Which calendar events are special</h3>
+          <label class="field"><span class="l">Any with one of these words</span><input type="text" id="ptWords" maxlength="400" style="width:100%;max-width:560px" spellcheck="false"></label>
+          <p class="hint" id="ptEvHint" style="margin:10px 0 8px"></p>
+          <div class="chips" id="ptEvents" role="group" aria-label="Coming up"></div>
+          <p class="hint" style="margin:10px 0 0">Birthdays of your own, and calendars to celebrate as a whole, are on the <button class="link" id="ptOpenCal">Calendar</button> tab. A button can celebrate too: look for Celebrate in the button library.</p>
+          <p id="ptMsg" style="font-size:13px;margin:8px 0 0" role="status"></p>
+        </div>
+        <p class="hint" style="margin:10px 0 0">On a battery the screen is a little dimmer and goes off 30 seconds after you last used the bot. While it's off it doesn't listen for its name: touch it or pick it up to wake it. It warns you at 20%, 10% and 5%.</p>
+        <p class="hint" style="margin:8px 0 0">The screen dims 20 seconds before it goes off.</p>
+      </div>
+    </section>
+
+    <!-- SOUND -->
+    <section id="s-sound" hidden>
+      <h1>Voice and sound</h1>
+      <p class="lead">The bot's speaker, the wake word, and how the AI's answers are read out.</p>
+      <div class="note" id="sndOff" hidden>Connect the bot to change its sound settings.</div>
+      <div class="card">
+        <div class="line"><div class="what"><b>Volume</b><small>The side buttons change it too.</small></div>
+          <input type="range" id="vol" min="0" max="100" step="1" aria-label="Volume"><span class="val" id="volV"></span></div>
+        <div class="line"><div class="what"><b>Sound cues</b><small>The beeps when it starts listening, sends, or hits an error.</small></div>
+          <label class="switch"><input type="checkbox" id="cues" aria-label="Sound cues"><span></span></label></div>
+        <div class="line"><div class="what"><b id="wakeName">Wake word</b><small id="wakeHint">Holding the face to talk works either way.</small></div>
+          <label class="switch"><input type="checkbox" id="wake" aria-label="Hey Desk bot wake word"><span></span></label></div>
+        <div class="line"><div class="what"><b>Voice commands</b><small>Say things like "set a 10 minute timer", "volume down", "next song", "like this song", "open Spotify", "close Spotify", "play Portal 2" (your Steam games, by name), "turn on the desk lamp", "switch to ChatGPT" or "press Focus", and the PC does them straight away. With more than one bot, add a room or a bot's name to do it there, from any bot or the Companion: "set a timer in the kitchen", "turn Pebble down", "stop the bedroom timer", "restart the kitchen bot". Anything else goes to the AI. Buttons that ask for a second tap are never pressed by voice. Notes, lists, reminders, alarms and your calendar stay on this PC even when this is off.</small></div>
+          <label class="switch"><input type="checkbox" id="vcmd" aria-label="Voice commands"><span></span></label></div>
+        <div class="line"><div class="what"><b>Silent Volume and Media Commands</b><small>"Volume down", "pause", "next song" and the like are just done, with a short note on screen: nothing is said, and it doesn't listen for more. Opening apps is always quiet.</small></div>
+          <label class="switch"><input type="checkbox" id="vquiet" aria-label="Silent volume and media commands"><span></span></label></div>
+        <div class="line"><div class="what"><b>The AI can control the bot and PC</b><small>Ask in your own words: “make the screen dimmer”, “show my stats”, “turn the volume down and start a tea timer”. It only acts when you ask, and never presses buttons that ask for a second tap.</small></div>
+          <label class="switch"><input type="checkbox" id="aictl" aria-label="The AI can control the bot and PC"><span></span></label></div>
+      </div>
+      <div class="card">
+        <div class="line"><div class="what"><b>Read answers aloud</b></div>
+          <select id="speak" aria-label="Read answers aloud">
+            <option value="voice">Answers to spoken questions</option>
+            <option value="all">Every answer (buttons and typing too)</option>
+            <option value="off">Never</option>
+          </select></div>
+        <div class="line"><div class="what"><b>Voice</b><small id="voiceHint">Piper voices in your voices folder.</small></div>
+          <select id="voice" aria-label="Voice" style="max-width:300px"></select><button class="btn small b-only" id="moreVoices">More voices…</button></div>
+        <div class="line"><div class="what"><b>Speaking pace</b><small>How fast the bot talks. Try it below after changing it.</small></div>
+          <span class="toolbar"><span class="hint" style="margin:0">Faster</span>
+          <input type="range" id="pace" min="0.5" max="1.6" step="0.02" aria-label="Speaking pace">
+          <span class="hint" style="margin:0">Slower</span><b id="paceV" style="font-size:13px;min-width:90px"></b></span></div>
+        <div class="line"><div class="what"><b>Where sounds play</b><small>Spoken answers, the listening and follow-up sounds, and beeps and alerts. On the PC, the bot's face still talks along and its mics stay muted while a sound plays.</small></div>
+          <select id="outWhere" aria-label="Where sounds play">
+            <option value="bot">All on the bot</option>
+            <option value="pc">All on the PC's speakers</option>
+            <option value="mixed">Mixed: choose for each</option>
+          </select></div>
+        <div id="mixRows">
+          <div class="line"><div class="what"><b>Spoken answers</b></div><select class="mixSel" data-k="speech" aria-label="Spoken answers play on"></select></div>
+          <div class="line"><div class="what"><b>Listening and follow-up sounds</b></div><select class="mixSel" data-k="listen" aria-label="Listening sounds play on"></select></div>
+          <div class="line"><div class="what"><b>Beeps and alerts</b><small>Sent, errors, hello and goodbye, timers.</small></div><select class="mixSel" data-k="alerts" aria-label="Beeps and alerts play on"></select></div>
+        </div>
+        <div class="line"><div class="what"><b>Other languages in a native voice</b><small id="langHint">Foreign words and phrases in an answer are spoken by a voice for that language, when you've added one under Voice.</small></div>
+          <label class="switch"><input type="checkbox" id="langs" aria-label="Other languages in a native voice"><span></span></label></div>
+        <div class="line"><div class="what"><b>Try it</b></div>
+          <input type="text" id="sayText" value="Hello, I'm DeskBudai. How can I help?" style="width:240px" aria-label="Text to say">
+          <button class="btn small" id="sayBtn">Say it</button></div>
+        <div class="err" id="sndErr" role="alert"></div>
+      </div>
+      <div class="card">
+        <h2>Voices</h2>
+        <p class="hint">Piper voices live in one folder: <b id="vDir"></b></p>
+        <div class="note" id="vMigrate" hidden><span>Some voices are still in the Piper program folder.</span>
+          <button class="btn small" id="vMigrateBtn" style="margin-left:8px">Move them to the voices folder</button></div>
+        <p style="margin:0 0 12px;font-size:13px">Listen to every voice first on the <a href="https://rhasspy.github.io/piper-samples/" target="_blank" rel="noopener">Piper voice samples page</a>. All the voice files are also on <a href="https://huggingface.co/rhasspy/piper-voices/tree/main" target="_blank" rel="noopener">Hugging Face (rhasspy/piper-voices)</a>, but the list below downloads a voice and its .json for you.</p>
+        <div class="toolbar" style="margin-bottom:10px">
+          <input type="text" id="vSearch" placeholder="Search voices" style="width:200px" aria-label="Search voices">
+          <select id="vLang" aria-label="Language" style="max-width:240px"></select>
+          <select id="vQual" aria-label="Quality"><option value="">Any quality</option><option value="x_low">Extra low</option><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+          <button class="btn small" id="vLoad">Show voices</button>
+        </div>
+        <p class="hint" style="margin:0 0 8px">Medium is the best fit for the bot: clear, and quick to make. High sounds a little better but is slower and bigger.</p>
+        <div class="rows" id="vList"></div>
+        <div class="err" id="vErr" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- AI -->
+    <section id="s-ai" hidden>
+      <h1>AI</h1>
+      <p class="lead">Choose which AI answers the bot, how it signs in, and which model it uses.</p>
+      <div class="card" id="aiConnect">
+        <h2 id="aiConnTitle">Connect</h2>
+        <div class="chips" id="aiWays" role="group" aria-label="How to connect"></div>
+        <button class="btn small" id="aiStepsBtn" type="button" hidden>Show Steps</button>
+        <ol class="aisteps" id="aiSteps"></ol>
+        <div id="aiCli">
+          <div class="line" style="border-top:0"><div class="what"><b id="aiCliName"></b><small id="aiCliState">Checking…</small></div>
+            <span class="toolbar"><button class="btn small" id="aiCheck">Check again</button>
+            <button class="btn primary small" id="aiSignin">Sign in…</button>
+            <button class="btn small ai-test">Test connection</button></span></div>
+        </div>
+        <div id="aiApi" hidden>
+          <label class="field"><span class="l">API key</span>
+            <input type="password" id="aiKey" autocomplete="off" spellcheck="false" placeholder="Paste the key"></label>
+          <div class="toolbar"><button class="btn primary small" id="aiKeySave">Save key</button><button class="btn small ai-test">Test connection</button><button class="btn small danger" id="aiKeyDel">Remove key</button>
+            <span class="tag" id="aiKeyHint" style="color:var(--muted);font-size:13px"></span></div>
+        </div>
+        <div id="aiNote" aria-live="polite"></div>
+        <div class="err" id="aiErr" role="alert"></div>
+        <p class="hint" id="aiConnHint" style="margin:10px 0 0"></p>
+      </div>
+      <div class="card">
+        <h2>Model and effort</h2><p class="hint">More effort thinks longer: better answers to hard questions, slower replies, more usage. For the quickest replies, use Haiku, or Sonnet with effort on Automatic.</p>
+        <div class="chips" id="aiWhose" role="group" aria-label="Whose model and effort" hidden></div>
+        <div class="line" style="border-top:0"><div class="what"><b>Model</b><small id="aiModelHint"></small></div>
+          <span class="toolbar"><select id="aiPick" aria-label="Model" style="width:240px"></select>
+          <input type="text" id="aiModel" spellcheck="false" style="width:240px" aria-label="The model's name" placeholder="Model name" hidden></span>
+          <button class="btn small" id="aiModelsBtn">Get list</button></div>
+        <div class="line"><div class="what"><b>Effort</b></div>
+          <select id="aiEffort" aria-label="Effort"></select></div>
+        <div class="line" id="aiReadyLine"><div class="what"><b>Keep Claude ready</b><small>Answers start sooner, because Claude Code is open and waiting. It uses some memory while you're using the bot, and closes after 20 minutes without a question.</small></div>
+          <label class="switch"><input type="checkbox" id="aiReady" aria-label="Keep Claude ready"><span></span></label></div>
+        <div class="line"><div class="what"><b>Try it</b><small>Asks a short question, outside the bot's conversation.</small></div>
+          <button class="btn" id="aiTest">Ask a test question</button></div>
+        <div id="aiTestOut" style="font-size:13px;margin-top:6px" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Wake word</h2>
+        <p class="hint">What you say to wake the bot.</p>
+        <div class="line" style="border-top:0"><div class="what"><b>Wake word</b><small>Two or three words work best: a name plus "Hey" or "OK". Short, common words wake it by mistake.</small></div>
+          <input type="text" id="wkPhrase" maxlength="32" style="width:200px" aria-label="Wake word" spellcheck="false">
+          <button class="btn small" id="wkSave">Save</button></div>
+        <div class="err" id="wkErr" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- SETUP -->
+    <!-- INTEGRATIONS -->
+    <section id="s-taskgroups" hidden>
+      <h1>Task Groups</h1>
+      <p class="lead">Put Companions and bots together for a job, give the group a name, and call it up when you need it.</p>
+      <p class="note" id="tgSay" role="status" hidden></p>
+      <div id="tgBody"></div>
+    </section>
+
+    <section id="s-routines" hidden>
+      <h1>Routines</h1>
+      <p class="lead">One phrase, several actions.</p>
+      <p class="note" id="rtSay" role="status" hidden></p>
+      <div id="rtBody"></div>
+    </section>
+
+    <section id="s-nfc" hidden>
+      <h1>NFC Tags</h1>
+      <p class="lead">Put a tag on a reader on this PC and DeskBudai does what you chose for it.</p>
+      <p class="note" id="nfcSay" role="status" hidden></p>
+      <div id="nfcMine">
+        <div class="nfc-bar" id="nfcBar"></div>
+        <div id="nfcTiles"></div>
+        <div class="card" id="nfcNames" hidden></div>
+      </div>
+      <div id="nfcRw" hidden>
+        <div class="card">
+          <div class="line"><div class="what"><b>Reader</b><small id="nfcReader"></small></div>
+            <label class="switch"><input type="checkbox" id="nfcOn" aria-label="Use an NFC reader"><span></span></label></div>
+          <div class="line" id="nfcPortLine" hidden><div class="what"><b>Port</b><small>Where the reader is plugged in.</small></div><select id="nfcPort" aria-label="The reader's port"></select></div>
+        </div>
+        <div id="nfcCard"></div>
+      </div>
+      <div class="card nfc-risk"><b>Use At Your Own Risk</b><br><small>Anyone who can get to a tag or the reader can move it and activate that tag. Give tags only actions you would be happy for anyone near them to run. DeskBudai comes as it is, with no warranty.</small></div>
+    </section>
+
+    <section id="s-calendar" hidden>
+      <h1>Calendar</h1>
+      <p class="lead">Everything from your linked calendars, with events, alarms and reminders of your own.</p>
+      <div class="card" id="calCard">
+        <div class="cal-bar"><h2 id="calTitle" aria-live="polite"></h2><div class="toolbar"><button class="btn small" id="calPrev" aria-label="The month before">‹</button><button class="btn small" id="calToday">Today</button><button class="btn small" id="calNext" aria-label="The month after">›</button><button class="btn primary small" id="calAdd">Add</button></div></div>
+        <div id="calForm" hidden>
+          <h3 id="cfHead"></h3>
+          <div class="seg" id="cfKind" role="group" aria-label="What to add"><button data-k="event">Event</button><button data-k="alarm">Alarm</button><button data-k="reminder">Reminder</button></div>
+          <label class="field"><span class="l">What it is</span><input type="text" id="cfTitle" maxlength="120" style="width:100%;max-width:440px"></label>
+          <div class="cal-when">
+            <label class="field"><span class="l" id="cfDateL">Starts</span><span class="toolbar"><input type="date" id="cfDate" aria-label="Date"><input type="time" id="cfFrom" aria-label="Time"></span></label>
+            <label class="field" id="cfEnd"><span class="l">Ends</span><span class="toolbar"><input type="date" id="cfLast" aria-label="The day it ends"><input type="time" id="cfTo" aria-label="The time it ends"></span></label>
+            <label class="field" id="cfRepeatAt"><span class="l">Repeats</span><select id="cfRepeat"></select></label>
+            <div class="field" id="cfBotsAt" hidden><span class="l">Which bots</span><div id="cfBots"></div></div>
+            <label class="field" id="cfBeforeAt"><span class="l">Tell me</span><select id="cfBefore"><option value="">Don't</option><option value="0">At the start</option><option value="5">5 minutes before</option><option value="10">10 minutes before</option><option value="15">15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="1440">1 day before</option><option value="10080">1 week before</option></select></label>
+          </div>
+          <div class="cal-ticks"><label id="cfAllAt"><input type="checkbox" id="cfAll"> All day</label><label id="cfPartyAt"><input type="checkbox" id="cfParty"> Celebrate it with confetti</label></div>
+          <p class="hint" id="cfHint"></p>
+          <div class="toolbar"><button class="btn primary" id="cfSave">Save</button><button class="btn" id="cfCancel">Cancel</button><button class="btn danger" id="cfSkip" hidden></button><button class="btn danger" id="cfGone" hidden>Remove</button><span id="cfMsg" style="font-size:14px" role="status"></span></div>
+        </div>
+        <p id="calMsg" style="font-size:14px;margin:0" role="status"></p>
+        <div class="cal-two"><div><div id="calGrid" role="group" aria-label="The month"></div><div class="chips" id="calLegend" role="group" aria-label="What to show"></div></div>
+          <div id="calSide"><h3 id="calDay"></h3><div id="calList"></div></div></div>
+      </div>
+      <div class="card" id="calPlan">
+        <div class="chips" id="plWhen" role="group" aria-label="Show the plan for"><button type="button" class="chip" data-v="0">Today</button><button type="button" class="chip" data-v="1">Tomorrow</button><button type="button" class="chip" data-v="2">This Week</button></div>
+        <div class="cal-bar"><h2 id="plTitle"></h2><div class="toolbar"><button class="btn small" id="plAdd">Add to Today</button></div></div>
+        <div class="pl-stats" id="plStats"></div>
+        <div id="plList"></div>
+        <div class="toolbar" id="plNew" style="margin-top:12px"><input type="text" id="plWhat" maxlength="120" style="flex:1;min-width:180px" placeholder="add a task for today" aria-label="Add a task for today"><button class="btn small" id="plSave">Add</button></div>
+        <p class="hint" id="plMsg" style="margin:8px 0 0" role="status"></p>
+      </div>
+      <div id="orgMore"></div>
+      <details class="integ" id="inDay">
+        <summary><b>Daily Planner Settings</b><span class="pill" id="dyState"></span><span class="sum-hint">a page on the bot, and spoken reminders</span></summary>
+        <div class="integ-body">
+        <p class="hint">What's next in your calendar, the weather and your reminders: on a page of the bot, in the Morning Briefing, and when you ask ("what's my day like?").</p>
+        <div class="line" style="border-top:0;padding-top:0"><div class="what"><b>Show the Daily Planner page on the bot</b><small>It comes straight after the face, one swipe away.</small></div>
+          <label class="switch"><input type="checkbox" id="dyPage" aria-label="Show the Daily Planner page on the bot"><span></span></label></div>
+        <p class="hint" id="dyEvents" style="margin:0 0 8px"></p>
+        <div class="toolbar"><button class="btn small" id="dyOpenCal">Open the calendar</button><span class="hint" style="margin:0">Linked calendars, events, alarms, reminders and special days are there.</span></div>
+        <div class="line"><div class="what"><b>Say reminders out loud</b><small>When they're due. It stays quiet in Studio mode and in Quiet Hours.</small></div>
+          <label class="switch"><input type="checkbox" id="dySay" aria-label="Say reminders out loud"><span></span></label></div>
+        <div class="toolbar" style="margin-top:8px"><button class="btn" id="dyBrief">Morning Briefing</button><span class="hint" style="margin:0">What you're told in the morning is chosen there.</span></div>
+        </div>
+      </details>
+      <details class="integ" id="inFocus">
+        <summary><b>Focus timer</b><span class="pill" id="fcState"></span><span class="sum-hint">work and break sessions</span></summary>
+        <div class="integ-body">
+        <p class="hint">Work, a short break, and work again, with a longer break after a few rounds. A ring round the bot's face runs down with the time left. Say "start a focus session", "focus for 45 minutes", "pause focus", "skip the break", "how long left on focus" or "stop focus".</p>
+        <p id="fcTime" style="font-size:34px;font-weight:600;margin:0" hidden></p><p class="hint" id="fcPart" hidden></p>
+        <div class="toolbar" style="gap:14px;align-items:flex-end"><label class="field" style="margin:0"><span class="l">Work (minutes)</span><input type="number" id="fcWork" min="1" max="180" style="width:90px"></label><label class="field" style="margin:0"><span class="l">Break (minutes)</span><input type="number" id="fcRest" min="1" max="60" style="width:90px"></label><label class="field" style="margin:0"><span class="l">Long break (minutes)</span><input type="number" id="fcLong" min="1" max="120" style="width:90px"></label><label class="field" style="margin:0"><span class="l">Rounds before it</span><input type="number" id="fcRounds" min="1" max="12" style="width:90px"></label></div>
+        <div class="toolbar" style="margin-top:14px"><button class="btn primary" id="fcGo">Start a Session</button><button class="btn" id="fcPause" hidden>Pause</button><button class="btn" id="fcSkip" hidden>Skip</button></div>
+        <div class="line"><div class="what"><b>Keep quiet while I work</b><small>Holds messages and stops sounds until the break.</small></div>
+          <label class="switch"><input type="checkbox" id="fcQuiet" aria-label="Keep quiet while I work"><span></span></label></div>
+        <div class="line"><div class="what"><b>Let alarms through</b><small>Alarms and events about to start still show and sound while you work. Everything else waits, except urgent messages on Intercom if you let them break through.</small></div>
+          <label class="switch"><input type="checkbox" id="fcAlarms" aria-label="Let alarms through"><span></span></label></div>
+        </div>
+      </details>
+      <details class="integ" id="inMeeting">
+        <summary><b>Meeting Mode</b><span class="pill" id="mtState"></span><span class="sum-hint">quiet while you're on a call</span></summary>
+        <div class="integ-body">
+        <p class="hint">The bot shows an "In A Meeting" sign. No beeps, voice, celebrations or idle tricks. It comes on while an app on this PC is using its microphone, and goes off when the call ends. You can also say "meeting mode on", "I'm in a meeting" or "meeting mode off" (hold the face if the wake word is paused).</p>
+        <div class="line"><div class="what"><b>Come on by itself during calls</b></div>
+          <label class="switch"><input type="checkbox" id="mtAuto" aria-label="Come on by itself during calls"><span></span></label></div>
+        <div class="line"><div class="what"><b>Hold reminders and messages until after</b></div>
+          <label class="switch"><input type="checkbox" id="mtHold" aria-label="Hold reminders and messages until after"><span></span></label></div>
+        <div class="line"><div class="what"><b>Pause the wake word</b></div>
+          <label class="switch"><input type="checkbox" id="mtWake" aria-label="Pause the wake word"><span></span></label></div>
+        <div class="toolbar" style="margin-top:14px"><button class="btn primary" id="mtGo">Switch It On</button></div>
+        </div>
+      </details>
+      <details class="integ" id="inBreaks">
+        <summary><b>Break reminders</b><span class="pill" id="brState"></span><span class="sum-hint">time to stand up</span></summary>
+        <div class="integ-body">
+        <p class="hint">A message, a sound and a yawn from the bot when you've been at the PC for a long stretch, and again every 10 minutes if you carry on. Time away from the keyboard and mouse counts as your break. It keeps quiet in a focus session, in Studio mode and while you're on a call.</p>
+        <div class="line" style="border-top:0;padding-top:0"><div class="what"><b>Remind me to take a break</b></div>
+          <label class="switch"><input type="checkbox" id="brOn" aria-label="Remind me to take a break"><span></span></label></div>
+        <div class="toolbar" style="gap:14px;align-items:flex-end"><label class="field" style="margin:0"><span class="l">After (minutes)</span><input type="number" id="brEvery" min="10" max="240" style="width:90px"></label><label class="field" style="margin:0"><span class="l">A break is (minutes away)</span><input type="number" id="brAway" min="1" max="60" style="width:90px"></label></div>
+        </div>
+      </details>
+      <details class="integ" id="calLinks"><summary><b>Linked calendars</b><span class="pill" id="calLinksPill"></span><span class="sum-hint">Google, Outlook, iCloud and more</span></summary><div class="integ-body">
+        <div id="dyCals" style="margin-bottom:12px"></div>
+        <div class="chips" id="dyKinds" role="group" aria-label="Add a calendar from"></div>
+        <div id="dyNew" hidden>
+          <ol class="steps" id="dySteps"></ol>
+          <p class="hint" id="dyNote"></p>
+          <label class="field"><span class="l">Its link</span><span class="toolbar"><input type="password" id="dyCal" autocomplete="off" style="width:340px" placeholder="paste it here"></span></label>
+          <label class="field"><span class="l">What to call it (optional)</span><input type="text" id="dyName" maxlength="40" style="width:240px" placeholder="Family, Work…"></label>
+          <div class="toolbar"><button class="btn primary" id="dySave">Add this calendar</button><button class="btn" id="dyCancel">Cancel</button></div>
+        </div>
+        <p id="dyCalMsg" style="font-size:13px;margin:8px 0 0" role="status"></p>
+        <p class="hint" style="margin:8px 0 0">Anyone with a calendar's link can read it, so links are kept with your keys on this PC. They're never sent to the bot, the AI or the log.</p>
+        <div class="line"><div class="what"><b>Tell me before something starts</b><small>For the calendars linked here. Your own events each have their own.</small></div>
+          <select id="dyNudge" aria-label="Tell me before something starts"><option value="0">Don't</option><option value="2">2 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select></div>
+      </div></details>
+      <details class="integ" id="calAlarmsBox"><summary><b>Alarms</b><span class="pill" id="calAlarmsPill"></span><span class="sum-hint">switch them on and off</span></summary><div class="integ-body">
+        <div id="calAlarms"></div>
+        <p class="hint" style="margin:8px 0 0">The bot lights up, rings three times and says what it's for. This PC has to be on for it.</p>
+      </div></details>
+      <details class="integ" id="calRem"><summary><b>Reminders</b><span class="pill" id="calRemPill"></span><span class="sum-hint">things to do, with or without a time</span></summary><div class="integ-body">
+        <p class="hint">They're in the calendar when they have a time. Say "remind me to call Mum at five", or add one here. Without a time, it's part of your morning summary until it's done. Press ✓ when it is, or say "tick off call Mum".</p>
+        <div class="toolbar"><input type="text" id="dyWhat" maxlength="120" style="width:240px" placeholder="what to remember" aria-label="What to remember"><input type="datetime-local" id="dyWhen" aria-label="When (optional)"><button class="btn small" id="dyAdd">Add</button><span id="dyRemMsg" style="font-size:13px" role="status"></span></div>
+        <div class="chips" id="dyRem" style="margin-top:10px"></div>
+      </div></details>
+      <details class="integ" id="calDays"><summary><b>Special days</b><span class="pill" id="calDaysPill"></span><span class="sum-hint">birthdays and anniversaries, every year</span></summary><div class="integ-body">
+        <p class="hint">Birthdays and anniversaries that come round every year. The bot celebrates each one the first time you sit down that day. The Birthdays calendars that Google and Apple make from your contacts have no link, so import those birthdays below.</p>
+        <div class="toolbar"><input type="text" id="spWhat" maxlength="60" style="width:240px" placeholder="Mum's birthday" aria-label="What day it is"><input type="date" id="spWhen" aria-label="The date (the year doesn't matter)"><button class="btn small" id="spAdd">Add</button><span id="sdMsg" style="font-size:13px" role="status"></span></div>
+        <div class="chips" id="spDays" style="margin-top:10px"></div>
+        <div class="toolbar"><button class="btn small" id="bdPick">Import birthdays from your contacts</button><input type="file" id="bdFile" accept=".vcf,.csv,text/vcard,text/csv" hidden></div>
+        <details class="adv" id="bdHow"><summary>Where to get the file</summary><ol class="steps">
+          <li><b>Google:</b> open contacts.google.com, choose <b>Export</b>, then <b>vCard</b> or <b>Google CSV</b>.</li>
+          <li><b>iCloud:</b> open icloud.com/contacts, select your contacts, and choose <b>Export vCard</b>.</li>
+          <li><b>Outlook:</b> open People on the web, and choose <b>Export contacts</b>. It gives a CSV file.</li></ol>
+          <p class="hint">The file is read here on this PC. Only the names and dates you pick are kept.</p></details>
+        <div id="bdFound" hidden><p id="bdMsg" style="margin:10px 0 8px" role="status"></p><div class="chips" id="bdList" role="group" aria-label="Birthdays found"></div>
+          <div class="toolbar"><button class="btn primary small" id="bdAdd">Add</button><button class="btn small" id="bdAll">Choose none</button><button class="btn small" id="bdCancel">Cancel</button></div></div>
+      </div></details>
+    </section>
+    <section id="s-notes" hidden>
+      <h1>Notes and Lists</h1>
+      <p class="lead">Choose one to open it, and change anything about it underneath.</p>
+      <p id="nMsg" role="status" hidden></p>
+      <div class="nx2">
+        <div class="nl"><div class="nnew"><button type="button" id="nL"><u style="--c:var(--p)"></u><span><b>+ New List</b><small>Things to tick off</small></span></button><button type="button" id="nN"><u style="--c:var(--g)"></u><span><b>+ New Note</b><small>Longer writing to keep</small></span></button><button type="button" id="nS"><u style="--c:var(--y)"></u><span><b>+ New Sticky</b><small>A quick thought, on your desktop</small></span></button></div><div id="nList"></div></div>
+        <div><div id="nNone" class="under" hidden><h3>Nothing Here Yet</h3><p class="hint">Start with a list for things to do, a note for something longer, or a sticky for a quick thought. They're kept on this PC, and never go to the AI.</p></div><div id="nCard" class="sticky" hidden></div><div id="nUnder" class="under" hidden></div></div>
+      </div>
+    </section>
+    <section id="s-integrations" hidden>
+      <h1>Integrations</h1>
+      <p class="lead">Other apps and services the bot works with, by type. Open one to set it up, then pick its ready-made buttons on Pages and Buttons. Keys and sign-ins stay on this PC.</p>
+
+      <div class="igroup"><details class="integ igd" id="ig1" open><summary><b>Everyday</b><span class="pill"></span><span class="sum-hint">the weather</span></summary><div class="integ-body">
+      <details class="integ" id="inWeather">
+        <summary><b>Weather</b><span class="pill" id="wxState"></span><span class="sum-hint">now, today and the days ahead</span></summary>
+        <div class="integ-body" id="wxAt">
+        <p class="hint">Now, what's coming today and the next five days, for one place. It has its own page on the bot, it answers "what's the weather", and it's part of the morning summary.</p>
+        <label class="field"><span class="l">Your town</span><span class="toolbar"><input type="text" id="dyPlace" style="width:240px" maxlength="80" spellcheck="false"><button class="btn small" id="dyFind">Find it</button></span></label>
+        <div class="chips" id="dyPlaces"></div>
+        <p class="hint" id="dyWeather" style="margin:6px 0 0"></p>
+        <p class="hint" style="margin:4px 0 0">From Open-Meteo, which gets only the place you choose.</p>
+        <div class="wx-now" id="wxNow"></div>
+        <div class="wx-days" id="wxDays"></div>
+        <div class="line"><div class="what"><b>Show the Weather page on the bot</b><small>Now, what the rest of today brings and the next five days.</small></div>
+          <label class="switch"><input type="checkbox" id="wxPage" aria-label="Show the Weather page on the bot"><span></span></label></div>
+        <div class="line"><div class="what"><b>Let the face join in</b><small>Rain, snow, thunder and heat now and then, while the bot has nothing to do.</small></div>
+          <label class="switch"><input type="checkbox" id="wxFace" aria-label="Let the face join in"><span></span></label></div>
+        <div class="line"><div class="what"><b>Tell me before it rains</b><small>A message on the bot about half an hour ahead.</small></div>
+          <label class="switch"><input type="checkbox" id="wxRain" aria-label="Tell me before it rains"><span></span></label></div>
+        </div>
+      </details>
+      </div></details></div>
+      <div class="igroup"><details class="integ igd" id="ig2" open><summary><b>Music and creative</b><span class="pill"></span><span class="sum-hint">Now Playing, Spotify, recording and renders</span></summary><div class="integ-body">
+      <details class="integ" id="inMedia">
+        <summary><b>Now Playing</b><span class="pill" id="npState"></span><span class="sum-hint">songs and videos from any app</span></summary>
+        <div class="integ-body">
+        <p class="hint">What's playing on this PC, on the bot: the name, the cover, and previous, play/pause and next buttons. It works with Spotify, YouTube and other websites in a browser, and any app that shows up in Windows' own volume pop-up. Titles stay between the PC and the bot.</p>
+        <label class="field"><span class="l">Which app to show</span><select id="npSource" style="width:340px;max-width:100%"></select><small class="hint" id="npHow" style="margin:6px 0 0;display:block"></small></label>
+        <p class="hint" id="npNow" style="margin:0 0 6px" role="status"></p>
+        <label class="field"><span class="l">Where it shows</span><select id="npWhere" style="width:340px;max-width:100%">
+          <option value="change">Under the Face, When the Song Changes</option><option value="always">Under the Face, All the Time</option><option value="face">In Place of the Face</option><option value="none">Not With the Face</option>
+        </select><small class="hint" id="npWhereHow" style="margin:6px 0 0;display:block"></small></label>
+        <div class="line" style="padding-bottom:0">
+          <div class="what"><b>Now playing as a page of its own</b><small>A page you swipe to, with the same cover, details and previous, play/pause and next buttons. It's in the page list on Pages and buttons too, to move it around.</small></div>
+          <label class="switch"><input type="checkbox" id="spPage" aria-label="Now playing as a page of its own"><span></span></label>
+        </div>
+        <p class="hint" style="margin:8px 0 0">On either now-playing screen the buttons hide 5 seconds after the last touch, to show the cover; touch the screen to bring them back.</p>
+        <div class="line"><div class="what"><b>Jellyfin</b><small>What's playing on your server, on a TV, phone or browser. In Jellyfin's Dashboard, open API Keys, add one called DeskBudai and copy it here. The bot's buttons work it too.</small></div></div>
+        <span class="toolbar"><input type="text" id="jfUrl" spellcheck="false" maxlength="200" style="width:240px" placeholder="http://192.168.1.10:8096" aria-label="Jellyfin's address"><input type="password" id="jfKey" autocomplete="off" style="width:200px" placeholder="API key" aria-label="Jellyfin's key"><button class="btn small" id="jfSave">Save and test</button><button class="btn small" id="jfOff">Disconnect</button><span class="hint" id="jfKeyState" style="margin:0"></span></span>
+        <label class="field" id="jfWho" style="margin:8px 0 0"><span class="l">Whose viewing to show</span><select id="jfUser" style="width:240px"></select></label>
+        <p class="hint" id="jfMsg" style="margin:6px 0 0" role="status"></p>
+        <div class="line"><div class="what"><b>Plex</b><small>The same for a Plex server. Its token is in the web address when you open a film's Get Info, View XML: the part after X-Plex-Token=. Many newer Plex apps don't take buttons from other apps, so those may only show what's playing.</small></div></div>
+        <span class="toolbar"><input type="text" id="pxUrl" spellcheck="false" maxlength="200" style="width:240px" placeholder="http://192.168.1.10:32400" aria-label="Plex's address"><input type="password" id="pxKey" autocomplete="off" style="width:200px" placeholder="token" aria-label="Plex's key"><button class="btn small" id="pxSave">Save and test</button><button class="btn small" id="pxOff">Disconnect</button><span class="hint" id="pxKeyState" style="margin:0"></span></span>
+        <label class="field" id="pxWho" style="margin:8px 0 0"><span class="l">Whose viewing to show</span><select id="pxUser" style="width:240px"></select></label>
+        <p class="hint" id="pxMsg" style="margin:6px 0 0" role="status"></p>
+        <div class="line"><div class="what"><b>VLC</b><small>VLC isn't in Windows' volume pop-up, so the bot asks VLC itself. In VLC open Tools, Preferences, choose Show settings: All, then Interface, Main interfaces, and tick Web. Under Main interfaces, Lua, set a password in the Lua HTTP box. Save, start VLC again, and put the same password here.</small></div></div>
+        <span class="toolbar"><input type="password" id="vlPw" autocomplete="off" style="width:240px" placeholder="VLC's password" aria-label="VLC's password"><button class="btn small" id="vlSave">Save and test</button><span class="hint" id="vlPwState" style="margin:0"></span><span id="vlMsg" style="font-size:13px" role="status"></span></span>
+        </div>
+      </details>
+      <details class="integ" id="inSpotify">
+        <summary><b>Spotify</b><span class="pill" id="spState"></span><span class="sum-hint">like songs, shuffle, repeat, playlists</span></summary>
+        <div class="integ-body">
+        <p class="hint">Lets Spotify buttons like songs, shuffle, repeat, change Spotify's volume and start playlists without Spotify being in front. Spotify only lets Premium accounts control playback; liking songs works on any account.</p>
+        <ol class="steps">
+          <li>Open the Spotify developer dashboard, sign in, and press <b>Create app</b>. <button class="btn small" id="spOpenDash">Open the dashboard</button></li>
+          <li>Give it any name and description (for example DeskBudai), and tick <b>Web API</b>.</li>
+          <li>Under <b>Redirect URIs</b>, add exactly this address:
+            <span class="toolbar" style="margin-top:6px"><input type="text" id="spRedirect" readonly style="width:340px" aria-label="Redirect URI"><button class="btn small" id="spCopy">Copy</button></span></li>
+          <li>Save, open the app's <b>Settings</b>, and copy its <b>Client ID</b> here. No Client secret is needed.</li>
+        </ol>
+        <label class="field"><span class="l">Client ID</span>
+          <span class="toolbar"><input type="text" id="spId" maxlength="64" spellcheck="false" autocomplete="off" style="width:340px" placeholder="32 letters and numbers"><button class="btn small" id="spSave">Save</button></span></label>
+        <div class="toolbar"><button class="btn primary" id="spConnect">Connect to Spotify</button><button class="btn small" id="spOut" hidden>Disconnect</button><span id="spMsg" style="font-size:13px"></span></div>
+        <p class="hint" id="spNote" style="margin:10px 0 0"></p>
+        <p class="hint" style="margin:10px 0 0">While your Spotify app is in development mode, only you and people you add in its dashboard can use it, which is all this needs. If you change the app's port, update the redirect address in the dashboard too.</p>
+        </div>
+      </details>
+      <details class="integ" id="inObs">
+        <summary><b>OBS Studio</b><span class="pill" id="obState"></span><span class="sum-hint">record, scenes, go live</span></summary>
+        <div class="integ-body">
+        <p class="hint">Start and stop recording, switch scenes, mute your mic and go live, from buttons or by voice ("start recording", "switch to scene webcam"). Going live always asks for a second tap, and can't be done by voice.</p>
+        <ol class="steps">
+          <li>In OBS (28 or later), open <b>Tools</b>, <b>WebSocket Server Settings</b>, and tick <b>Enable WebSocket server</b>.</li>
+          <li>Press <b>Show Connect Info</b> there, copy the password, and paste it here.</li>
+        </ol>
+        <label class="field"><span class="l">Password</span><span class="toolbar"><input type="password" id="obPw" autocomplete="off" style="width:340px" placeholder="paste it here"><span class="hint" id="obPwState" style="margin:0"></span></span></label>
+        <label class="field"><span class="l">Address (leave it if OBS is on this PC)</span><input type="text" id="obAddr" spellcheck="false" style="width:340px" placeholder="127.0.0.1:4455"></label>
+        <div class="toolbar"><button class="btn primary" id="obSave">Save and test</button><span id="obMsg" style="font-size:13px" role="status"></span></div>
+        <p class="hint" id="obNote" style="margin:10px 0 0"></p>
+        <div class="line"><div class="what"><b>Use OBS</b><small>Off stops DeskBudai looking for it.</small></div>
+          <label class="switch"><input type="checkbox" id="obOn" aria-label="Use OBS"><span></span></label></div>
+        </div>
+      </details>
+      <details class="integ" id="inRender">
+        <summary><b>Render alerts</b><span class="pill" id="rnState"></span><span class="sum-hint">Premiere, Resolve, Cubase, anything that exports</span></summary>
+        <div class="integ-body">
+        <p class="hint">Choose the folders you export to. When a video or audio file there has grown and then finished, the bot tells you its name and size, so you can leave the desk while it renders. Any program works. Only names and sizes are looked at, never what's inside.</p>
+        <div class="chips" id="rnList" style="margin-bottom:10px"></div>
+        <div class="toolbar"><button class="btn primary" id="rnAdd">Add a folder…</button><span id="rnMsg" style="font-size:13px" role="status"></span></div>
+        </div>
+      </details>
+      <details class="integ" id="inComfy">
+        <summary><b>ComfyUI</b><span class="pill" id="cfState"></span><span class="sum-hint">make pictures on this PC</span></summary>
+        <div class="integ-body">
+        <p class="hint">Ask a bot for a picture and ComfyUI draws it on this PC. Free to use, and your words stay on this PC.</p>
+        <ol class="steps">
+          <li>Open <b>ComfyUI</b> and leave it running.</li>
+          <li>Press <b>Find ComfyUI</b>. DeskBudai looks for it on this PC only.</li>
+        </ol>
+        <label class="field"><span class="l">Address (this PC only)</span><input type="text" id="cfAddr" spellcheck="false" style="width:340px" placeholder="127.0.0.1:8188"></label>
+        <div class="toolbar"><button class="btn primary" id="cfFind">Find ComfyUI</button><span id="cfMsg" style="font-size:13px" role="status"></span></div>
+        <div class="line"><div class="what"><b>Picture Model</b><small>Your own models, as ComfyUI lists them.</small></div><select id="cfModel" aria-label="Picture model"><option value="">Best One Found</option></select></div>
+        <div class="line"><div class="what"><b>Shape</b><small>Say "wide" or "tall" to change it for one picture.</small></div><div class="chips" id="cfShape" role="group" aria-label="Shape"></div></div>
+        <div class="line"><div class="what"><b>Before Making a Picture</b><small>The same setting as in What Bots May Do.</small></div><div class="chips" id="cfMay" role="group" aria-label="Before making a picture"></div></div>
+        <p class="hint">Pictures go in Pictures\DeskBudai. Nothing is overwritten.</p>
+        <div class="line"><div class="what"><b>Use ComfyUI</b><small>Off stops DeskBudai looking for it.</small></div>
+          <label class="switch"><input type="checkbox" id="cfOn" aria-label="Use ComfyUI"><span></span></label></div>
+        </div>
+      </details>
+      </div></details></div>
+      <div class="igroup"><details class="integ igd" id="ig3" open><summary><b>Calls and work</b><span class="pill"></span><span class="sum-hint">Claude Code, Discord, Teams, GitHub</span></summary><div class="integ-body">
+      <details class="integ" id="inPermit">
+        <summary><b>Claude Code and Codex</b><span class="pill" id="pmState"></span><span class="sum-hint">what they're doing, Allow or Deny</span></summary>
+        <div class="integ-body">
+        <p class="hint">The bot shows each session as it works, waits for you or finishes. Set Up adds DeskBudai to the tool's own settings (its hooks) and leaves the rest as it is, with a copy kept beside it.</p>
+        <div class="line" style="border-top:0;padding-top:0"><div class="what"><b>Claude Code</b><small id="pmHow_claude"></small></div><button class="btn small" id="pm_claude" aria-label="Claude Code">Set Up</button></div>
+        <div class="line"><div class="what"><b>Codex</b><small id="pmHow_codex"></small></div><button class="btn small" id="pm_codex" aria-label="Codex">Set Up</button></div>
+        <div class="line"><div class="what"><b>Allow or Deny on the bot</b><small>When one of them asks for permission, the bot shows the whole command. Nothing is ever allowed without a tap, and a long command has to be read to the end first. You can still answer on the PC: with no tap for about two minutes, only the PC's question counts.</small></div>
+          <label class="switch"><input type="checkbox" id="pmOn" aria-label="Allow or Deny on the bot"><span></span></label></div>
+        <div class="line"><div class="what"><b>Tell Me When The Claude App Needs Me</b><small id="pmAppHow"></small></div>
+          <label class="switch"><input type="checkbox" id="pmApp" aria-label="Tell Me When The Claude App Needs Me"><span></span></label></div>
+        <div class="note" id="pmBad" hidden><span id="pmMsg" role="status"></span><button class="btn small primary" id="pmMend" style="margin-top:10px">Fix It and Set Up</button></div>
+        <p class="hint" style="margin:8px 0 0">Keys and passwords in a command are shown as [key]. Very long commands, and questions with several answers, stay on the PC.</p>
+        </div>
+      </details>
+      <details class="integ" id="inDiscord">
+        <summary><b>Discord</b><span class="pill" id="dcState"></span><span class="sum-hint">mute, deafen, leave voice</span></summary>
+        <div class="integ-body">
+        <p class="hint">Mute, deafen and leave voice from the bot, without Discord being in front. Works with the Discord app on this PC (not Discord in a browser), through a Discord application of your own.</p>
+        <ol class="steps">
+          <li>Open the Discord Developer Portal and press <b>New Application</b> (any name, for example DeskBudai). <button class="btn small" id="dcPortal">Open the portal</button></li>
+          <li>Under <b>OAuth2</b>, add this redirect: <code id="dcRedirect"></code>, and save.</li>
+          <li>Copy the <b>Client ID</b> and the <b>Client Secret</b> (press Reset Secret to see one) into the boxes below.</li>
+          <li>Press <b>Connect</b>: Discord shows a window asking to allow DeskBudai. Allow it.</li>
+        </ol>
+        <label class="field"><span class="l">Client ID</span><input type="text" id="dcId" maxlength="24" spellcheck="false" autocomplete="off" style="width:280px" placeholder="a long number"></label>
+        <label class="field"><span class="l">Client Secret</span>
+          <span class="toolbar"><input type="password" id="dcSecret" maxlength="200" autocomplete="off" style="width:280px" placeholder="paste it here"><span class="hint" id="dcSecretState" style="margin:0"></span></span></label>
+        <div class="toolbar"><button class="btn small" id="dcSave">Save</button><button class="btn primary" id="dcConnect">Connect</button><button class="btn small" id="dcOut" hidden>Disconnect</button><button class="btn small" id="dcTest" hidden>Test: mute</button><span id="dcMsg" style="font-size:13px"></span></div>
+        <p class="hint" style="margin:10px 0 0">Discord only lets its own testers use an application like this until Discord approves it; as its owner you count. Your Client Secret and sign-in stay on this PC.</p>
+        </div>
+      </details>
+      <details class="integ" id="inTeams">
+        <summary><b>Microsoft Teams</b><span class="pill ok">Ready</span><span class="sum-hint">mute, camera, hand, leave</span></summary>
+        <div class="integ-body">
+        <p class="hint">Nothing to set up. Teams buttons bring Teams to the front for a moment, press Teams' own shortcut (mute, camera, raise hand, share, leave, answer, decline, blur), and go back to the window you were using.</p>
+        <p class="hint">Microsoft switched off Teams' remote-control connection for other apps on 30 June 2026, so this is the way that still works. If a button doesn't work in a meeting, click into the meeting window once and try again.</p>
+        <p class="hint">For mute there's also Windows' own <b>Mute in call</b> (Windows + Alt + K) in the Windows buttons, which needs no window switching.</p>
+        </div>
+      </details>
+      <details class="integ" id="inCalls">
+        <summary><b>On a call light</b><span class="pill" id="clState"></span><span class="sum-hint">any app using the microphone</span></summary>
+        <div class="integ-body">
+        <p class="hint">A red dot in the bot's top bar while an app on this PC is using its microphone: Teams, Discord, Zoom or anything else. It reads Windows' own record of microphone use (the one behind the microphone icon in the taskbar); no audio is touched.</p>
+        <div class="line" style="border-top:0;padding-top:0">
+          <div class="what"><b>Show the light</b><small id="clNow"></small></div>
+          <label class="switch"><input type="checkbox" id="clOn" aria-label="Show the on a call light"><span></span></label>
+        </div>
+        </div>
+      </details>
+      <details class="integ" id="inGithub">
+        <summary><b>GitHub</b><span class="pill" id="ghState"></span><span class="sum-hint">reviews, builds, celebrations</span></summary>
+        <div class="integ-body">
+        <p class="hint">Pull requests waiting for your review, your own, unread notifications and build status on the bot, a message when a build finishes, and a celebration when your project gets somewhere.</p>
+        <p class="hint">If the GitHub CLI is installed and signed in (<code>gh auth login</code>), that's used and there's nothing to paste. Otherwise make a token at github.com, Settings, Developer settings, Personal access tokens, with read access to your repositories (and notifications if you want those).</p>
+        <label class="field"><span class="l">Token (only without the GitHub CLI)</span>
+          <span class="toolbar"><input type="password" id="ghToken" autocomplete="off" style="width:340px" placeholder="paste it here"><span class="hint" id="ghTokenState" style="margin:0"></span></span></label>
+        <label class="field"><span class="l">Repository to follow</span><input type="text" id="ghRepo" spellcheck="false" style="width:340px" placeholder="owner/name, like Carnagemetal/DeskBudai"></label>
+        <div class="line" style="border-top:0;padding-top:0">
+          <div class="what"><b>Tell me when builds finish</b><small>A message on the bot when a build of that repository passes or fails (with a sound if it fails).</small></div>
+          <label class="switch"><input type="checkbox" id="ghWatch" aria-label="Tell me when builds finish"><span></span></label>
+        </div>
+        <div class="line">
+          <div class="what"><b>Tell me when a pull request needs me</b><small>A message and a sound on the bot when one is ready to merge (no conflicts, every check passed), or somebody else comments on one. Claude's comments count.</small></div>
+          <label class="switch"><input type="checkbox" id="ghNeeds" aria-label="Tell me when a pull request needs me"><span></span></label>
+        </div>
+        <div class="line">
+          <div class="what"><b>Celebrate this repository</b><small>Confetti when work is pushed, a pull request is merged or a version is released. Choose which, and the sounds, under Bots, Celebrations.</small></div>
+          <label class="switch"><input type="checkbox" id="ghParty" aria-label="Celebrate this repository"><span></span></label>
+        </div>
+        <div class="toolbar"><button class="btn primary" id="ghSave">Save and test</button><span id="ghMsg" style="font-size:13px"></span></div>
+        </div>
+      </details>
+      </div></details></div>
+      <div class="igroup"><details class="integ igd" id="ig4"><summary><b>Home and network</b><span class="pill"></span><span class="sum-hint">lights, server, private network</span></summary><div class="integ-body">
+      <details class="integ" id="inHa">
+        <summary><b>Home Assistant</b><span class="pill" id="haState"></span><span class="sum-hint">lights, plugs, scenes, sensors</span></summary>
+        <div class="integ-body">
+        <p class="hint">Switch lights and plugs, run scenes and scripts, and show a sensor (like a temperature) on the bot. Voice commands work too: "turn on the desk lamp".</p>
+        <ol class="steps">
+          <li>In Home Assistant, open your profile (bottom left), then <b>Security</b>, and under <b>Long-lived access tokens</b> press <b>Create token</b>.</li>
+          <li>Paste the token and your Home Assistant address below, then Save.</li>
+        </ol>
+        <label class="field"><span class="l">Address</span><input type="text" id="haUrl" spellcheck="false" style="width:340px" placeholder="http://homeassistant.local:8123"></label>
+        <label class="field"><span class="l">Access token</span>
+          <span class="toolbar"><input type="password" id="haToken" autocomplete="off" style="width:340px" placeholder="paste it here"><span class="hint" id="haTokenState" style="margin:0"></span></span></label>
+        <div class="toolbar"><button class="btn primary" id="haSave">Save and test</button><span id="haMsg" style="font-size:13px"></span></div>
+        </div>
+      </details>
+      <details class="integ" id="inNas">
+        <summary><b>TrueNAS</b><span class="pill" id="nsState"></span><span class="sum-hint">pools, drive temperatures, alerts</span></summary>
+        <div class="integ-body">
+        <p class="hint">Whether your server's pools are healthy, how full they are, the hottest drive, and a message with a sound when a pool or drive has a problem. It only reads. It needs TrueNAS 25.04 or later.</p>
+        <ol class="steps">
+          <li>In TrueNAS, press the user icon at the top right, then <b>My API Keys</b>, <b>Add</b>. A user with the read-only admin role is enough.</li>
+          <li>Paste the key here with the server's address and the name of the user it belongs to.</li>
+        </ol>
+        <label class="field"><span class="l">Address</span><input type="text" id="nsAddr" spellcheck="false" style="width:340px" placeholder="192.168.1.50"></label>
+        <label class="field"><span class="l">User name</span><input type="text" id="nsUser" spellcheck="false" autocomplete="off" style="width:340px" maxlength="64" placeholder="the key's user"></label>
+        <label class="field"><span class="l">API key</span><span class="toolbar"><input type="password" id="nsKey" autocomplete="off" style="width:340px" placeholder="paste it here"><span class="hint" id="nsKeyState" style="margin:0"></span></span></label>
+        <div class="toolbar"><button class="btn primary" id="nsSave">Save and test</button><button class="btn" id="nsTrust" hidden>Trust new certificate</button><button class="btn" id="nsOff" hidden>Forget the key</button><span id="nsMsg" style="font-size:13px" role="status"></span></div>
+        <p class="hint" id="nsNote" style="margin:10px 0 0"></p>
+        <div class="kv" id="nsPools" style="grid-template-columns:auto 1fr auto auto;max-width:620px;margin:10px 0"></div>
+        <div class="line"><div class="what"><b>Show the Server page on the bot</b><small>Pools, space, drives and alerts, refreshed every minute.</small></div>
+          <label class="switch"><input type="checkbox" id="nsPage" aria-label="Show the Server page on the bot"><span></span></label></div>
+        </div>
+      </details>
+      <details class="integ" id="inTail">
+        <summary><b>Tailscale</b><span class="pill" id="tsState"></span><span class="sum-hint">your own private network</span></summary>
+        <div class="integ-body">
+        <p class="hint" id="tsHint">See which of your devices are online, and connect or disconnect this PC, from here or from a button. It uses the Tailscale app on this PC and its sign-in, so there's nothing to paste.</p>
+        <div class="kv" id="tsMe" style="margin-bottom:12px"></div>
+        <div class="kv" id="tsPeers" style="grid-template-columns:auto 1fr auto auto;max-width:620px;margin-bottom:14px"></div>
+        <div class="toolbar"><button class="btn primary" id="tsToggle">Connect</button><button class="btn" id="tsCopy">Copy this PC's address</button><button class="btn" id="tsAgain">Check again</button><span id="tsMsg" style="font-size:13px"></span></div>
+        </div>
+      </details>
+      </div></details></div>
+    </section>
+
+    <section id="s-usage" hidden>
+      <h1>Usage</h1>
+      <p class="lead">How much of each AI platform's limits is used, and when they reset. Your usual AI comes first; the bot's top bar shows the same figures.</p>
+      <div class="card">
+        <div class="toolbar">
+          <label class="switch"><input type="checkbox" id="uLive"><span></span></label>
+          <div style="flex:1"><b>Keep it live</b><div class="hint" style="margin:0">While the bot is connected, check your plan's limits every
+            <select id="uEvery" aria-label="How often"><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="30">30</option></select> minutes, so the bot's top bar stays current. For Claude, each check is a one-word question to the smallest model, using a sliver of your plan, so this is off unless you switch it on. For ChatGPT it uses none. Only for plan sign-ins, not API keys.</div></div>
+        </div>
+      </div>
+      <div id="usageCards"></div>
+      <div class="line" id="uGemLine"><div class="what"><b>Your Daily Request Limit for Gemini (Optional)</b><small>Copy it from <a href="https://aistudio.google.com/rate-limit" target="_blank" rel="noopener">AI Studio’s rate limit page</a> to get a daily bar as well.</small></div>
+        <input type="number" id="uGemDay" min="0" step="1" placeholder="e.g. 500" aria-label="Your daily request limit for Gemini" style="width:120px"></div>
+    </section>
+
+    <section id="s-setup" hidden>
+      <h1>Setup</h1>
+      <p class="lead">Everything the bot needs to find your Wi-Fi and this PC. The app gives it to the bot: over Wi-Fi when it's connected, over USB when it's plugged in. No files to edit.</p>
+      <div class="toolbar" style="margin:-4px 0 14px"><button class="btn" id="wzOpen">Run the setup wizard</button><span class="hint" style="font-size:12px;color:var(--muted)">Walks through everything again: tools, speech, Wi-Fi, AI, flashing.</span></div>
+    </section>
+
+    <!-- BUILD -->
+    <section id="s-build" hidden>
+      <h1>Settings and updates</h1>
+      <p class="lead" id="buildLead">Builds the code on this PC and installs it. Progress shows in the log below.</p>
+      <div class="card" id="updCard">
+        <h2>Updates</h2><p class="hint" id="updText">DeskBudai checks GitHub for new versions once a day.</p>
+        <div class="toolbar">
+          <button class="btn" id="updCheck">Check for updates</button>
+          <button class="btn primary" data-build="update" id="updInstall" hidden>Install the update</button>
+          <label style="display:flex;gap:8px;align-items:center;margin-left:auto;font-size:13px"><span class="switch"><input type="checkbox" id="updAuto" aria-label="Check every day"><span></span></span>Check every day</label>
+        </div>
+        <pre class="hint" id="updNotes" hidden style="white-space:pre-wrap;max-height:200px;overflow:auto;margin:10px 0 0;font-family:inherit;font-size:12px;line-height:1.5"></pre>
+        <div class="line" style="margin-top:12px"><div class="what"><b>The bot's firmware</b><small id="updFw">Connect the bot to see its firmware.</small></div>
+          <button class="btn primary" data-build="fw" id="updFwBtn" hidden>Update the bot</button></div>
+        <div class="uprog" data-uprog hidden><div class="t"><b role="status"></b><span></span></div><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><div></div></div><div class="w"><small></small><small class="left"></small></div><ol hidden><li>Build the App</li><li>Restart</li><li>Update the Bot</li></ol><button class="btn small" type="button">See the log</button></div>
+        <pre class="hint" id="updFwNotes" hidden style="white-space:pre-wrap;max-height:160px;overflow:auto;margin:6px 0 0;font-family:inherit;font-size:12px;line-height:1.5"></pre>
+      </div>
+    </section>
+    <!-- NEW LOOK (beta): shells that the usual controls move into while it's on -->
+    <section id="s-home">
+      <div id="wzRemind" class="wz-home" hidden><div class="what"><b>Finish Setting Up</b><small id="wzLeft"></small></div><button class="btn primary" id="wzCarry">Carry On</button><button class="btn" id="wzNotNow">Not Now</button></div>
+      <div id="hTop"><div><h1 id="heroT"></h1><p id="heroS"></p></div></div>
+      <div class="card" id="hUpd" hidden><div class="line" style="border-top:0;padding:0"><div class="what"><b id="hUpdT">An update is ready</b><small id="hUpdS"></small></div>
+        <button class="btn small" data-go="device">What's new</button><button class="btn primary small" id="hUpdApp" hidden>Update the app</button><button class="btn primary small" id="hUpdBot" hidden>Update the bot</button></div><div class="uprog" data-uprog hidden><div class="t"><b role="status"></b><span></span></div><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><div></div></div><div class="w"><small></small><small class="left"></small></div><ol hidden><li>Build the App</li><li>Restart</li><li>Update the Bot</li></ol><button class="btn small" type="button">See the log</button></div></div>
+      <div class="h4cards">
+        <div class="card" id="hQuick"><div class="hhd"><h2>Quick Settings</h2></div><div class="hq" id="hQ"></div></div>
+        <div class="card" id="hAi"><div class="hhd"><h2>AI Usage</h2><span class="pill" id="hAiPill"></span></div><div id="hAiAt"></div></div>
+        <div class="card" id="hPc"><div class="hhd"><h2>PC Resources</h2><span class="pill" id="hPcPill"></span></div><div id="hPcAt"></div></div>
+        <div class="card" id="hBot"><div class="hhd"><h2 id="hBotName">The Bot</h2><span class="pill" id="hBotPill"></span><label class="hshow">Show:<select id="hBotSel" aria-label="Which bot to show"></select></label></div><div id="hBotAt"></div></div>
+      </div>
+    </section>
+    <section id="s-overview" hidden>
+      <h1>Overview</h1>
+      <p class="lead">Everything you have connected. Pick one to see or change it.</p>
+      <p class="err" id="ovErr" role="alert"></p>
+      <div class="ov2"><div class="card" id="ovList"></div><div class="card" id="ovCard"></div></div>
+    </section>
+    <section id="s-connect" hidden>
+      <h1>Connectivity</h1>
+      <p class="lead"></p>
+      <p class="err" id="cnErr" role="alert"></p>
+      <div id="cnBots"></div>
+      <div id="cnAllow"></div>
+      <div id="inMcp">
+        <div class="card"><div class="line" style="border-top:0;padding:0"><div class="what"><b>Let Claude Use the Bot</b><small id="mcHow">Messages, faces, speech and “I’ve finished”. It can’t press or change anything, or read anything back.</small></div>
+          <label class="switch"><input type="checkbox" id="mcOn" aria-label="Let Claude Use the Bot"><span></span></label></div></div>
+      </div>
+    </section>
+    <section id="s-pb" hidden>
+      <h1 id="pbH">Pages and buttons</h1>
+      <p class="lead" id="pbLead">Set the pages you swipe through, then the buttons on each.</p>
+      <div class="toolbar" style="margin:0 0 14px"><span class="seg" id="pbWho" role="group" aria-label="Whose pages and buttons"><button data-v="bot" aria-pressed="true">The bot</button><button data-v="desk" aria-pressed="false">Windows Companion</button></span></div>
+      <div class="card" id="pbRooms" hidden><div class="pbfor"><b id="pbForT">Pages For</b><div class="seg" id="pbForAt" role="group" aria-labelledby="pbForT"></div></div>
+        <div class="line" id="pbRoomOwn" hidden><div class="what"><b>Its Own Pages and Buttons</b><small>Starts as a copy of All Bots. Switching this off keeps them for next time.</small></div><select id="pbRoomSel" aria-label="Its own pages and buttons"><option value="1">On</option><option value="">Off</option></select></div></div>
+      <div class="card" id="pbOwn" hidden><div class="line" style="border-top:0;padding:0"><div class="what"><b>Its own pages and buttons</b><small id="pbOwnHint"></small></div>
+        <label class="switch"><input type="checkbox" id="deskOwnPages" aria-label="The Windows Companion has its own pages and buttons"><span></span></label></div></div>
+      <div class="strip" id="pbStrip"><div class="what"><b>Page open on start up</b><small id="pbStartHint">The page the bot shows when it switches on.</small></div><span id="pbStart"></span></div>
+      <div id="pbCols">
+      <details class="integ" id="pbButtons" open>
+        <summary><b>Buttons</b><span class="pill" id="pbTitle"></span><span class="sum-hint">click one to change it, drag to swap</span></summary>
+        <div class="integ-body">
+          <div class="pickpage"><label for="btnPageSel">Buttons on</label><select id="btnPageSel"></select><span class="hint" id="pbNone" hidden>No button pages yet: add one under Pages.</span></div>
+          <div id="pbSlots"></div>
+          <details class="fold" id="pbOpts"><summary>Page options: show this page when an app is in front</summary></details>
+        </div>
+      </details>
+    <div id="pbSide" hidden>
+      <details class="rm" id="rmBox"><summary><span class="ic" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Ready-made buttons</b><small id="rmHint"></small></span><span class="ch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M5 9l7 7 7-7"/></svg></span></summary><div id="rmAt"></div></details>
+      <details class="own" id="ownBox" open><summary>Or set it up yourself</summary><div id="ownAt"></div></details>
+    </div>
+      </div>
+    </section>
+    <section id="s-appearance" hidden>
+      <h1>Appearance</h1>
+      <p class="lead">The face, the screen's brightness and when it sleeps. Changes show on the bot straight away.</p>
+      <details class="integ" id="apName"><summary><b>Name</b><span class="pill" id="apNamePill"></span><span class="sum-hint">what your bot is called</span></summary><div class="integ-body">
+        <label class="field" style="margin-top:0"><span class="l">Your bot's name</span><span class="toolbar"><input type="text" id="botName" maxlength="20" style="width:240px" placeholder="DeskBudai" spellcheck="false" autocomplete="off"><button class="btn small" id="botNameSave">Save</button><button class="btn small" id="botNameUsual">Back to DeskBudai</button></span></label>
+        <p class="hint" style="margin:0">It's shown beside the DeskBudai logo at the top of this app and in the Windows Companion's conversation box, and the AI answers to it. The logo itself never changes. The wake word is separate: change that under Sound.</p>
+      </div></details>
+    </section>
+    <section id="s-voice" hidden>
+      <h1>Sound</h1>
+      <p class="lead">Everything it hears and everything you hear from it, on the bot and on this PC.</p>
+      <div id="soundDesk"></div>
+      <div id="nvAt"></div>
+      <div id="sdParts" hidden>
+        <div>
+          <div class="card" id="sdBot"><h2>The bot</h2><p class="hint">Its own speaker and microphones.</p>
+            <h3>Output</h3><div id="sdBotOut"></div><h3>Input</h3><div id="sdBotIn"></div></div>
+          <div class="card"><h2>What plays where</h2><p class="hint">On the PC, the bot's face still talks along.</p><div id="sdWhere"></div></div>
+        </div>
+        <div class="card" id="sdPc"><h2>This PC</h2><p class="hint">The Windows Companion, and anything the bot plays here.</p>
+          <p class="note" id="ncOff" hidden></p>
+          <h3>Output</h3>
+          <div class="line wide desk"><div class="what"><b>Volume</b></div><span class="val" id="deskVolV"></span>
+            <input type="range" id="deskVol" min="0" max="100" step="1" aria-label="Windows Companion's volume"></div>
+          <div class="line wide"><div class="what"><b>Speakers</b></div><button class="btn small" id="pcTest">Test</button>
+            <select id="pcDev" aria-label="PC output device"><option value="">Windows' default output</option></select></div>
+          <div class="line wide" id="pcVolRow"><div class="what"><b>Bot's sounds here</b><small>How loud the bot is when it plays on this PC.</small></div><span class="val" id="pcVolV"></span>
+            <input type="range" id="pcVol" min="0.2" max="2" step="0.1" aria-label="How loud the bot's sounds are on this PC"></div>
+          <div class="line desk"><div class="what"><b>Beeps</b><small>When it starts listening, and when a timer ends.</small></div>
+            <label class="switch"><input type="checkbox" id="deskCues" aria-label="Beeps on this PC"><span></span></label></div>
+          <h3>Input</h3>
+          <div class="line desk" id="deskWakeLine"><div class="what"><b>Listen for the wake word</b><small id="deskWakeHint"></small></div>
+            <label class="switch"><input type="checkbox" id="deskWake" aria-label="Listen for the wake word on this PC's microphone"><span></span></label></div>
+          <div class="line wide desk"><div class="what"><b>Microphone</b><small id="deskMicHint"></small></div>
+            <select id="deskMic" aria-label="Microphone the Windows Companion uses"></select></div>
+          <div class="line"><div class="what"><b>Cancel background noise</b><small>Takes fans, hiss and hum out. It works on this PC: no sound goes anywhere for it.</small></div>
+            <label class="switch"><input type="checkbox" id="ncOn" aria-label="Cancel background noise"><span></span></label></div>
+          <div class="line wide" id="ncStrengthRow"><div class="what"><b>Strength</b><small>Lower it if your voice sounds thin or words get clipped.</small></div><span class="val" id="ncStrengthV"></span>
+            <input type="range" id="ncStrength" min="0" max="100" step="5" aria-label="Noise cancelling strength"></div>
+          <div class="line wide"><div class="what"><b>Test your microphone</b><small id="ncTestHint"></small></div>
+            <span class="toolbar"><button class="btn small" id="ncRec">Record 5 Seconds</button><button class="btn small" id="ncPlay">Play Cancelled</button><button class="btn small" id="ncRaw">Play As Heard</button></span></div>
+          <div class="err" id="sdErr"></div>
+        </div>
+      </div>
+      <details class="integ" id="vStt">
+        <summary><b>Understanding Your Questions</b><span class="pill" id="vSttPill"></span><span class="sum-hint">what turns your voice into words</span></summary>
+        <div class="integ-body">
+          <div class="line" style="border-top:0"><div class="what"><b>Speech to Text</b><small>Parakeet writes your question down sooner, by about a second on a fast PC. Whisper stays installed and takes over if Parakeet can't. The wake word always uses Whisper. Your voice stays on this PC either way. If Windows asks about the network for “sherpa-onnx”, press Cancel: it isn't needed.</small></div>
+            <select id="sttWith" aria-label="Speech to text" style="max-width:240px"><option value="parakeet">Parakeet (Faster)</option><option value="whisper">Whisper</option></select></div>
+          <div class="line"><div class="what"><b>Parakeet</b><small id="pkState"></small></div>
+            <button class="btn small" id="pkGet">Download</button></div>
+          <div class="dl-here" data-dl="install_parakeet" hidden></div>
+        </div>
+      </details>
+      <details class="integ" id="vWake" open>
+        <summary><b>The usual wake word</b><span class="pill" id="vWakePill"></span><span class="sum-hint">for any above without one of its own</span></summary>
+        <div class="integ-body" id="vWakeAt"></div>
+      </details>
+      <details class="integ" id="vWho">
+        <summary><b>Who answers</b><span class="pill" id="vWhoPill"></span><span class="sum-hint">when more than one hears you</span></summary>
+        <div class="integ-body" id="vWhoAt"></div>
+      </details>
+      <details class="integ" id="vCmd">
+        <summary><b>Voice commands</b><span class="pill" id="vCmdPill"></span><span class="sum-hint">what you can do by talking</span></summary>
+        <div class="integ-body" id="vCmdAt"></div>
+      </details>
+      <details class="integ" id="vSay">
+        <summary><b>Voice settings</b><span class="pill" id="vSayPill"></span><span class="sum-hint">the usual voice, and when it reads aloud</span></summary>
+        <div class="integ-body" id="vSayAt"></div>
+      </details>
+    </section>
+    <section id="s-aiusage" hidden>
+      <h1>AI and usage</h1>
+      <p class="lead">Which AIs answer your bots, and how much of each plan is used.</p>
+      <div id="aiuAt"></div>
+      <details class="integ" id="auMay" open><summary><b>Bots Can Do These</b><span class="sum-hint">you choose when they ask</span></summary><div class="integ-body" id="mayAt"></div></details>
+      <details class="integ" id="auCant" open><summary><b>Bots Can’t Do These Yet</b><span class="sum-hint">no setting will change this</span></summary><div class="integ-body" id="cantAt"></div></details>
+      <div class="card" id="aiuUse"><h2>Usage</h2><div id="aiuUseAt"></div></div>
+    </section>
+    <!-- WINDOWS COMPANION -->
+    <section id="s-companion" hidden>
+      <h1>Windows Companion</h1>
+      <p class="lead">DeskBudai in a small window on this PC, on its own or alongside the bot. Changes show straight away.</p>
+      <div class="card">
+        <div class="line" style="border-top:0;padding:0"><div class="what"><b>Show the Windows Companion</b><small>It comes back by itself each time DeskBudai starts. You can also show or hide it from the tray icon.</small></div>
+          <span class="pill" id="deskPill"></span><label class="switch"><input type="checkbox" id="deskOn" aria-label="Show the Windows Companion"><span></span></label></div><div class="err" id="deskErr"></div>
+        <div class="line" style="margin-top:12px"><div class="what"><b>Conversation box</b><small>A small chat window: everything you've said, a field to type in, and its eyes in the corner. You can also double-click the companion's face.</small></div>
+          <button class="btn small" id="deskChat">Open it</button></div>
+        <p class="hint" id="deskOffHint" hidden style="margin:10px 0 0">Show it to change the settings below.</p>
+      </div>
+      <details class="integ" id="wcWindow" open>
+        <summary><b>Window settings</b><span class="sum-hint">size, hiding, position</span></summary>
+        <div class="integ-body">
+          <div class="line" style="border-top:0"><div class="what"><b>Size</b><small>Right-click it for four ready-made sizes.</small></div>
+            <input type="range" id="deskSize" min="160" max="720" step="4" aria-label="Windows Companion's size"><span class="val" id="deskSizeV"></span></div>
+          <div class="line"><div class="what"><b>Always on top</b><small>Stays in front of your other windows.</small></div>
+            <label class="switch"><input type="checkbox" id="deskTop" aria-label="Always on top"><span></span></label></div>
+          <div class="line"><div class="what"><b>Hide until I say the wake word</b><small id="deskTuckHint">It stays out of sight, comes to the front when you call it, and hides again when you've finished.</small></div>
+            <button class="btn small" id="deskPop">Show it now</button>
+            <label class="switch"><input type="checkbox" id="deskTuck" aria-label="Hide until I say the wake word"><span></span></label></div>
+          <div class="line"><div class="what"><b>Lost it?</b><small>Moves it back to the bottom right of the screen.</small></div>
+            <button class="btn small" id="deskReset">Bring it back</button></div>
+        </div>
+      </details>
+      <details class="integ" id="wcPages">
+        <summary><b>Pages and buttons</b><span class="pill" id="wcPagesPill"></span><span class="sum-hint">the companion's own, or the bot's</span></summary>
+        <div class="integ-body">
+          <div class="line" style="border-top:0"><div class="what"><b>Its own pages and buttons</b><small>It starts with a copy of the bot's. After that, changing one doesn't change the other. Switch it off to share the bot's again; the companion's are kept.</small></div>
+            <label class="switch"><input type="checkbox" id="deskOwnPages2" aria-label="The Windows Companion has its own pages and buttons"><span></span></label></div>
+          <button class="btn small" id="wcEditPages" style="margin-top:8px">Set them up</button>
+        </div>
+      </details>
+      <details class="integ" id="wcLook">
+        <summary><b>Appearance</b><span class="sum-hint">face, eye colour, brightness</span></summary>
+        <div class="integ-body">
+          <div class="line" style="border-top:0"><div class="what"><b>Same face as the bot</b><small>Follows the style and eye colour chosen under Bots. Switch it off to give the companion its own.</small></div>
+            <label class="switch"><input type="checkbox" id="deskSame" aria-label="Same face as the bot"><span></span></label></div>
+          <div id="deskOwn" hidden>
+            <div class="styles" id="deskStyles" style="margin:6px 0 14px"></div>
+            <div class="swatches" id="deskSwatches" style="margin-bottom:14px"></div>
+          </div>
+          <div class="line"><div class="what"><b>Brightness</b></div>
+            <input type="range" id="deskBright" min="10" max="100" step="1" aria-label="Windows Companion's brightness"><span class="val" id="deskBrightV"></span></div>
+          <div class="line"><div class="what"><b>Bevelled edge</b><small>A fine line and a soft shadow, so it stands out from what's behind it.</small></div>
+            <label class="switch"><input type="checkbox" id="deskEdge" aria-label="Bevelled edge"><span></span></label></div>
+          <div class="line"><div class="what"><b>Follow the mouse pointer</b><small>Now and then its eyes follow your pointer for a few seconds.</small></div>
+            <label class="switch"><input type="checkbox" id="deskPointer" aria-label="Follow the mouse pointer"><span></span></label></div>
+          <div class="line"><div class="what"><b>Play now and then</b><small>Little games, while you're using the PC. Choose which, and how often, under Bots, Idle Animations.</small></div>
+            <label class="switch"><input type="checkbox" id="deskPlay" aria-label="Play now and then"><span></span></label></div>
+          <div class="line"><div class="what"><b>React to being moved</b><small>Surprised when you pick it up, dizzy if you shake it.</small></div>
+            <label class="switch"><input type="checkbox" id="deskMotion" aria-label="React to being moved"><span></span></label></div>
+        </div>
+      </details>
+      <details class="integ" id="wcAnim">
+        <summary><b>Chat Box Animations</b><span class="sum-hint">what the eyes get up to</span></summary>
+        <div class="integ-body">
+          <div class="group">
+            <div class="line"><div class="what"><b>Play Animations</b><small>Off means the chat just opens, clears and answers, and announcements just appear.</small></div>
+              <label class="switch"><input type="checkbox" id="animOn" aria-label="Play Animations"><span></span></label></div>
+            <div class="line"><div class="what"><b>Play Their Sounds</b><small>Follows your volume and Quiet Hours.</small></div>
+              <label class="switch"><input type="checkbox" id="animSounds" aria-label="Play Their Sounds"><span></span></label></div>
+          </div>
+          <p class="hint">One set of settings, however many share the chat box. When Companions are joined, the others dress up and join in.</p>
+          <div class="group">
+            <div class="sl"><div class="slh"><b>Animation Speed</b><button class="btn small" id="animSpeedReset" aria-label="Reset Animation Speed">Reset</button></div><small>For everything on this page.</small><input type="range" min="50" max="200" step="10" id="animSpeed" aria-label="Animation Speed"><div class="ends"><span>Half</span><b id="animFast"></b><span>Double</span></div></div>
+            <div class="sl"><b>How Often</b><small>In the chat: after a reply, while it thinks, and when you open or clear one.</small><input type="range" min="0" max="100" step="5" id="animChance" aria-label="How Often"><div class="ends"><span>Never</span><b id="animOften"></b><span>Every Time</span></div></div>
+            <div class="sl"><b>How Often, For Announcements</b><small>The rest of the time, the words just appear.</small><input type="range" min="0" max="100" step="5" id="animNews" aria-label="How Often, For Announcements"><div class="ends"><span>Never</span><b id="animNewsOften"></b><span>Every Time</span></div></div>
+            <div class="sl"><b>How To Pick</b><small>When more than one could play. Press Like on your favourites below.</small><span class="seg" id="animPick" role="group" aria-label="How To Pick"><button data-v="0">Surprise Me</button><button data-v="1">Take Turns</button><button data-v="2">Favourites More Often</button></span></div>
+          </div>
+          <h3>Good Manners</h3>
+          <div class="group">
+            <div class="line"><div class="what"><b>Words First When It Matters</b><small>Urgent words are up in about a third of a second, and Allow or Deny always waits for you.</small></div><span class="pill always">Always On</span></div>
+            <div class="line"><div class="what"><b>Never The Same One Twice In A Row</b><small>Unless it's the only one that fits.</small></div>
+              <label class="switch"><input type="checkbox" id="animRepeat" aria-label="Never The Same One Twice In A Row"><span></span></label></div>
+            <div class="line"><div class="what"><b>Skip With A Click Or Typing</b><small>So an animation never holds you up.</small></div>
+              <label class="switch"><input type="checkbox" id="animSkip" aria-label="Skip With A Click Or Typing"><span></span></label></div>
+            <div class="line"><div class="what"><b>Stay Still In Full-Screen Apps</b><small>Nothing moves over a film, game or presentation.</small></div>
+              <label class="switch"><input type="checkbox" id="animFull" aria-label="Stay Still In Full-Screen Apps"><span></span></label></div>
+            <div class="line"><div class="what"><b>Follow The Windows Animation Setting</b><small>Stay still when Windows has animations turned off.</small></div>
+              <label class="switch"><input type="checkbox" id="animWindows" aria-label="Follow The Windows Animation Setting"><span></span></label></div>
+          </div>
+          <p class="hint">Press play to see one now, in your own chat box. Each moment picks one of its own at random. Dislike means it never plays by itself.</p>
+          <div id="animParts"></div>
+          <div class="reset"><button class="btn small" id="animReset">Reset To Defaults</button></div>
+        </div>
+      </details>
+      <details class="integ" id="wcGroup">
+        <summary><b>Group Animations</b><span class="sum-hint">when Companions are joined together</span></summary>
+        <div class="integ-body">
+          <p class="hint" id="grpAlone" hidden>Most of these play once Companions are joined: drag one against another on your desktop. Themed and Update Animations play on one Companion too.</p>
+          <div class="group">
+            <div class="line"><div class="what"><b>Play Animations</b><small>Off means joined Companions keep to their own, and none of these play. The same for every Companion and group.</small></div>
+              <label class="switch"><input type="checkbox" id="grpOn" aria-label="Play Animations"><span></span></label></div>
+          </div>
+          <div class="group">
+            <div class="sl"><div class="slh"><b>Animation Speed</b><button class="btn small" id="grpSpeedReset">Reset</button></div><small>How fast the eyes and the windows move.</small>
+              <input type="range" id="grpSpeed" min="50" max="200" step="5" aria-label="Animation Speed">
+              <div class="ends"><span>Half</span><b id="grpFast"></b><span>Double</span></div></div>
+            <div class="sl"><b>How Often</b><small>The little games in Idle Together, while you're using the PC. The rest play when something happens.</small>
+              <input type="range" id="grpEvery" min="0" max="7" aria-label="How Often">
+              <div class="ends"><span>Rarely</span><b id="grpOften"></b><span>Often</span></div></div>
+            <div class="sl"><b>How To Pick</b><small>When more than one could play. Press Like on your favourites below.</small>
+              <span class="seg" id="grpPick" role="group" aria-label="How To Pick"><button data-v="0">Surprise Me</button><button data-v="1">Take Turns</button><button data-v="2">Favourites More Often</button></span></div>
+          </div>
+          <h3>Good Manners</h3>
+          <div class="group">
+            <div class="line"><div class="what"><b>Never The Same One Twice In A Row</b><small>Unless it's the only one that fits.</small></div>
+              <label class="switch"><input type="checkbox" id="grpRepeat" aria-label="Never The Same One Twice In A Row"><span></span></label></div>
+            <div class="line"><div class="what"><b>Skip With A Click Or Typing</b><small>So an animation never holds you up.</small></div>
+              <label class="switch"><input type="checkbox" id="grpSkip" aria-label="Skip With A Click Or Typing"><span></span></label></div>
+            <div class="line"><div class="what"><b>Stay Still In Full-Screen Apps</b><small>Nothing moves over a film, game or presentation.</small></div>
+              <label class="switch"><input type="checkbox" id="grpFull" aria-label="Stay Still In Full-Screen Apps"><span></span></label></div>
+            <div class="line"><div class="what"><b>Follow The Windows Animation Setting</b><small>Stay still when Windows has animations turned off.</small></div>
+              <label class="switch"><input type="checkbox" id="grpWindows" aria-label="Follow The Windows Animation Setting"><span></span></label></div>
+          </div>
+          <h3>The Animations</h3>
+          <div id="grpParts"></div>
+          <div class="reset"><button class="btn small" id="grpReset">Reset To Defaults</button></div>
+        </div>
+      </details>
+      <details class="integ" id="wcBig">
+        <summary><b>Themed And Update Animations</b><span class="sum-hint">for one Companion, a group or the shared chat box</span></summary>
+        <div class="integ-body">
+          <p class="hint" style="margin-top:0">Every animation picks the right version for one Companion, a group of any size or the shared chat box.</p>
+          <div class="group">
+            <div class="line"><div class="what"><b>Play These Animations</b><small>Off means none of the ones below play. An update then shows on one Companion only.</small></div>
+              <label class="switch"><input type="checkbox" id="bigOn" aria-label="Play These Animations"><span></span></label></div>
+            <div class="line"><div class="what"><b>During An Update</b><small>With the update bar, percentage and version.</small></div>
+              <label class="switch"><input type="checkbox" id="bigUpdates" aria-label="During An Update"><span></span></label></div>
+            <div class="line"><div class="what"><b>Now And Then, Just For Fun</b><small>The same animations without the update parts.</small></div>
+              <label class="switch"><input type="checkbox" id="bigFun" aria-label="Now And Then, Just For Fun"><span></span></label></div>
+            <div class="line"><div class="what"><b>In The Shared Chat Box</b><small>They play on the shelf at the top. Typing ends them.</small></div>
+              <label class="switch"><input type="checkbox" id="bigBox" aria-label="In The Shared Chat Box"><span></span></label></div>
+            <div class="line"><div class="what"><b>Play Their Sounds</b><small>For the just for fun ones, following your volume and Quiet Hours. For updates, the switch is in Celebrations and Updates.</small></div>
+              <label class="switch"><input type="checkbox" id="bigSound" aria-label="Play Their Sounds"><span></span></label></div>
+            <div class="line"><div class="what"><b>Move Windows Into Place</b><small>Your Companions go into the shape it needs, then back where they were.</small></div>
+              <label class="switch"><input type="checkbox" id="bigMove" aria-label="Move Windows Into Place"><span></span></label></div>
+          </div>
+          <div class="group">
+            <div class="sl"><b>How Often</b><small>For the just for fun ones: each group, and each Companion that isn't joined. Updates always play one.</small>
+              <input type="range" id="bigEvery" min="0" max="7" aria-label="How Often, Themed And Update Animations">
+              <div class="ends"><span>Rarely</span><b id="bigOften"></b><span>Often</span></div></div>
+            <div class="sl"><div class="slh"><b>Animation Speed</b><button class="btn small" id="bigSpeedReset">Reset</button></div><small>How fast they move.</small>
+              <input type="range" id="bigSpeed" min="50" max="200" step="5" aria-label="Animation Speed, Themed And Update Animations">
+              <div class="ends"><span>Half</span><b id="bigFast"></b><span>Double</span></div></div>
+            <div class="sl"><b>How Many Take Part</b><small>Guests come in, or some step aside, and it goes back afterwards. Each animation can have its own number.</small>
+              <span class="seg" id="bigTake" role="group" aria-label="How Many Take Part"><button data-v="0">Whoever Is There</button><button data-v="255">Whatever Suits It Best</button><button data-v="-1">Choose A Number</button></span>
+              <span class="seg" id="bigNumber" role="group" aria-label="The Number That Take Part" hidden></span></div>
+            <div class="sl"><b>Size In The Chat Box</b><small>The themes from The Hive Ship to Longship can fill it. Moving the mouse over the box, typing or a new answer ends a big one at once.</small>
+              <span class="seg" id="bigSize" role="group" aria-label="Size In The Chat Box"><button data-v="0">Small</button><button data-v="1">Big When Idle</button><button data-v="2">Big</button></span></div>
+            <div class="sl"><b>Idle After</b><small>How long you have left the chat box alone.</small>
+              <span class="seg" id="bigIdle" role="group" aria-label="Idle After"><button data-v="1">1 min</button><button data-v="5">5 min</button><button data-v="15">15 min</button></span></div>
+            <div class="sl"><b>How To Pick</b><small>Press Like on your favourites below.</small>
+              <span class="seg" id="bigPick" role="group" aria-label="How To Pick, Themed And Update Animations"><button data-v="0">Surprise Me</button><button data-v="1">Take Turns</button><button data-v="2">Favourites More Often</button></span></div>
+          </div>
+          <p class="hint">Good Manners on the Group Animations page goes for these too.</p>
+          <h3>The Animations</h3>
+          <div id="bigParts"></div>
+          <div class="reset"><button class="btn small" id="bigReset">Reset To Defaults</button></div>
+        </div>
+      </details>
+      <details class="integ" id="wcShow">
+        <summary><b>Start-Up And Shutdown Animations</b><span class="sum-hint">how it comes and goes</span></summary>
+        <div class="integ-body">
+          <div class="group">
+            <div class="line"><div class="what"><b>Play Animations</b><small>Off means the window just pours out of the tray and back.</small></div>
+              <label class="switch"><input type="checkbox" id="showOn" aria-label="Play Animations"><span></span></label></div>
+            <div class="line"><div class="what"><b>On Start-Up</b></div>
+              <label class="switch"><input type="checkbox" id="showStart" aria-label="On Start-Up"><span></span></label></div>
+            <div class="line"><div class="what"><b>On Shutdown</b></div>
+              <label class="switch"><input type="checkbox" id="showStop" aria-label="On Shutdown"><span></span></label></div>
+            <div class="line"><div class="what"><b>On The Bot As Well</b><small>The bot plays the same eyes on its own screen.</small></div>
+              <label class="switch"><input type="checkbox" id="showBot" aria-label="On The Bot As Well"><span></span></label></div>
+          </div>
+          <div class="group">
+            <div class="sl"><b>How Often</b><small>Chance that one plays when it opens or closes.</small>
+              <input type="range" id="showChance" min="0" max="100" step="5" aria-label="How Often">
+              <div class="ends"><span>Never</span><b id="showOften"></b><span>Every Time</span></div></div>
+            <div class="sl"><b>Animation Speed</b><small>How fast the eyes and the window move.</small>
+              <input type="range" id="showSpeed" min="50" max="200" step="10" aria-label="Animation Speed">
+              <div class="ends"><span>Half</span><b id="showFast"></b><span>Double</span></div></div>
+            <div class="sl"><b>How To Pick</b>
+              <span class="seg" id="showPick" role="group" aria-label="How To Pick"><button data-v="0">Surprise Me</button><button data-v="1">Take Turns</button><button data-v="2">Favourites More Often</button></span></div>
+          </div>
+          <h3>Good Manners</h3>
+          <div class="group">
+            <div class="line"><div class="what"><b>Never The Same One Twice In A Row</b></div>
+              <label class="switch"><input type="checkbox" id="showRepeat" aria-label="Never The Same One Twice In A Row"><span></span></label></div>
+            <div class="line"><div class="what"><b>Skip With A Click</b><small>So an animation never holds you up.</small></div>
+              <label class="switch"><input type="checkbox" id="showSkip" aria-label="Skip With A Click"><span></span></label></div>
+            <div class="line"><div class="what"><b>Stay Still In Full-Screen Apps</b></div>
+              <label class="switch"><input type="checkbox" id="showFull" aria-label="Stay Still In Full-Screen Apps"><span></span></label></div>
+            <div class="line"><div class="what"><b>Follow The Windows Animation Setting</b><small>Stay still when Windows has animations turned off.</small></div>
+              <label class="switch"><input type="checkbox" id="showWindows" aria-label="Follow The Windows Animation Setting"><span></span></label></div>
+          </div>
+          <h3>The Animations</h3>
+          <div class="group" id="showList"></div>
+          <div class="reset"><button class="btn small" id="showReset">Reset To Defaults</button></div>
+        </div>
+      </details>
+      <details class="integ" id="wcBot">
+        <summary><b>Companion link</b><span class="sum-hint">talk to the bot, see it here</span></summary>
+        <div class="integ-body">
+          <div class="line" style="border-top:0"><div class="what"><b>Show the bot's answers here too</b><small>Talk to the bot and the answer appears on the companion as well. The bot does the speaking, so you don't hear it twice.</small></div>
+            <label class="switch"><input type="checkbox" id="deskFollow" aria-label="Show the bot's answers here too"><span></span></label></div>
+          <p class="hint" style="margin:10px 0 0">Always shared between the two: the AI and its conversation, timers, and pages you ask for ("show my stats").</p>
+          <div class="toolbar" style="margin-top:10px"><button class="btn small" data-wcgo="pb">Pages and buttons</button><button class="btn small" data-wcgo="aiusage">AI and usage</button><button class="btn small" data-wcgo="voice">Sound</button></div>
+        </div>
+      </details>
+      <details class="integ" id="wcHow">
+        <summary><b>How to use it</b><span class="sum-hint">mouse and keyboard</span></summary>
+        <div class="integ-body"><ul class="hint" style="margin:0;padding-left:18px;line-height:1.7">
+          <li><b>Move it:</b> drag its black border.</li><li><b>Type a question:</b> click the face. Enter asks, Esc closes the field.</li><li><b>Talk:</b> hold the face, speak, let go.</li><li><b>Conversation box:</b> double-click the face. Hold the microphone button to talk, Esc closes it.</li><li><b>Thought bubble:</b> click it to see each step while it thinks.</li><li><b>Speech bubble:</b> the mouse wheel scrolls a long answer, a click puts it away.</li>
+          <li><b>Press a button:</b> click it. Your keyboard stays with the program you're using.</li><li><b>Change page:</b> drag sideways across the screen.</li><li><b>New chat, sizes and more:</b> right-click it.</li></ul></div>
+      </details>
+    </section>
+    <section id="s-bots" hidden>
+      <h1>Bots</h1>
+      <p class="lead"></p>
+      <div id="devBots"><div id="btMine"><div class="card" id="btHead" hidden></div><div class="prof"><div class="card" id="btList"></div><div class="card" id="btCard"></div></div><p class="err" id="btErr" role="alert"></p><div class="card" id="btUsual" hidden></div></div><div id="btLinks"></div><div id="btIdle"><div class="card"><div class="line"><div class="what"><b>Idle Screen for Each Bot</b><small>Give every room the page it needs.</small></div><div class="seg" id="btIdleEach" role="group" aria-label="Idle screen for each bot"></div></div></div><div id="btIdleAt"></div><p class="hint">You can still swipe to any page on a bot. Alerts, timers and questions still come up on top.</p></div><details class="integ" id="btAlerts" open><summary><b>Alerts</b><span class="pill" id="btAlertsPill"></span><span class="sum-hint">which bots tell you things</span></summary><div class="integ-body" id="btAlertsAt"></div></details><div id="btIntercom">
+      <details class="integ" id="pstAnim" hidden>
+        <summary><b>Message Animations</b><span class="sum-hint">when something is sent or comes in</span></summary>
+        <div class="integ-body">
+          <div class="group">
+            <div class="line"><div class="what"><b>Play Animations</b><small>Off means messages and announcements just appear, as they do now.</small></div>
+              <label class="switch"><input type="checkbox" id="pstOn" aria-label="Play Animations"><span></span></label></div>
+            <div class="line"><div class="what"><b>On Bots</b><small>Every bot of yours with a screen.</small></div>
+              <label class="switch"><input type="checkbox" id="pstBots" aria-label="On Bots"><span></span></label></div>
+            <div class="line"><div class="what"><b>On Windows Companions</b><small>On their own, joined together, and with the chat box open.</small></div>
+              <label class="switch"><input type="checkbox" id="pstDesk" aria-label="On Windows Companions"><span></span></label></div>
+          </div>
+          <div class="group">
+            <div class="sl"><div class="slh"><b>Animation Speed</b><button type="button" class="btn small" id="pstSpeedReset">Reset</button></div><small>How quickly a message gets to you, too.</small>
+              <input type="range" id="pstSpeed" min="50" max="200" step="5" aria-label="Animation Speed">
+              <div class="ends"><span>Half</span><b id="pstFast"></b><span>Double</span></div></div>
+            <div class="sl"><b>How Often</b><small>The rest of the time, the words just appear.</small>
+              <input type="range" id="pstOften" min="10" max="100" step="10" aria-label="How Often">
+              <div class="ends"><span>Now And Then</span><b id="pstTimes"></b><span>Every Time</span></div></div>
+            <div class="sl"><b>How To Pick</b><small>When more than one could play. Press Like on your favourites below.</small>
+              <span class="seg" id="pstPick" role="group" aria-label="How To Pick"><button type="button" data-v="0">Surprise Me</button><button type="button" data-v="1">Take Turns</button><button type="button" data-v="2">Favourites More Often</button></span></div>
+          </div>
+          <h3>Good Manners</h3>
+          <div class="group">
+            <div class="line"><div class="what"><b>Words First When It's Urgent</b><small>An urgent message is up in a quarter of a second, whatever the speed.</small></div><span class="pill always">Always On</span></div>
+            <div class="line"><div class="what"><b>Never The Same One Twice In A Row</b><small>Unless it's the only one that fits.</small></div>
+              <label class="switch"><input type="checkbox" id="pstRepeat" aria-label="Never The Same One Twice In A Row"><span></span></label></div>
+            <div class="line"><div class="what"><b>Skip With A Tap, Click Or Typing</b><small>Straight to the words.</small></div>
+              <label class="switch"><input type="checkbox" id="pstSkip" aria-label="Skip With A Tap, Click Or Typing"><span></span></label></div>
+            <div class="line"><div class="what"><b>Stay Still In Full-Screen Apps</b><small>For Companions: nothing moves over a film, game or presentation.</small></div>
+              <label class="switch"><input type="checkbox" id="pstFull" aria-label="Stay Still In Full-Screen Apps"><span></span></label></div>
+            <div class="line"><div class="what"><b>Follow The Windows Animation Setting</b><small>For Companions: stay still when Windows has animations turned off.</small></div>
+              <label class="switch"><input type="checkbox" id="pstWindows" aria-label="Follow The Windows Animation Setting"><span></span></label></div>
+          </div>
+          <h3>The Animations</h3>
+          <div id="pstParts"></div>
+          <div class="reset"><button type="button" class="btn small" id="pstReset">Reset To Defaults</button></div>
+        </div>
+      </details>
+      </div></div>
+    </section>
+    <section id="s-device" hidden>
+      <h1>Settings and updates</h1>
+      <p class="lead">Updates, repairs, how this app looks and starts, and the bot's connection. Open the one you need.</p>
+      <details class="integ" id="devUpd" open>
+        <summary><b>Updates</b><span class="pill" id="updPill"></span><span class="sum-hint">the app and the bot's firmware</span></summary>
+        <div class="integ-body"><div class="plain" id="devUpdAt"></div></div>
+      </details>
+      <div id="devMore">
+        <div class="card" id="bridgeCard">
+          <div class="line"><div class="what"><b>App and Firmware Update</b><small>Rebuilds the app on this PC, restarts it, then updates the bots.</small></div>
+            <button class="btn primary" data-build="bridge">Update All</button></div>
+          <div class="uprog" data-uprog="bridge update" hidden><div class="t"><b role="status"></b><span></span></div><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><div></div></div><div class="w"><small></small><small class="left"></small></div><ol hidden><li>Build the App</li><li>Restart</li><li>Update the Bot</li></ol><button class="btn small" type="button">See the log</button></div>
+        </div>
+        <div class="card">
+          <div class="line"><div class="what"><b>Wireless Firmware Update</b><small id="otaHint">Bots only, over Wi-Fi. One at a time, and it stops if one fails.</small></div>
+            <button class="btn" data-build="ota" id="otaBtn">Update Bots</button></div>
+          <div class="uprog" data-uprog="ota fw" hidden><div class="t"><b role="status"></b><span></span></div><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><div></div></div><div class="w"><small></small><small class="left"></small></div><ol hidden><li>Build the App</li><li>Restart</li><li>Update the Bot</li></ol><button class="btn small" type="button">See the log</button></div>
+          <div class="bar" id="otaBar" hidden><div></div></div>
+        </div>
+        <div class="card">
+          <div class="line"><div class="what"><b>First Install, Updates and Repair by USB</b><small id="flashHint">Plug one bot into this PC with a USB-C cable.</small></div>
+            <button class="btn" data-build="flash" id="flashBtn">Build and Flash</button></div>
+          <div class="ports"><button class="btn small" id="ports">Find Ports</button><select id="port" aria-label="USB port"></select></div>
+          <div class="err" id="portErr"></div>
+          <div class="uprog" data-uprog="flash" hidden><div class="t"><b role="status"></b><span></span></div><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><div></div></div><div class="w"><small></small><small class="left"></small></div><ol hidden><li>Build the App</li><li>Restart</li><li>Update the Bot</li></ol><button class="btn small" type="button">See the log</button></div>
+        </div>
+        <details class="integ" id="logCard">
+          <summary><b>Log</b><span class="sum-hint">what happened during the last build</span></summary>
+          <div class="integ-body"><div class="log" id="log" aria-live="off"></div><div class="toolbar" style="justify-content:flex-end;margin:10px 0 0"><button class="btn small" id="clearLog">Clear</button></div></div>
+        </details>
+      </div>
+      <details class="integ" id="devSec">
+        <summary><b>Security Posture</b><span class="pill" id="secPill"></span><span class="sum-hint">the main protections, checked for you</span></summary>
+        <div class="integ-body">
+          <div class="toolbar" style="justify-content:space-between"><p class="hint" id="postureSummary" style="margin:0">Checking the security controls…</p><button class="btn small" id="postureCheck">Re-check</button></div>
+          <div id="postureList"></div>
+        </div>
+      </details>
+      <details class="integ" id="devApp">
+        <summary><b>App settings</b><span class="sum-hint">Basic or Advanced, start with Windows, light or dark, text size</span></summary>
+        <div class="integ-body">
+          <div class="line" style="border-top:0"><div class="what"><b>What You See</b><small>Basic hides the extras. It never switches anything off.</small></div>
+            <select id="viewSel" aria-label="What you see"><option value="basic">Basic</option><option value="advanced">Advanced</option></select></div>
+          <div id="viewExtras"></div>
+          <div class="line"><div class="what"><b>Start with Windows</b><small>DeskBudai starts by itself when you sign in to this PC, so the bot connects without you opening anything.</small></div>
+            <select id="autoStart" aria-label="Start with Windows">
+              <option value="off">Off</option><option value="background">In the background</option><option value="window">With this window open</option>
+            </select></div><div class="err" id="autoErr"></div>
+          <div class="line"><div class="what"><b>Light or dark</b></div>
+            <select id="themeSel" aria-label="Light or dark"><option value="">Same as Windows</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+          <div class="line"><div class="what"><b>Text size</b><small>Scales everything in this app.</small></div>
+            <select id="textSize" aria-label="Text size"><option value="0.9">Small</option><option value="1">Normal</option><option value="1.15">Large</option><option value="1.3">Larger</option><option value="1.5">Largest</option></select></div>
+          <div class="line" id="shortcutCard"><div class="what"><b>Desktop Shortcut</b><small>A DeskBudai icon on the desktop that opens this app, and starts the bridge if it isn't running.</small><span class="err" id="scMsg" style="color:var(--muted)"></span></div>
+            <button class="btn small" id="shortcut">Create Shortcut</button></div>
+        </div>
+      </details>
+      <details class="integ" id="devStudio">
+        <summary><b>Studio mode</b><span class="pill" id="stPill"></span><span class="sum-hint">keeps out of the way of music and video work</span></summary>
+        <div class="integ-body">
+          <div class="line" style="border-top:0"><div class="what"><b>Studio mode</b><small>Pauses the wake word and closes its speech program, and the companion stops playing about. You can also say "Studio Mode on" or "Studio Mode off" to the bot or the Companion. While it's on they aren't listening for the wake word, so hold the face to talk; your buttons work as usual. On the bot: hold the middle side button for a second, until it ticks, and let go.</small></div>
+            <label class="switch"><input type="checkbox" id="studioOn" aria-label="Studio mode"><span></span></label></div>
+          <div class="line"><div class="what"><b>Show It in the Top Bar</b><small>Keeps a switch for it at the top of this app, on every tab.</small></div>
+            <label class="switch"><input type="checkbox" id="studioBar" aria-label="Show Studio Mode in the top bar"><span></span></label></div>
+          <div class="line"><div class="what"><b>Come on by itself</b><small>While one of these is open on this PC. It goes off again when you close it.</small></div>
+            <label class="switch"><input type="checkbox" id="studioAuto" aria-label="Come on by itself"><span></span></label></div>
+          <div class="chips" id="stApps" style="margin:4px 0 10px"></div>
+          <div class="pa-add"><select id="stPick" aria-label="Add a program"><option value="">Add a program…</option></select>
+            <button class="btn small" id="stBrowse">Browse this PC…</button><input type="file" id="stFile" accept=".exe,.lnk" hidden></div>
+          <p class="hint" style="margin:8px 0 0">Not in the list? Browse to its program file (it ends in .exe), often in C:\Program Files. Only its name is used: the file isn't opened or copied.</p><div class="err" id="stErr"></div>
+        </div>
+      </details>
+      <details class="integ" id="devUse">
+        <summary><b>PC resources</b><span class="pill" id="usePill"></span><span class="sum-hint">the processor and memory DeskBudai uses</span></summary>
+        <div class="integ-body"><p class="hint" id="useNow">Measuring…</p><div class="kv" id="useKv" style="grid-template-columns:1fr auto auto;max-width:560px"></div>
+          <p class="hint" style="margin:12px 0 0">The processor figure is a share of the whole PC, measured every few seconds while this is open. This window isn't counted: it closes without stopping anything.</p></div>
+      </details>
+      <div class="card" id="devHelp">
+        <div class="line"><div class="what"><b>Setup Wizard</b><small>Walk through everything again, one step at a time.</small></div><button class="btn primary small" id="devWizard">Run the Setup Wizard</button></div>
+        <div class="line"><div class="what"><b>Setup Guide</b><small>A short list of the steps, shown on screen as you go.</small></div><button class="btn small" id="devGuide">Show the Guide</button></div>
+      </div>
+      <details class="integ" id="devConn">
+        <summary><b>Connection settings</b><span class="pill" id="connPill"></span><span class="sum-hint">Wi-Fi, this PC, token</span></summary>
+        <div class="integ-body">
+          <p class="hint">Only needed if your router, Wi-Fi password or this PC's address changes.</p>
+          <div class="note" id="setupState" hidden></div>
+          <div class="crow"><div class="what"><b>1. Wi-Fi</b><small>A 2.4 GHz network. The bot has no 5 GHz radio.</small><small id="suScanMsg" role="status"></small></div><div class="ctl"><input type="text" id="suSsid" list="suNets" maxlength="32" placeholder="Network name" aria-label="Network name" spellcheck="false"><datalist id="suNets"></datalist><input type="password" id="suPass" maxlength="63" autocomplete="new-password" aria-label="Wi-Fi password"><button class="btn small" id="suScan">Find Networks</button></div></div>
+          <div class="crow"><div class="what"><b>2. This PC</b><small>This PC's address on your home network<span id="suPort"></span>.</small></div><div class="ctl"><input type="text" id="suIp" list="suIps" aria-label="This PC's address" spellcheck="false"><datalist id="suIps"></datalist></div></div>
+          <div class="crow"><div class="what"><b>3. Token</b><small>A secret the bot shows the app. Made for you.</small><small id="suTok"></small><small id="suTokState"></small></div><div class="ctl"><button class="btn small" type="button" id="suNewTokBtn" aria-pressed="false">Make a New One</button><input type="checkbox" id="suNewTok" hidden></div></div>
+          <div class="crow"><div class="what"><b>4. Send to the Bot</b><small id="suWhat"></small><small id="suHow"></small></div><div class="ctl"><button class="btn primary" id="suSave">Save and Send</button><div id="suMsg" role="status"></div></div></div>
+          <div class="crow"><div class="what"><b>Forget Wi-Fi on the Bot</b><small>Wipes the Wi-Fi and PC details, for example before giving it away.</small></div><div class="ctl"><select id="suForgetWho" aria-label="Which bot forgets its Wi-Fi" hidden></select><button class="btn small" id="suForget">Forget</button><div id="suForgetMsg" role="status"></div></div></div>
+        </div>
+      </details>
+      <div id="devProf"><div class="prof"><div class="card" id="prList"></div><div class="card" id="prCard"></div></div><p class="err" id="prErr" role="alert"></p></div>
+    </section>
+  </main>
+
+  <div class="divider" data-pane="aside" role="separator" aria-orientation="vertical" aria-label="Resize the preview pane" tabindex="0" title="Drag to resize, double-click to reset"></div>
+  <aside>
+    <div id="guide" hidden></div>
+    <div class="cap" data-pv><span id="pvName">Preview</span><span>480 × 480</span></div>
+    <div class="device" data-pv><canvas id="pv" width="480" height="480" role="img" aria-label="Preview of the bot's screen"></canvas></div>
+    <div class="btns" data-pv><button class="btn small" id="showOnBot">Show on bot</button></div>
+    <button class="btn primary wc-only" id="wcChat2">Open the conversation</button><button class="btn wc-only" id="wcPop2">Show it now</button>
+    <div class="btninfo" id="btnInfo" hidden role="status" aria-live="polite"></div>
+  </aside>
+</div>
+
+<dialog id="voicesDlg" class="bdlg" aria-label="More voices"><button class="btn small bdlg-x" data-close>Close</button><div id="voicesDlgAt"></div></dialog>
+<dialog id="wizard" aria-labelledby="wzTitle"><div id="wzBody"></div></dialog>
+<script src="/in.js"></script>
+<script src="/util.js"></script>
+<script src="/drag.js"></script>
+<script src="/app.js"></script>
+<script src="/programs.js"></script>
+<script src="/calendar.js"></script>
+<script src="/notes.js"></script>
+<script src="/wizard.js"></script>
+<script src="/layout.js"></script>
+<script src="/bots.js"></script>
+<script src="/profiles.js"></script>
+<script src="/nfc.js"></script>
+<script src="/routines.js"></script>
+<script src="/taskgroups.js"></script>
+<script src="/keyboard.js"></script>
+<script src="/askall.js"></script>
+<script src="/aisetup.js"></script>
+<script src="/pictures.js"></script>
+<script src="/companions.js"></script>
+<script src="/chatfilms.js"></script>
+<script src="/groupanim.js"></script>
+<script src="/postanim.js"></script>
+<script src="/nonet.js"></script>
+<script src="/links.js"></script>
+<script src="/intercom.js"></script>
+<script src="/faces.js"></script>
+<script src="/overview.js"></script>
+<script src="/sound.js"></script>
+<script src="/connect.js"></script>
+<script src="/organiser.js"></script>
+<script src="/evenings.js"></script>
+<script src="/sounds.js"></script>
+<script src="/local.js"></script>
+<script src="/downloads.js"></script>
+<script src="/animations.js"></script>
+<script src="/platform.js"></script>
+<script src="/claudecontrol.js"></script>
+<script src="/may.js"></script>
+<script src="/subtabs.js"></script>
+<script src="/view.js"></script>
+<script src="/search.js"></script>
+</body>
+</html>

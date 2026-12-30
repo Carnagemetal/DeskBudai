@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeskBudai</title>
+<link rel="icon" href="/icon.svg">
+<style>
+@font-face{font-family:"DB Head";src:url("/fonts/poppins-bold.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"DB Text";src:url("/fonts/inter-regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"DB Text";src:url("/fonts/inter-semibold.woff2") format("woff2");font-weight:600 700}
+:root{color-scheme:light;--bg:#f4f4f6;--field:#fff;--text:#17171c;--muted:#4f4f5a;--line:#aeaeba;--hover:#e8e8ed;--fill:#5a41d8;--on-fill:#fff;--bad:#a8201a}
+:root[data-mode=dark]{color-scheme:dark;--bg:#131316;--field:#16161a;--text:#f5f5f7;--muted:#c6c6cf;--line:#5b5b68;--hover:#292930;--fill:#8f7df2;--on-fill:#120e20;--bad:#ffaaa1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--text);font:16px/1.5 "DB Text","Segoe UI",system-ui,sans-serif}
+main{width:100%;max-width:640px;text-align:center}
+main>div{animation:up .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+h1{font:700 32px/1.2 "DB Head","DB Text",sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+p{margin:0;color:var(--muted)}
+button{font:inherit;font-weight:600;font-size:15px;padding:10px 20px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
+button:hover{background:var(--hover)} button:disabled{opacity:.5;cursor:default}
+button.main{background:var(--fill);border-color:var(--fill);color:var(--on-fill)}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+#faces{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:30px 0 0}
+#faces button{border:0;border-radius:28px;padding:12px 10px;width:132px}
+.face{display:block;width:96px;height:96px;margin:0 auto;border-radius:27px;background:#000;border:2.5px solid var(--c);position:relative;transition:transform .2s}
+#faces button:hover .face{transform:translateY(-3px)}
+.face.big{width:120px;height:120px;border-radius:34px;margin-bottom:18px}
+.face i{position:absolute;top:35%;width:17%;height:30%;border-radius:40px;background:#fff;transition:transform .22s cubic-bezier(.3,1.5,.5,1)}
+.face i:first-child{left:25%}.face i:last-child{right:25%}
+.face.shut i{transform:scaleY(.16)}
+#faces b{display:block;margin-top:12px;overflow-wrap:anywhere}#faces small{display:block;color:var(--muted);font-size:13px}
+.boxes{position:relative;display:inline-flex;gap:12px;margin:24px 0 0}
+.boxes span{width:52px;height:60px;border-radius:16px;border:1.5px solid var(--line);background:var(--field);display:grid;place-items:center}
+.boxes span.on::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--text)}
+.boxes input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:text}
+.boxes input:focus~span.next{border-color:var(--fill);outline:3px solid color-mix(in srgb,var(--fill) 35%,transparent)}
+.no{animation:no .35s}@keyframes no{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+#code{font:600 22px/1 ui-monospace,Consolas,monospace;letter-spacing:.2em;text-align:center;width:190px;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--field);color:var(--text)}
+form.row{align-items:center}
+.name{font:inherit;font-size:17px;text-align:center;width:300px;max-width:100%;padding:12px 18px;border-radius:22px;border:1px solid var(--line);background:var(--field);color:var(--text)}.pins{width:144px}
+:focus-visible{outline:3px solid var(--fill);outline-offset:2px}
+#err{color:var(--bad);margin:18px 0 0;min-height:24px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){main>div,.no{animation:none}.face,.face i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div id="door" hidden>
+    <span class="face big" style="--c:#8f7df2"><i></i><i></i></span>
+    <h1>Sign In to DeskBudai</h1>
+    <p>So that only you can change its settings on this PC. You only need to do this once in each browser.</p>
+    <div class="row"><button class="main" id="open">Open DeskBudai</button><button id="ask">Show Me a Code</button></div>
+  </div>
+  <div id="pick" hidden>
+    <h1>Who's Using DeskBudai?</h1>
+    <p>Each profile has its own settings, notes and bot.</p>
+    <div id="faces"></div>
+    <div class="row"><button id="add">+ Add a Profile</button></div>
+  </div>
+  <form id="new" hidden>
+    <h1>Add a Profile</h1>
+    <p>It starts with the usual settings. The PIN is four figures. You can add a bot afterwards.</p>
+    <div class="row"><input id="newName" class="name" maxlength="30" autocomplete="off" placeholder="Your name" aria-label="Your name"></div>
+    <div class="row"><input id="newPin" class="name pins" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="PIN" aria-label="PIN, four figures"><input id="newPin2" class="name pins" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="PIN again" aria-label="PIN again"></div>
+    <div class="row"><button type="button" id="newBack">Back</button><button class="main" id="newGo">Add Profile</button></div>
+  </form>
+  <div id="pin" hidden>
+    <span class="face big shut" id="pinFace"><i></i><i></i></span>
+    <h1 id="hello"></h1>
+    <p id="pinSay">Type your PIN. The eyes open when it's right.</p>
+    <div class="boxes" id="boxes"><input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="Your four-figure PIN"><span></span><span></span><span></span><span></span></div>
+    <div class="row"><button id="back">Back</button><button id="forgot">Forgotten? Show a Code on My Bot</button></div>
+  </div>
+  <form class="row" id="form" hidden><input id="code" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="Six-figure code"><button class="main">Sign In</button></form>
+  <div id="wait" hidden><span class="face big" id="waitFace"><i></i><i></i></span><h1 id="waitSay"></h1><p>This takes a few seconds.</p></div>
+  <p id="err" role="alert"></p>
+</main>
+<script src="/login.js"></script>
+</body>
+</html>

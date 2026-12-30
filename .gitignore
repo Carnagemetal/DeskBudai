@@ -1,0 +1,108 @@
+# Only source code, docs, templates and build settings go into git.
+# Everything below is made on your PC by the setup, the app or a build,
+# and some of it holds your token, Wi-Fi details or API keys.
+
+# ---- made by the setup (private: never commit) ----
+# bridge config: created on first run, holds the token; plus its backups and temp copies
+deskbot_config.json
+deskbot_config.json.*
+# API keys for Claude, ChatGPT and Grok, saved from the AI tab
+deskbot_keys.json
+deskbot_keys.json.*
+# the app page's sign-in key, and the private half of the release key
+deskbot_app.json*
+deskbot_mcp.json*
+deskbot_nfc.json*
+deskbot_routines.json*
+deskbot_tasks.json*
+deskbot_jobs.json*
+/deskbot_jobs/
+deskbot_downloads.json*
+deskbot_faces.json*
+# Intercom: who is paired and their keys, messages and voice notes
+deskbot_intercom.json*
+/intercom/
+# a backup about to be put back, and backups themselves
+deskbot_restore.json*
+*.backup
+# where the Companions were in the middle of an update
+deskbot_gather.json*
+# who has a profile here, and everything in the other profiles
+deskbot_profiles.json*
+deskbot_bots.json*
+/profiles/
+deskbot_release_key.txt
+# the bot's Wi-Fi name and password, PC address and token, written by the Setup tab
+deskbot-fw/src/secrets.rs
+deskbot-fw/src/secrets.rs.*
+# the Wi-Fi details the app sends to the bot
+deskbot_net.json
+deskbot_net.json.*
+**/secrets.rs
+!deskbot-fw/secrets.example.rs
+
+# ---- made by the app while running ----
+deskbot_day.json*
+deskbot_calendar*.json*
+deskbot_notes*.json*
+deskbot_usage.json
+deskbot_history.json*
+deskbot_chats*.json*
+# where the desktop DeskBudai sits, its size and settings
+deskbot_desktop*.json
+deskbot_build_secs
+deskbot_bot_secs
+deskbot_update_pending
+deskbot_usage.json.*
+# damaged files put aside: they hold the same private things
+deskbot_*.unread*.json*
+deskbot_cue_*.wav
+deskbot.ico
+deskbudai-violet.ico
+*.lnk
+last_voice.wav
+last_claude_run.txt
+*.tmp
+__pycache__/
+*.bak
+*.log
+
+# ---- build output ----
+/target/
+/deskbot-fw/target/
+*.elf
+*.bin
+# (but the chat box films kept as recordings are part of the program)
+!desktop/src/film/rec/*.bin
+*.exe
+*.exe.old
+# the release build's output
+/DeskBudai/
+/out/
+notes.md
+*.pdb
+
+# ---- downloaded speech tools and voices (see the README) ----
+/whisper/
+/piper/
+/voices/
+*.onnx
+*.onnx.json
+*.part
+*.zip
+*.dll
+espeak-ng-data/
+
+# ---- editor and Windows clutter ----
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# ---- the screen simulator (tools/screen-sim) ----
+/tools/screen-sim/target/
+/desktop/target/
+/tools/screen-sim/out/
+# films and pictures of ideas
+/mockups/

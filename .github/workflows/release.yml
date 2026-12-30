@@ -1,0 +1,134 @@
+# Builds the ready-made DeskBudai download when a version tag is pushed (git tag v0.3.0; git push --tags):
+# the Windows app, espflash, and the bot's firmware with no Wi-Fi details built in (the app sends
+# those to the bot). The zip goes on the GitHub release, where the app's update check finds it.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+# nothing here can change the repository but the last job, which runs none of the build tools
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Rust and the ESP32 toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          sudo apt-get update && sudo apt-get install -y libudev-dev pkg-config
+          cargo install espup --version 0.19.0 --locked
+          espup install
+          cargo install espflash --version 4.7.0 --locked
+
+      - name: Build the firmware for each board, and make the images (no Wi-Fi details built in)
+        working-directory: deskbot-fw
+        run: |
+          . $HOME/export-esp.sh
+          cp secrets.example.rs src/secrets.rs
+          VERSION=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          TAG="${GITHUB_REF_NAME#v}"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$VERSION" != "$TAG" ]; then
+            echo "The firmware's Cargo.toml says $VERSION but the tag is $GITHUB_REF_NAME"; exit 1
+          fi
+          mkdir -p ../out/firmware
+          ELF=target/xtensa-esp32s3-none-elf/release/deskbot-fw
+          # the board's feature, and what its files are called (src/boards.rs)
+          while read -r BOARD FILE; do
+            cargo build --release --locked --no-default-features --features "$BOARD" </dev/null
+            # everything for a USB flash from address 0 (bootloader, partition table, app; the
+            # "which slot" record is left blank so the bot starts this app)
+            espflash save-image --chip esp32s3 --merge "$ELF" "../out/firmware/$FILE-full.bin" </dev/null
+            # just the app, for wireless updates
+            espflash save-image --chip esp32s3 "$ELF" "../out/firmware/$FILE-app.bin" </dev/null
+          done <<'BOARDS'
+          waveshare-amoled-216 deskbudai-fw
+          devkitc-s3 deskbudai-fw-devkitc-s3
+          BOARDS
+          for F in deskbudai-fw deskbudai-fw-devkitc-s3; do test -s "../out/firmware/$F-full.bin"; test -s "../out/firmware/$F-app.bin"; done
+          echo "$VERSION" > ../out/firmware/version.txt
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: firmware
+          path: out/firmware
+
+  windows:
+    needs: firmware
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Build the app
+        run: |
+          rustup toolchain install stable --profile minimal
+          cargo build --release --locked
+          cargo install espflash --version 4.7.0 --locked
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: firmware
+          path: DeskBudai/firmware
+
+      - name: Make the zip
+        shell: pwsh
+        run: |
+          Copy-Item target\release\deskbot-bridge.exe DeskBudai\DeskBudai.exe
+          Copy-Item "$env:USERPROFILE\.cargo\bin\espflash.exe" DeskBudai\espflash.exe
+          Copy-Item README.md, CHANGELOG.md, LICENSE.md, NOTICE, deskbot_config.example.json DeskBudai\
+          Copy-Item LICENSES DeskBudai\LICENSES -Recurse
+          $tool = Get-Item "$env:USERPROFILE\.cargo\registry\src\*\espflash-4.7.0\Cargo.toml"
+          python tools\licences.py DeskBudai\THIRD-PARTY-LICENSES.txt $tool.FullName
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Compress-Archive -Path DeskBudai -DestinationPath DeskBudai-windows.zip
+
+      - name: Release notes from CHANGELOG.md
+        shell: pwsh
+        run: |
+          $v = "$env:GITHUB_REF_NAME".TrimStart("v")
+          $text = Get-Content CHANGELOG.md -Raw
+          $m = [regex]::Match($text, "(?ms)^## \[$([regex]::Escape($v))\][^\n]*\n(.*?)(?=^## \[|\z)")
+          if (-not $m.Success) { Write-Error "CHANGELOG.md has no entry for ${v}: add one before tagging"; exit 1 }
+          Set-Content notes.md $m.Groups[1].Value.Trim()
+
+      - name: Sign the zip
+        shell: pwsh
+        env:
+          DESKBOT_RELEASE_KEY: ${{ secrets.DESKBOT_RELEASE_KEY }}
+        run: |
+          # no key yet: the app then checks GitHub's checksum only
+          if (Select-String -Path release_key.pub -Pattern '^[^#\s]' -Quiet) {
+            .\DeskBudai\DeskBudai.exe sign DeskBudai-windows.zip
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release
+          path: |
+            DeskBudai-windows.zip
+            DeskBudai-windows.zip.sig
+            notes.md
+
+  publish:
+    if: github.ref_type == 'tag'
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: release
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" DeskBudai-windows.zip* --title "DeskBudai ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag

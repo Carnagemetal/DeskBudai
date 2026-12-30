@@ -1,0 +1,29 @@
+# The desktop DeskBudai: the bot's own screens, face and messages (compiled from deskbot-fw/src as
+# they are) in a small always-on-top window. Part of the bridge program: `deskbot-bridge desktop`.
+[package]
+name = "deskbudai-desktop"
+version = "0.12.3"
+license = "PolyForm-Noncommercial-1.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+embedded-graphics = "0.8"
+u8g2-fonts = { version = "0.9", features = ["embedded_graphics_textstyle"] }
+embassy-sync = "0.8"
+critical-section = { version = "1", features = ["std"] }
+allocator-api2 = { version = "0.3", default-features = false, features = ["alloc"] }
+esp-alloc = { path = "stubs/esp-alloc" }
+tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd"] }
+ttf-parser = "0.25"
+memmap2 = "0.9"
+anyhow = "1"
+serde_json = "1"
+cpal = "0.16"
+tungstenite = "0.30"
+brotli-decompressor = { version = "5", default-features = false, features = ["std"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp"] }
+nnnoiseless = { version = "0.5.2", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Media", "Win32_System_DataExchange", "Win32_System_Com", "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging"] }

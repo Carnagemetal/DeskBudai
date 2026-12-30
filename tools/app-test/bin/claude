@@ -1,0 +1,47 @@
+#!/usr/bin/python3
+# stand-in for Claude Code: slow to start, then writes its answer a word at a time
+import sys,json,time,os
+a=sys.argv; live='--input-format' in a
+open('/tmp/e2e/claude.log','a').write(('live ' if live else 'once ')+' '.join(x[:30] for x in a[1:])+'\n')
+# (a test can say which plan, and give the limits that come with an answer)
+try: SAY=json.load(open('/tmp/e2e/claude_says.json'))
+except OSError: SAY={}
+if a[1:3]==['auth','status']: print(json.dumps({"loggedIn":True,"authMethod":"claude.ai","subscriptionType":SAY.get('plan','pro')})); sys.exit()
+if a[1:2]==['mcp']: # its list of servers, as the real one keeps it
+    f=os.path.expanduser('~/.claude.json')
+    try: d=json.load(open(f))
+    except OSError: d={}
+    l=d.setdefault('mcpServers',{})
+    if a[2]=='add':
+        n=a.index('--'); name=a[n-1]
+        if name in l: print(f'MCP server {name} already exists in user config',file=sys.stderr); sys.exit(1)
+        l[name]={"type":"stdio","command":a[n+1],"args":a[n+2:],"env":{}}
+    elif a[2]=='remove' and a[3] in l: del l[a[3]]
+    else: sys.exit('No such server')
+    json.dump(d,open(f,'w')); sys.exit()
+time.sleep(2.5)
+def out(d): print(json.dumps(d),flush=True)
+ANS="The tallest mountain in Wales is Yr Wyddfa. It is one thousand and eighty five metres high, and it has a railway to the top. The Llanberis path is the easiest walk.\n[[do: show pc stats]]"
+ANS=SAY.get('answer',ANS)
+def answer(q):
+    time.sleep(.8)
+    if live: out({"type":"system","subtype":"init","model":SAY.get('model','claude-haiku-9')})
+    if 'limits' in SAY: out({"type":"rate_limit_event","rate_limit_info":SAY['limits']})
+    for w in ANS.split(' '):
+        if live: out({"type":"stream_event","event":{"type":"content_block_delta","delta":{"type":"text_delta","text":w+' '}}})
+        time.sleep(.12)
+    out({"type":"result","subtype":"success","is_error":False,"result":ANS,"usage":{"input_tokens":10,"output_tokens":40}})
+if live:
+    for l in sys.stdin:
+        m=json.loads(l)
+        if m.get('type')=='control_request' and m['request']['subtype']=='get_usage':
+            out({"type":"control_response","response":{"subtype":"success","request_id":m['request_id'],"response":{"rate_limits":{"model_scoped":[{"display_name":n} for n in SAY.get('names',[])]}}}}); continue
+        if m.get('type')=='control_request':
+            out({"type":"control_response","response":{"subtype":"success","request_id":m['request_id'],"response":{"account":{"subscriptionType":SAY.get('plan','pro')},"models":[
+                {"value":"default","displayName":"Default (recommended)","description":"Use the default model (currently Opus 9.1) · $4/$20 per Mtok"},{"value":"opus","displayName":"Opus","description":"Opus 9.1 · For complex work"},
+                {"value":"fable","displayName":"Fable","description":"Fable 9.2 · For your toughest challenges"},{"value":"sonnet","displayName":"Sonnet","description":"Sonnet 9.1 · For simpler tasks"},{"value":"haiku","displayName":"Haiku","description":"Haiku 9 · Fastest"}]}}}); continue
+        q=m['message']['content']
+        if not isinstance(q,str): # with pictures: how many, and what kind
+            pics=[b['source'] for b in q if b['type']=='image']; q=f"[{len(pics)} pictures: {' '.join(sorted({p['media_type'] for p in pics}))}] "+' '.join(b['text'] for b in q if b['type']=='text')
+        open('/tmp/e2e/claude.log','a').write('Q: '+q[:60 if q[:1]!='[' else 400].replace('\n',' | ')+'\n'); answer(m)
+else: answer(sys.stdin.read())

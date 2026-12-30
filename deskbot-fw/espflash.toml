@@ -1,0 +1,8 @@
+# espflash reads this when flashing: use the deskbot partition table (two app slots for wireless
+# updates, plus the settings partition).
+[idf]
+partition_table = "partitions.csv"
+
+# the board has 16 MB of flash; espflash assumes 4 MB unless told, and the partition table needs more
+[flash]
+size = "16MB"

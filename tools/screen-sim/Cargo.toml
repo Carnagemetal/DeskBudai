@@ -1,0 +1,20 @@
+# Draws the bot's screens on the PC with the firmware's own drawing code (deskbot-fw/src/ui.rs,
+# face.rs and model.rs, compiled as they are) and saves them as pictures in out/.
+#   cd tools/screen-sim && cargo run --release
+[package]
+name = "screen-sim"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+embedded-graphics = "0.8"
+u8g2-fonts = { version = "0.9", features = ["embedded_graphics_textstyle"] }
+embassy-sync = "0.8"
+critical-section = { version = "1", features = ["std"] }
+allocator-api2 = { version = "0.3", default-features = false, features = ["alloc"] }
+esp-alloc = { path = "stubs/esp-alloc" }
+libm = "0.2"
+image = { version = "0.25", default-features = false, features = ["png", "gif"] }
+
+[workspace]

@@ -1,0 +1,18 @@
+#!/usr/bin/python3
+# stand-in for Codex: signed in, and it says how much of the plan is used (from /tmp/e2e/codex.json: its "rateLimits")
+import sys,json,os
+a=sys.argv[1:]; open('/tmp/e2e/codex.log','a').write(' '.join(a)[:60]+'\n')
+if a[:1]==['exec']: open('/tmp/e2e/codex_args.log','a').write(' '.join(a)+'\n')
+if a[:2]==['login','status']: print('Logged in using ChatGPT')
+elif a[:1]==['app-server']:
+    ready=False
+    for l in sys.stdin:
+        m=json.loads(l)
+        if m['method']=='initialize': print(json.dumps({'id':m['id'],'result':{'userAgent':'codex'}}),flush=True); print(json.dumps({'method':'configWarning','params':{}}),flush=True)
+        if m['method']=='initialized': ready=True
+        if m['method']=='account/rateLimits/read':
+            if not ready: print(json.dumps({'id':m['id'],'error':{'code':-32600,'message':'Not initialized'}}),flush=True)
+            else: print(json.dumps({'id':m['id'],'result':{'rateLimits':json.load(open('/tmp/e2e/codex.json')),'rateLimitsByLimitId':None}}),flush=True)
+elif a[:1]==['exec']:
+    sys.stdin.read()
+    print(json.dumps({'type':'item.completed','item':{'type':'agent_message','text':'Hello from Codex'}})); print(json.dumps({'type':'turn.completed','usage':{'input_tokens':9,'output_tokens':3}}))

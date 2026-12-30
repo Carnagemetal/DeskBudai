@@ -1,0 +1,36 @@
+# Rule-based security scanners on every pull request, on main and once a week (new advisories).
+name: Security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install the scanners
+        run: |
+          V=8.30.1
+          BASE=https://github.com/gitleaks/gitleaks/releases/download/v$V
+          curl -sSfLO $BASE/gitleaks_${V}_linux_x64.tar.gz
+          curl -sSfL $BASE/gitleaks_${V}_checksums.txt | grep " gitleaks_${V}_linux_x64.tar.gz" | sha256sum -c
+          mkdir -p "$HOME/bin" && tar -xzf gitleaks_${V}_linux_x64.tar.gz -C "$HOME/bin" gitleaks
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          pipx install semgrep==1.190.0
+          cargo install cargo-audit --version 0.23.0 --locked
+
+      - name: Scan
+        run: tools/security-check.sh

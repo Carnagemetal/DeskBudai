@@ -1,0 +1,36 @@
+{
+  "token": "",
+  "host": "0.0.0.0",
+  "port": 8765,
+  "ai": {
+    "platform": "claude",
+    "claude": { "via": "cli", "model": "sonnet", "effort": "" },
+    "chatgpt": { "via": "cli", "model": "", "effort": "" },
+    "gemini": { "via": "api", "model": "", "effort": "" },
+    "grok": { "via": "api", "model": "", "effort": "" }
+  },
+  "voice": {
+    "stt": ["whisper\\whisper-cli.exe", "-m", "whisper\\ggml-small.en.bin", "-nt", "-np", "-f", "{wav}"],
+    "wake_stt": ["whisper\\whisper-cli.exe", "-m", "whisper\\ggml-tiny.en.bin", "-nt", "-np", "-ac", "256", "-f", "{wav}"],
+    "tts": ["piper\\piper.exe", "--model", "voices\\en_GB-northern_english_male-medium.onnx", "--output_file", "{wav}"],
+    "speak": "voice",
+    "wake_word": true,
+    "wake_phrase": "Hey Desk bot",
+    "listen_sound": "beep",
+    "voices_dir": "voices"
+  },
+  "pages": [
+    {
+      "title": "Desk",
+      "buttons": [
+        { "id": "lock", "label": "Lock PC", "icon": "lock", "action": { "type": "lock" } },
+        { "id": "snip", "label": "Screenshot", "icon": "snip", "action": { "type": "key", "keys": "win+shift+s" } },
+        { "id": "desktop", "label": "Show desktop", "icon": "desk", "action": { "type": "key", "keys": "win+d" } },
+        { "id": "summary", "label": "Summarise clipboard", "icon": "sum", "action": { "type": "claude", "prompt": "Summarise this in two sentences: {clipboard}" } },
+        { "id": "new_chat", "label": "New chat", "icon": "new", "action": { "type": "reset_chat" } },
+        { "id": "restart", "label": "Restart PC", "icon": "restart", "action": { "type": "restart" } }
+      ]
+    }
+  ],
+  "app": { "port": 8767, "tray": true, "bridge_dir": ".", "fw_dir": "deskbot-fw", "serial_port": "" }
+}

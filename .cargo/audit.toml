@@ -1,0 +1,6 @@
+# Advisories that don't apply here. Re-check each when the crate is upgraded.
+[advisories]
+# curve25519-dalek 4.1.3: only the AVX-512 backend, which needs a nightly Rust build on x86_64;
+# x25519-dalek's key exchange is stated to be unaffected. ed25519-dalek (release signatures) could at worst
+# refuse a good signature there, never accept a bad one. DeskBudai is built with stable Rust anyway.
+ignore = ["RUSTSEC-2026-0620"]

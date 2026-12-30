@@ -1,0 +1,5 @@
+# False positives, checked by hand.
+# OBS's published worked example, in a unit test
+src/obs.rs:generic-api-key:168
+# the fixed Sec-WebSocket-Key header, which is not a secret
+deskbot-fw/src/net.rs:generic-api-key:684

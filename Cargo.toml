@@ -1,0 +1,73 @@
+[package]
+name = "deskbot-bridge"
+version = "0.12.3"
+license = "PolyForm-Noncommercial-1.0.0"
+edition = "2024"
+
+[dependencies]
+cpal = "0.16"
+anyhow = "1.0.105"
+arboard = { version = "3.7.0", optional = true }
+clap = { version = "4.6.10", features = ["derive"] }
+enigo = { version = "0.6.1", optional = true }
+futures-util = "0.3.34"
+open = "5.4.5"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+subtle = "2.6.1"
+sysinfo = "0.40.5"
+tokio = { version = "1.54.2", features = ["io-std", "rt-multi-thread", "macros", "net", "time", "process", "sync", "io-util", "fs"] }
+tokio-tungstenite = "0.30.0"
+tracing = "0.1.45"
+tracing-subscriber = "0.3.24"
+which = "8.0.7"
+
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio", "query"] }
+crc32fast = "1.4"
+getrandom = "0.3"
+md5 = "0.7"
+symphonia = { version = "0.5", default-features = false, features = ["mp3", "wav", "pcm", "flac", "ogg", "vorbis", "aac", "isomp4", "adpcm"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "multipart"] }
+chrono = { version = "0.4.38", default-features = false, features = ["serde", "clock"] }
+serialport = { version = "4", default-features = false }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+base64 = "0.22"
+sha2 = "0.10"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+rrule = "0.14"
+chrono-tz = "0.10"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+iana-time-zone = "0.1"
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+chacha20poly1305 = "0.10"
+hkdf = "0.12"
+argon2 = { version = "0.5", default-features = false, features = ["alloc"] }
+ed25519-dalek = "2"
+sha1 = "0.10"
+
+# Windows: set the volume directly through the audio API (simulated volume keys are ignored on some PCs)
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+windows = { version = "0.62", features = ["Foundation", "Foundation_Collections", "Media_Control", "Networking_Connectivity", "Storage_Streams", "ApplicationModel", "UI_Notifications", "UI_Notifications_Management", "Win32_Foundation", "Win32_Storage_FileSystem", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_System_Power", "Win32_System_RemoteDesktop", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging", "Win32_Media_Audio", "Win32_Media_Audio_Endpoints", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Variant"] }
+
+# the desktop DeskBudai (its window works on Windows; elsewhere it only says so)
+[dependencies.deskbudai-desktop]
+path = "desktop"
+
+[features]
+default = ["pc-input"]
+pc-input = ["dep:enigo", "dep:arboard"]
+# the page tests' own switches (src/switches.rs): only tools/app-test/run.sh turns this on, never a build that's used
+test-switches = []
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1
+
+# it draws 60 times a second
+[profile.release.package.deskbudai-desktop]
+opt-level = 3

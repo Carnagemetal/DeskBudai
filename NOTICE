@@ -1,0 +1,120 @@
+DeskBudai
+
+Required Notice: Copyright 2026 Carnagemetal (https://github.com/Carnagemetal)
+
+DeskBudai's own code, words, pictures and sounds are licensed under the PolyForm
+Noncommercial License 1.0.0 (see LICENSE.md). Commercial use needs the owner's
+permission.
+
+It also holds, or follows, work by others. That work keeps its own licence, and
+the terms above don't change it:
+
+- The ES7210 and ES8311 set-up in deskbot-fw/src/audio.rs follows Espressif's
+  esp_codec_dev drivers, licensed under the Apache License, Version 2.0
+  (see LICENSES/Apache-2.0.txt).
+
+- Fonts under the SIL Open Font License, Version 1.1 (see LICENSES/OFL-1.1.txt):
+
+  Inter (desktop/fonts, src/web/fonts), cut down to the characters used
+    Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+  Poppins (src/web/fonts), cut down to the characters used
+    Copyright The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+  Free Universal, the bot's main font, as bitmaps made by the U8g2 project
+    Copyright (c) 2009, Wilson, Stephen, with Reserved Font Name FreeUniversal.
+    A modification of SIL Sophia, Copyright (c) SIL International, 1994-2008.
+
+- The bot's Japanese font is efont-unicode-bdf's 16-pixel bold (b16_b), as
+  bitmaps made by the U8g2 project. Most of its sources are in the public
+  domain. The project's licence:
+
+  (c) Copyright 2000-2001 /efont/ The Electronic Font Open Laboratory.
+  All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+  1. Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+  2. Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in the
+     documentation and/or other materials provided with the distribution.
+  3. Neither the name of the team nor the names of its contributors
+     may be used to endorse or promote products derived from this font
+     without specific prior written permission.
+
+  THIS FONT IS PROVIDED BY THE TEAM AND CONTRIBUTORS ``AS IS'' AND
+  ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE TEAM OR CONTRIBUTORS BE
+  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
+  BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+  WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+  OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS FONT, EVEN
+  IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+  Its Korean characters: (c) Copyright 1986-2000, Hwan Design Inc. BAEKMUK DOTUM
+  is a registered trademark of Hwan Design Inc. Its Chinese characters:
+
+  Copyright (C) 1988  The Institute of Software, Academia Sinica.
+
+  Correspondence Address:  P.O.Box 8718, Beijing, China 100080.
+
+  Permission to use, copy, modify, and distribute this software and
+  its documentation for any purpose and without fee is hereby granted,
+  provided that the above copyright notices appear in all copies and
+  that both those copyright notices and this permission notice appear
+  in supporting documentation, and that the name of "the Institute of
+  Software, Academia Sinica" not be used in advertising or publicity
+  pertaining to distribution of the software without specific, written
+  prior permission.  The Institute of Software, Academia Sinica,
+  makes no representations about the suitability of this software
+  for any purpose.  It is provided "as is" without express or
+  implied warranty.
+
+  THE INSTITUTE OF SOFTWARE, ACADEMIA SINICA, DISCLAIMS ALL WARRANTIES
+  WITH REGARD TO THIS SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF
+  MERCHANTABILITY AND FITNESS, IN NO EVENT SHALL THE INSTITUTE OF
+  SOFTWARE, ACADEMIA SINICA, BE LIABLE FOR ANY SPECIAL, INDIRECT OR
+  CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+  LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,
+  NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION
+  WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+- The bot's font bitmaps come from U8g2 (https://github.com/olikraus/u8g2)
+  through the u8g2-fonts library.
+
+- The AXP2101 register set-up in deskbot-fw/src/main.rs follows XPowersLib:
+
+  MIT License
+
+  Copyright (c) 2022 lewis he
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+- The Rust libraries it's built with are named in the Cargo.lock files, each
+  under its own licence. The download has all their texts in
+  THIRD-PARTY-LICENSES.txt, made by tools/licences.py. Symphonia and serialport
+  are under the Mozilla Public License 2.0 (see LICENSES/MPL-2.0.txt), used
+  unchanged; their source is at https://crates.io.
+
+- espflash.exe in the download is espflash (https://github.com/esp-rs/espflash),
+  under the MIT License or the Apache License 2.0.

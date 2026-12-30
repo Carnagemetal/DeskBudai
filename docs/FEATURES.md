@@ -5,7 +5,9 @@
 
 [Back to the front page](../README.md). Pages, integrations and extras can be switched off or left out. Pictures show made-up example data.
 
-<p align="center"><img src="images/info-features.jpg" alt="The full DeskBudai feature list, by subject" width="100%"></p>
+<p align="center"><img src="media/why.png" alt="What makes DeskBudai different" width="100%"></p>
+
+See also [Basic and Advanced](BASIC-AND-ADVANCED.md), feature by feature.
 
 ## Talk to It
 
@@ -153,6 +155,53 @@
 - **It plays** ball, peekaboo, a dance, a firefly
 - **Hide until called** it comes when you say the wake word
 - **Pages of its own** or share the bot’s
+
+## More Than One Buddy
+
+- **Several bots** with nicknames and rooms, an AI, idle screen, pages and buttons each, controlled by voice
+- **Several Windows Companions**, each with its own name, look and AIs, snapping into one group with one chat box
+- **Linked Screens** swipe a page to the bot beside you, or send it to another room or your PC
+- **Task Groups** put bots and Companions together for a job, started by voice, button, NFC tag or time
+- **Coding jobs** plan, Go, Allow or Deny, Stop and Undo in one folder, with a model and effort for each, and search of past jobs
+- **See who's on a job** a coloured border and pill on each face, with a Needs You alert
+
+## Intercom
+
+- **Announce** to the house, a location, a group or chosen bots and Companions
+- **Messages, voice notes and urgent messages** to people you have paired with, on this PC or another at home
+- **Stays at home** nothing leaves your home network or goes to the AI
+
+## Smarter AI
+
+- **Ask All AIs** and Compare Notes
+- **Free local AI (Ollama)** that can answer first and work on documents in folders you choose
+- **Pictures in the chat box** ask about a photo or screenshot
+- **Make pictures** with ComfyUI on your own PC, and **write documents** to your Desktop, after you allow it
+- **It asks first** Allow Once, Always Allow or Not Now, and you set what bots may do
+- **Claude Control** lets Claude Code or the Claude app show messages and faces on your bot (off to start with)
+
+## Away From Home
+
+- **Keyboard Mode** the bot becomes a USB keyboard and media controller for any computer
+
+## Routines and Tags
+
+- **Routines** one phrase does several things
+- **NFC tags** on a USB reader switch profile or AI, or press a button (not yet tried with a real reader)
+
+## Animations
+
+- **125 chat box animations** for thinking, clearing, new chats and announcements
+- **43 themed group animations** for one to eight Companions
+- **Message animations** for Intercom, **No Internet films** and group games
+- **One Animations page** with a switch, speed, Like, Dislike and Play for each
+
+## Peace and Safekeeping
+
+- **Morning Briefing, Quiet Hours, Daily Planner**
+- **Your Faces** draw your own pixel face, and **Notification Sounds** of your own
+- **Backup and Restore** locked with your password
+- **Allowed Devices** and Disconnect Everything
 
 ## The App
 

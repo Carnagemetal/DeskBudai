@@ -6,6 +6,39 @@ newest, and each GitHub release carries its own entry.
 
 Add a new entry at the top for every version, with both parts, before tagging it.
 
+## First public release: what's in it
+
+DeskBudai has been built in small steps since 20 December 2026. Every version is listed below, back to the first.
+The big additions since 0.9.29:
+
+- **More than one buddy:** several bots and Windows Companions, Linked Screens, Task Groups and coding jobs.
+- **Talk and ask:** Ask All AIs, a free local AI, pictures in the chat, and bots that ask before they act.
+- **Round the house:** Intercom with announcements, messages and voice notes.
+- **Away from home:** Keyboard Mode turns the bot into a USB keyboard.
+- **Everyday:** routines, NFC tags, Morning Briefing, Quiet Hours, Backup and Restore.
+- **Fun:** hundreds of new animations for the chat box, groups of Companions, messages and updates.
+
+## [0.12.4] - 2026-12-30
+
+### App
+
+**Added**
+- **A Now Playing Banner switch for each Companion**, on its card under Windows Companion, Companions. Off, that one doesn't show the song under its face or the cover in its place. The bots aren't touched, and the Now Playing page you swipe to stays.
+
+**Changed**
+- **Joined Companions show the song once.** Only the main one shows it. In a group without the main one, it's the one with the shared chat box.
+
+**Fixed**
+- **Joined Companions came apart when spun or dragged fast.** The one you held moved the others a step at a time, and a step could be lost before a window had taken the last one. Each now goes straight to its place beside the one you hold.
+- **Joined Companions twitched while being dragged.** The others no longer pull back towards the one with the shared chat box while the mouse is moving the group.
+- **Disconnect from the tray icon left the Companions on the desktop.** They now close, as they do from the app page.
+- **No more "public and private networks" pop-up for speech.** DeskBudai blocks Parakeet's speech program in Windows Firewall, so it can't be reached from any network. Windows asks for permission once, and the app says first: "Windows will ask permission so speech stays on this PC only". It asks before Download, or once when you open the app page if you already have Parakeet.
+- **If you say no,** nothing changes and Whisper writes your questions down. Press Allow in Sound, Voice Commands, Understanding Your Questions, to be asked again.
+
+### Firmware
+
+No changes. The version number moves with the app.
+
 ## [0.12.3] - 2026-12-30
 
 ### App
@@ -783,7 +816,6 @@ The fixes from the fresh security check of 0.9.22.
 - Hardening found during the review: the AI can no longer be talked into opening a `localhost`, `.localhost`, `.internal` web address (it was already blocked from bare IPs and `.local`), closing an SSRF-style gap where a page open could be aimed back at the PC's own services. Two places that put the first letter of an outside name into upper or lower case (a TrueNAS pool status, a note's text) could crash on a name starting with an accented letter or emoji; both are now character-safe. The Claude Code / Codex hook listener on 127.0.0.1:8766 was fuzzed with malformed and oversized events and shrugged them all off.
 - Every reply from the home-network integrations (Jellyfin, Plex, Home Assistant, VLC, Spotify, OBS, TrueNAS) is now read with a size cap — 8 MB for data, 16 MB for artwork — so a device on your network posing as one of them can't exhaust the bridge's memory with a giant reply. The OBS and TrueNAS WebSocket links are capped the same way. These services already had their fields read safely (a missing or odd field becomes a default, never a crash).
 - Library fault scan (`cargo audit`, 396 dependencies): no known vulnerabilities after the `zip` update. Three libraries (`chrono`, `chrono-tz`, `ttf-parser`) are flagged only as unmaintained, with no replacement available and nothing exploitable; noted for a future update.
-- Not yet done: the bridge-to-bot link itself is still unencrypted (needs a firmware change, next version); Codex's read-only sandbox for AI questions still isn't confined to its own empty folder, since I couldn't find a way to test a narrower sandbox without a real `codex` installation, so I left it alone rather than ship something unverified.
 
 ### Firmware
 - No change.

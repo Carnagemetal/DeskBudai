@@ -1,152 +1,125 @@
-<p align="center"><img src="docs/images/hero.png" alt="DeskBudai: the AI that lives on your desk, not in another tab. The bot's face beside its conversation box" width="100%"></p>
+<p align="center"><img src="docs/media/hero.png" alt="DeskBudai: the AI that lives on your desk" width="100%"></p>
 
 <p align="center">
-<a href="docs/SETUP.md"><b>Set it up</b></a> ·
-<a href="#what-it-does"><b>What it does</b></a> ·
+<a href="#see-it-move"><b>See it move</b></a> ·
+<a href="#why-deskbudai"><b>Why DeskBudai</b></a> ·
 <a href="docs/FEATURES.md"><b>Every feature</b></a> ·
-<a href="docs/SECURITY.md"><b>Privacy</b></a> ·
-<a href="#new-since-0913"><b>What's new</b></a> ·
+<a href="docs/BASIC-AND-ADVANCED.md"><b>Basic and Advanced</b></a> ·
+<a href="docs/DIY.md"><b>DIY guides</b></a> ·
+<a href="docs/SETUP.md"><b>Set it up</b></a> ·
 <a href="CHANGELOG.md"><b>Changelog</b></a>
 </p>
 
-DeskBudai is a small robot with a face. Say its name, ask anything, and Claude, ChatGPT, Gemini or Grok answers out loud. In
-between it's a touch pad for your PC, it shows you what matters, and it keeps you company. **No board? The same bot runs
-in a small window on Windows.**
-
-<table>
-<tr>
-<td width="50%" align="center"><img src="docs/images/firefly.gif" alt="The eyes follow a firefly round until it shoots off, and go dizzy" width="100%"><br><b>It has a life of its own</b><br>It chases fireflies, dances, plays peekaboo and naps</td>
-<td width="50%" align="center"><img src="docs/images/box.gif" alt="The eyes hop to the corner and spring open a conversation box, then drop and close it" width="100%"><br><b>Double-click it to chat</b><br>The eyes spring the box open, and close it behind them</td>
-</tr>
-</table>
+**DeskBudai is a little robot with a big personality.** Say its name and ask anything: Claude, ChatGPT, Gemini, Grok or a free AI
+on your own PC answers out loud. In between, it runs your PC from its touch screen, looks after your day, talks to the other rooms
+and puts on a show. **No board? The same buddy lives in a small window on Windows.**
 
 > [!WARNING]
 > **Use at Your Own Risk.** DeskBudai is a vibe-coded hobby project, built largely with AI. Real effort has gone into making it as secure as possible, but risks remain. It comes as it is, with no warranty. We accept no responsibility for any loss, damage or security problem that comes from using it. Use it at your own risk.
 
-<details>
-<summary><b>DeskBudai on one page</b></summary>
-<p align="center"><img src="docs/images/info-overview.jpg" alt="DeskBudai on one page: four AIs, buttons, your day, PC figures, coding AI, the app, profiles, the Windows Companion, privacy and its personality" width="100%"></p>
-</details>
+<p align="center"><img src="docs/media/numbers.png" alt="400+ ready-made buttons, 125 chat box animations, 43 themed group animations, 1 to 8 Companions together" width="100%"></p>
 
-## New since 0.9.13
+## See it move
 
-- **Profiles, sign-in and PINs**, so more than one person can use a PC.
-- **Start-up and shutdown animations**: Sleepy Head, Can't Wait, Cheeky and Slot Machine, on the bot and the Companion.
-- **One Sound tab** with a Sound Desk, and **noise cancelling** for the PC's microphone.
-- **An encrypted link** between the bot and the PC, encrypted keys, signed releases and a Security Posture page.
-- **Drop-down tabs** in the app, a redrawn Pages and Buttons, and clearer Notes.
-- **Claude needs you**: the bot says when the Claude app is waiting.
-- **Studio Mode in the top bar**, with both versions beside it.
+<p align="center"><img src="docs/media/banner-watch.png" alt="See it move" width="100%"></p>
 
-The [changelog](CHANGELOG.md) has every version.
-
-## What it does
-
-<p align="center"><img src="docs/images/features.png" alt="Talk to an AI, 400+ buttons, PC and AI figures at a glance, a real character, your day, on your PC too, for creative work, private" width="100%"></p>
-
-- **Talk to an AI.** Say the wake word ("Hey Desk bot", or your own) or hold its face. Follow-up questions need no wake
-  word. Use Claude or ChatGPT with your plan or an API key, or Gemini or Grok with an API key, and pick the model and how hard it
-  thinks. Other languages are spoken in a voice of their own.
-- **Tell it what to do.** "Set a 10 minute timer", "next song", "turn on the desk lamp", "remind me to call Mum at five",
-  "will it rain?"
-- **Press a button.** Over 400 are ready made, and you can make your own: shortcuts, apps, web pages, timers and AI
-  questions. Folders hold more, and a page can come up by itself when its app is in front.
-- **Stay out of the way.** Studio mode pauses the wake word and calms the companion while Cubase, Premiere or DaVinci
-  Resolve is open, or any program you choose. Say "Studio Mode on", or add its switch to the top bar.
-- **On the board.** The side buttons set the volume and start a new chat. Hold the middle one for 1 second for Studio
-  mode, or 3 seconds to switch off. It can run from a 3.7 V lithium cell on the MX1.25 2-pin connector.
-
-<p align="center"><img src="docs/images/screens.png" alt="Eight of the bot's pages: face, buttons, PC stats, AI usage, My Day, weather, server and settings" width="100%"></p>
+<p align="center"><img src="docs/media/sizzle.gif" alt="A quick cut through the animations: eyes, chat box films and group shows" width="80%"></p>
 
 ### It has feelings
 
-Three faces, any eye colour, eyes that float under a glass dome and twelve moods. It reacts when it's picked up, tapped or shaken, yawns before it dozes off,
-and counts sheep.
+<p align="center"><img src="docs/media/moods.gif" alt="The eyes looking happy, loving, surprised, curious, winking, sleepy, dizzy and cross" width="360"></p>
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="docs/images/moods.gif" alt="The eyes being happy, in love, surprised, curious and dizzy" width="100%"><br><b>Moods</b><br>Happy, in love, surprised, curious, dizzy and more</td>
-<td width="50%" align="center"><img src="docs/images/weather.gif" alt="Rain, thunder and snow falling over the bot's eyes" width="100%"><br><b>Weather on its face</b><br>Rain, thunder, snow and heat, if you switch it on</td>
+<td width="33%" align="center"><img src="docs/media/party.gif" alt="Confetti bursting over the bot's eyes" width="100%"><br><b>Celebrates with you</b></td>
+<td width="33%" align="center"><img src="docs/media/levelup.gif" alt="The bot filling an experience bar and levelling up" width="100%"><br><b>Levels up on update</b></td>
+<td width="33%" align="center"><img src="docs/media/knock.gif" alt="The bot knocking on its glass to remind you to send an invoice" width="100%"><br><b>Knocks when it matters</b></td>
 </tr>
 </table>
 
-## Integrations
-
-<p align="center"><img src="docs/images/integrations.png" alt="Your Day: My Day, Weather, Focus Timer. Music and Creative: Spotify, OBS Studio, Render Alerts. Calls and Work: Discord and Teams, On a Call Light, GitHub. Home and Network: Home Assistant, TrueNAS, Tailscale" width="100%"></p>
-
-**A calendar of its own:** Google Calendar, Outlook, iCloud, Proton Calendar and Fastmail in one month view, with your own
-events, alarms, reminders and special days. Birthdays, finished renders and long AI answers can end in confetti.
-
-**Lists, notes and stickies:** to-do lists with deadlines, reminders that repeat until it's done, and a timer for each task. Tick
-one off for heart eyes, and finish the list for confetti. Deadlines are in the calendar too, one list can be on the bot,
-and any of them can lie on your desktop as a sticky.
-
-**Ready-made buttons for 19 programs:** Photoshop, Lightroom Classic, Premiere Pro, After Effects, DaVinci Resolve,
-Cubase, OBS Studio, Ableton Live, FL Studio, Illustrator, Blender, Figma, VS Code, Word, Excel, PowerPoint, Outlook, Zoom
-and web browsers.
-
-## The app
-
-Everything is set up in one app on your PC, with nothing to edit by hand. A wizard installs what's needed, updates arrive from
-GitHub, and the bot updates over USB-C if it's plugged in, or Wi-Fi if not.
-
-<p align="center"><img src="docs/images/app-home.png" alt="Home: quick settings, AI usage, PC resources and the bot, with both versions in the top bar" width="100%"></p>
+### A chat box that comes alive
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="docs/images/app-buttons.png" alt="Your pages as little bot screens, and ready-made buttons in groups" width="100%"><br><b>Pages and Buttons</b><br>Your pages as little bot screens, and ready-made buttons in groups</td>
-<td width="50%" align="center"><img src="docs/images/app-notes.png" alt="Lists, notes and stickies, each in its own colour" width="100%"><br><b>Notes</b><br>Lists, notes and stickies, each in its own colour</td>
+<td width="25%" align="center"><img src="docs/media/chat-T10.gif" alt="A rocket counting down and lifting off" width="100%"><br><b>Lift-Off</b></td>
+<td width="25%" align="center"><img src="docs/media/chat-T15.gif" alt="A band singing the answer on stage" width="100%"><br><b>The Big Gig</b></td>
+<td width="25%" align="center"><img src="docs/media/chat-T5.gif" alt="A lantern-lit treasure room" width="100%"><br><b>Treasure Room</b></td>
+<td width="25%" align="center"><img src="docs/media/chat-T4.gif" alt="A giant robot rising behind alert doors" width="100%"><br><b>Titan Lift</b></td>
+</tr>
+<tr>
+<td width="25%" align="center"><img src="docs/media/chat-A7.gif" alt="A birthday party with cake and balloons" width="100%"><br><b>Birthdays</b></td>
+<td width="25%" align="center"><img src="docs/media/chat-A3D.gif" alt="A cuckoo clock warning of a meeting" width="100%"><br><b>Meetings</b></td>
+<td width="25%" align="center"><img src="docs/media/chat-N1D.gif" alt="Potatoes powering a light bulb when a battery is low" width="100%"><br><b>Low battery</b></td>
+<td width="25%" align="center"><img src="docs/media/chat-N2B.gif" alt="A dragon lighting torches as checks pass" width="100%"><br><b>Checks passed</b></td>
 </tr>
 </table>
+
+### Better together
+
+Put Windows Companions side by side and they snap into a team, share one chat box and put on shows.
+
+<p align="center"><img src="docs/media/group-15.gif" alt="Four Companions riding a steam train in the Wild West" width="100%"></p>
+<p align="center"><img src="docs/media/group-19.gif" alt="Four Companions on a quest" width="100%"></p>
+<p align="center"><img src="docs/media/group-24.gif" alt="Four Companions playing a block jumping game" width="100%"></p>
+
+<details>
+<summary><b>More group shows</b></summary>
+<p align="center"><img src="docs/media/group-35.gif" alt="Four Companions and a baby dragon" width="100%"></p>
+<p align="center"><img src="docs/media/group-7.gif" alt="Four Companions brewing a potion" width="100%"></p>
+<p align="center"><img src="docs/media/group-4.gif" alt="Four Companions launching into space" width="80%"></p>
+</details>
+
+## Why DeskBudai
+
+<p align="center"><img src="docs/media/banner-why.png" alt="Why DeskBudai" width="100%"></p>
+<p align="center"><img src="docs/media/why.png" alt="A real character; every AI, your choice; private by design; you stay in charge; a whole team; coding jobs; touch pad for your PC; your day sorted; round the house" width="100%"></p>
+
+## What it does
+
+<p align="center"><img src="docs/media/banner-do.png" alt="What it does" width="100%"></p>
+
+| | |
+|---|---|
+| **Talk** | Your own wake word and voice for each bot, follow-ups, pictures in the chat, Ask All AIs, a free local AI, local voices. |
+| **Do** | Voice commands, everyday requests with no AI, routines, NFC tags, 400+ buttons, Keyboard Mode, documents and pictures made when you allow it. |
+| **Organise** | Calendars, Daily Planner, Morning Briefing, alarms, reminders, lists, notes, stickies, focus timer, Meeting Mode, Quiet Hours, weather. |
+| **Around the home** | Several bots, several Companions, Linked Screens, Intercom, Task Groups. |
+| **Code** | Claude Code and Codex status, Allow or Deny from your desk, coding jobs, GitHub alerts, Claude Control. |
+| **Connect** | Spotify, Jellyfin, Plex, OBS, Discord, Teams, Home Assistant, TrueNAS, Tailscale, ComfyUI. |
+
+Start with **Basic** for the everyday set and switch to **Advanced** for the rest: [see what's in each](docs/BASIC-AND-ADVANCED.md).
+Want it all on one page? [Every feature](docs/FEATURES.md).
+
+## One app for all of it
 
 <table>
-<tr>
-<td width="50%" align="center"><img src="docs/images/app-sound.png" alt="The bot and this PC side by side" width="100%"><br><b>Sound Desk</b><br>The bot and this PC side by side</td>
-<td width="50%" align="center"><img src="docs/images/app-profiles.png" alt="Each person has their own settings and bot" width="100%"><br><b>Profiles</b><br>Each person has their own settings and bot</td>
-</tr>
+<tr><td width="50%" align="center"><img src="docs/media/app-home.png" alt="Home" width="100%"><br><b>Home</b></td>
+<td width="50%" align="center"><img src="docs/media/app-anims.png" alt="Animations" width="100%"><br><b>Every animation, your way</b></td></tr>
+<tr><td width="50%" align="center"><img src="docs/media/app-overview.png" alt="Overview" width="100%"><br><b>All your buddies in one list</b></td>
+<td width="50%" align="center"><img src="docs/media/app-links.png" alt="Linked Screens" width="100%"><br><b>Linked Screens: swipe pages between them</b></td></tr>
+<tr><td width="50%" align="center"><img src="docs/media/app-buttons.png" alt="Pages and Buttons" width="100%"><br><b>Pages and Buttons</b></td>
+<td width="50%" align="center"><img src="docs/media/app-light.png" alt="Light mode" width="100%"><br><b>Light or dark</b></td></tr>
 </table>
 
-<table>
-<tr>
-<td width="50%" align="center"><img src="docs/images/app-integrations.png" alt="Cards you can search and switch on" width="100%"><br><b>Integrations</b><br>Cards you can search and switch on</td>
-<td width="50%" align="center"><img src="docs/images/app-light.png" alt="It follows Windows, or you choose" width="100%"><br><b>Light or dark</b><br>It follows Windows, or you choose</td>
-</tr>
-</table>
+## Build your own
 
-## No board?
+<p align="center"><img src="docs/media/banner-build.png" alt="Build your own" width="100%"></p>
 
-The same bot runs in a small window on Windows.
+- **Ready-made:** the Waveshare ESP32-S3-Touch-AMOLED-2.16, a 480 × 480 touch screen with microphones, speaker and battery connector.
+- **Make one:** an ESP32-S3-DevKitC-1 with a microphone and amplifier you wire up (no screen; not yet tried on a real one).
+- **No hardware:** the Windows Companion needs only a PC.
 
-<p align="center"><img src="docs/images/companion.png" alt="The Windows Companion in the corner of a PC screen, answering in a speech bubble" width="100%"></p>
-
-## Hardware
-
-Only the Windows PC is needed for the Windows Companion. For the bot itself:
-
-- **Waveshare ESP32-S3-Touch-AMOLED-2.16**: a 480 × 480 AMOLED touch screen, ESP32-S3 with 8 MB
-  PSRAM and 16 MB flash, two microphones, a speaker, IMU, real-time clock and AXP2101 power chip.
-- Or, not yet tried on a real one, an **ESP32-S3-DevKitC-1 N16R8** with a microphone and speaker you wire
-  up, and no screen: [docs/BOARDS.md](docs/BOARDS.md).
-- A USB-C **data** cable, for the first flash and for power.
-- Optional: a LiPo battery for the board's battery connector.
-- A **Windows PC** on the same home network, to run the bridge. Speech, the AI, and the PC buttons
-  all run here.
-
-**[Boards and DIY](docs/BOARDS.md)** lists what's supported, the parts to buy and how to wire them.
+**[All the DIY guides](docs/DIY.md)**: parts, wiring, batteries, flashing, NFC tags, a vibration motor and more.
 
 ## Get started
+
+<p align="center"><img src="docs/media/banner-start.png" alt="Get started" width="100%"></p>
 
 1. Download **DeskBudai-windows.zip** from the newest release, unzip it and run **DeskBudai.exe**.
 2. The setup wizard asks what you're setting up: **Desk Bot**, **This PC** or **Both**.
 
-Full steps, building from source, the Windows Companion's controls and troubleshooting are in **[Setting up](docs/SETUP.md)**.
-
-## More
-
-- **[Every feature](docs/FEATURES.md)**
-- **[Boards and DIY](docs/BOARDS.md)**: supported hardware, parts and wiring.
-- **[Privacy and security](docs/SECURITY.md)**: speech stays on your PC, keys are encrypted there, and the bot's link is encrypted.
-- **[For developers](docs/DEVELOPERS.md)**: how it fits together, the folders and releasing.
+Full steps, building from source and troubleshooting: **[Setting up](docs/SETUP.md)**.
+[Privacy and security](docs/SECURITY.md) · [Boards](docs/BOARDS.md) · [For developers](docs/DEVELOPERS.md)
 
 ## Licence
 

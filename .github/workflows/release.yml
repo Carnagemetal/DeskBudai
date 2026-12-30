@@ -84,6 +84,7 @@ jobs:
           Copy-Item README.md, CHANGELOG.md, LICENSE.md, NOTICE, deskbot_config.example.json DeskBudai\
           Copy-Item LICENSES DeskBudai\LICENSES -Recurse
           $tool = Get-Item "$env:USERPROFILE\.cargo\registry\src\*\espflash-4.7.0\Cargo.toml"
+          if (-not $tool) { Write-Error "espflash's source isn't in Cargo's registry: its licences can't be listed"; exit 1 }
           python tools\licences.py DeskBudai\THIRD-PARTY-LICENSES.txt $tool.FullName
           if ($LASTEXITCODE -ne 0) { exit 1 }
           Compress-Archive -Path DeskBudai -DestinationPath DeskBudai-windows.zip

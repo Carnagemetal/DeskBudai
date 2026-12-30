@@ -113,6 +113,8 @@ pub(crate) fn job(what: &str, ok: bool) -> String {
         ("bridge" | "update", false) => "Updating the app didn't work".into(),
         ("flash" | "fw" | "ota", true) => "Bot updated".into(),
         ("flash" | "fw" | "ota", false) => "Updating the bot didn't work".into(),
+        ("speech_firewall", true) => "Speech kept to this PC".into(),
+        ("speech_firewall", false) => "Speech wasn't blocked from the network".into(),
         (w, ok) => {
             let t = tool(w.trim_start_matches("install_"));
             if ok { format!("Installed: {t}") } else { format!("Couldn't install: {t}") }

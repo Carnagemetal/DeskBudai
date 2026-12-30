@@ -513,11 +513,10 @@ pub(crate) fn shows_of(state: &Value) -> Option<Value> {
 }
 
 pub(crate) async fn post_quit() -> Response {
-    // (the companion goes in its own time)
-    hub().send_desks(json!({"t": "desk_set", "quit": true}));
     info!("app: disconnect asked for: stopping the bridge");
-    tokio::spawn(async {
-        time::sleep(Duration::from_millis(300)).await;
+    // (the Companions close first; the page has its answer meanwhile)
+    tokio::task::spawn_blocking(|| {
+        hub().close_desks();
         leave(0);
     });
     ok()

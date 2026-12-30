@@ -445,6 +445,18 @@ impl Hub {
     pub(crate) fn send_desks(&self, v: Value) -> bool {
         self.send_desk_raw(Message::text(v.to_string()))
     }
+    /// The bridge is stopping: every Companion is told to close, and this waits until they've all gone, so none is left
+    /// on the desktop cut off. Not for ever: one that's stuck doesn't keep the bridge from stopping.
+    pub(crate) fn close_desks(&self) {
+        crate::desk::STOPPING.store(true, std::sync::atomic::Ordering::Relaxed);
+        self.send_desks(serde_json::json!({"t": "desk_set", "quit": true}));
+        let till = std::time::Instant::now() + std::time::Duration::from_secs(3);
+        // (the first wait is for the message to leave; after that, a Companion that has hung up has had it)
+        std::thread::sleep(std::time::Duration::from_millis(300));
+        while !self.desks.lock().unwrap().is_empty() && std::time::Instant::now() < till {
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+    }
     /// How it's to start up and shut down: the companion keeps that, and the bot has it too.
     pub(crate) fn tell_bot_shows(&self) {
         if let Some(show) = shows_of(&self.desk_settings()) {
@@ -738,6 +750,7 @@ impl Hub {
                 "speak": cfg.voice.speak,
                 "questions_with": if cfg.voice.questions_with == "whisper" { "whisper" } else { "parakeet" },
                 "parakeet": crate::parakeet::installed(),
+                "parakeet_ask": crate::parakeet::installed() && !crate::parakeet::shielded(),
                 "commands": cfg.voice.commands,
                 "quiet_controls": cfg.voice.quiet_controls,
                 "ai_control": cfg.voice.ai_control,

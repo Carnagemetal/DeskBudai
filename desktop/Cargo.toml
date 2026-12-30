@@ -2,7 +2,7 @@
 # they are) in a small always-on-top window. Part of the bridge program: `deskbot-bridge desktop`.
 [package]
 name = "deskbudai-desktop"
-version = "0.12.3"
+version = "0.12.5"
 license = "PolyForm-Noncommercial-1.0.0"
 edition = "2024"
 publish = false

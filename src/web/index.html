@@ -883,10 +883,12 @@
       <details class="integ" id="vStt">
         <summary><b>Understanding Your Questions</b><span class="pill" id="vSttPill"></span><span class="sum-hint">what turns your voice into words</span></summary>
         <div class="integ-body">
-          <div class="line" style="border-top:0"><div class="what"><b>Speech to Text</b><small>Parakeet writes your question down sooner, by about a second on a fast PC. Whisper stays installed and takes over if Parakeet can't. The wake word always uses Whisper. Your voice stays on this PC either way. If Windows asks about the network for “sherpa-onnx”, press Cancel: it isn't needed.</small></div>
+          <div class="line" style="border-top:0"><div class="what"><b>Speech to Text</b><small>Parakeet writes your question down sooner, by about a second on a fast PC. Whisper stays installed and takes over if Parakeet can't. The wake word always uses Whisper. Your voice stays on this PC either way.</small></div>
             <select id="sttWith" aria-label="Speech to text" style="max-width:240px"><option value="parakeet">Parakeet (Faster)</option><option value="whisper">Whisper</option></select></div>
           <div class="line"><div class="what"><b>Parakeet</b><small id="pkState"></small></div>
             <button class="btn small" id="pkGet">Download</button></div>
+          <div class="line" id="pkAsk" hidden><div class="what"><b>Keep Speech On This PC</b><small>Windows will ask permission so speech stays on this PC only. Until you allow it, Whisper writes your questions down.</small></div>
+            <button class="btn small primary" id="pkAllow">Allow</button></div>
           <div class="dl-here" data-dl="install_parakeet" hidden></div>
         </div>
       </details>

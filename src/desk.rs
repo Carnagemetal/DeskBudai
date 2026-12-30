@@ -78,6 +78,9 @@ struct Kept {
     off_since: Option<Instant>,
 }
 
+/// The bridge is stopping and has told the Companions to close: one that does isn't started again.
+pub(crate) static STOPPING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 /// Keep them running while they're switched on.
 pub(crate) async fn watch() {
     let mut all: std::collections::HashMap<String, Kept> = Default::default();
@@ -114,7 +117,7 @@ pub(crate) async fn watch() {
         // in their order: the main one opens first
         for (nth, id) in want.iter().enumerate() {
             let Some(k) = all.get_mut(id).filter(|k| k.child.is_none() && k.ends.len() < 5) else { continue };
-            if !crate::profiles::here() || crate::backup::leaving() {
+            if !crate::profiles::here() || crate::backup::leaving() || STOPPING.load(std::sync::atomic::Ordering::Relaxed) {
                 break;
             }
             match start(id, nth) {

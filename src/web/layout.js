@@ -195,7 +195,9 @@
     set("vWakePill", wake ? "“" + (v.wake_phrase || "Hey Desk bot") + "”" : "Off", wake);
     const c = $("vcmd").checked, a = $("aictl").checked; set("vCmdPill", c && a ? "All on" : c || a ? "Partly on" : "Off", c || a);
     const pk = !!v.parakeet, getting = S.job === "install_parakeet";
-    set("vSttPill", pk && v.questions_with !== "whisper" ? "Parakeet" : "Whisper", pk && v.questions_with !== "whisper");
+    const on = pk && !v.parakeet_ask && v.questions_with !== "whisper";
+    set("vSttPill", on ? "Parakeet" : "Whisper", on);
+    $("pkAsk").hidden = !v.parakeet_ask || S.job === "speech_firewall";
     $("pkState").textContent = getting ? "Downloading and unpacking. This takes a few minutes." : pk ? "Downloaded and ready. The model is by NVIDIA (CC BY 4.0)." : "Not downloaded yet: about 500 MB, once.";
     $("pkGet").hidden = pk; $("pkGet").disabled = getting || !!S.job && !S.job.startsWith("install_");
     set("vSayPill", $("speak").value === "off" ? "Silent" : picked("voice").replace(/ \(.*/, "") || "On", $("speak").value !== "off");

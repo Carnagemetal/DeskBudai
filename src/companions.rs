@@ -29,6 +29,8 @@ pub(crate) struct Companion {
     pub(crate) upright: Option<bool>,
     /// not on the desktop, though the Companions are switched on
     pub(crate) off: bool,
+    /// it doesn't show the Now Playing banner (its line under the face, or the cover in its place)
+    pub(crate) no_banner: bool,
     /// the AIs ticked for it, the one that goes first at the front ("": the usual one). Empty: the first bot's on the first one,
     /// and the usual one on the others
     pub(crate) ais: Vec<String>,
@@ -687,7 +689,8 @@ pub fn tell() {
         let order = crate::taskgroups::order_in(&h).unwrap_or_else(|| cfg.desktop.order.clone());
         json!({"cells": g, "host": h, "open": OPEN.lock().unwrap().get_or_insert_default().contains(&h), "bar": BAR.lock().unwrap().get_or_insert_default().contains(&h), "to": picked(&h), "order": order})
     }).collect();
-    let m = json!({"t": "companions", "list": l, "groups": groups, "tasks": crate::taskgroups::for_desks(&cfg)});
+    let quiet: Vec<String> = list(&cfg).into_iter().filter(|c| c.no_banner).map(|c| c.id).collect();
+    let m = json!({"t": "companions", "list": l, "groups": groups, "tasks": crate::taskgroups::for_desks(&cfg), "no_banner": quiet});
     let tasks: HashMap<String, Value> = here.iter().map(|id| (id.clone(), crate::taskgroups::for_desk(id, &cfg))).collect();
     let text = format!("{here:?}{m}{}", json!(tasks));
     let mut told = TOLD.lock().unwrap();
@@ -724,7 +727,7 @@ pub fn state(cfg: &Config) -> Value {
         let a = own_ais(&c.id, cfg);
         let picks = if c.ais.is_empty() { a.iter().map(|x| if *x == cfg.ai.platform { String::new() } else { x.clone() }).collect() } else { c.ais.clone() };
         let s = hub().desk_settings_of(&c.id);
-        json!({"id": c.id, "name": name(&c.id, cfg), "main": c.id == main, "on": !c.off, "connected": here.contains(&c.id), "eye": c.eye.map(i64::from).or(s["eye"].as_i64()).unwrap_or(-1), "upright": c.upright.or(s["upright"].as_bool()).unwrap_or(false), "ais": a, "picks": picks, "own": c.own, "state": s})
+        json!({"id": c.id, "name": name(&c.id, cfg), "main": c.id == main, "on": !c.off, "banner": !c.no_banner, "connected": here.contains(&c.id), "eye": c.eye.map(i64::from).or(s["eye"].as_i64()).unwrap_or(-1), "upright": c.upright.or(s["upright"].as_bool()).unwrap_or(false), "ais": a, "picks": picks, "own": c.own, "state": s})
     }).collect();
     json!({"list": l, "by_name": cfg.desktop.by_name, "separate": cfg.desktop.separate, "eyes": EYES.map(|e| json!([e.0, e.1])), "group_anim": group_settings(cfg).to_json(), "joined": !groups_now(cfg).is_empty()})
 }
@@ -966,6 +969,7 @@ pub async fn act(v: &Value) -> Result<Value> {
             let new = if v["name"].is_string() { Some(good_name(&v["name"], &id, &cfg)?) } else { None };
             let eye = v["eye"].as_i64().map(|e| e.clamp(-1, 0xFF_FFFF) as i32).map(seen);
             let upright = v["upright"].as_bool();
+            let banner = v["banner"].as_bool();
             let ais = match v["ais"].as_array() {
                 Some(l) => Some(bots::pick_ais(&own_ais(&id, &cfg), &get(&id, &cfg).map(|c| c.ais).unwrap_or_default(), l, &cfg)?),
                 None => None,
@@ -976,12 +980,13 @@ pub async fn act(v: &Value) -> Result<Value> {
             if its.place != was.place {
                 crate::intercom::not_a_group(&its.place)?;
             }
-            if new.is_some() || eye.is_some() || upright.is_some() || ais.is_some() || its != was {
+            if new.is_some() || eye.is_some() || upright.is_some() || banner.is_some() || ais.is_some() || its != was {
                 change(|k| {
                     let c = k.at(&id)?;
                     c.name = new.clone().unwrap_or(std::mem::take(&mut c.name));
                     c.eye = eye.or(c.eye);
                     c.upright = upright.or(c.upright);
+                    c.no_banner = banner.map_or(c.no_banner, |b| !b);
                     c.ais = ais.unwrap_or(std::mem::take(&mut c.ais));
                     c.own = its.clone();
                     Ok(())

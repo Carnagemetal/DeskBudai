@@ -1,8 +1,9 @@
 //! Parakeet: a much faster way than whisper of writing down questions. Optional: the app downloads it. It runs as
 //! sherpa-onnx's own server, kept loaded while it's being used. Whisper stays, and takes over if this can't.
 //!
-//! The server can't be told to listen on this PC only, so on a Windows firewall prompt the answer is Cancel:
-//! the bridge reaches it either way. It keeps nothing of what it's sent.
+//! The server can't be told to listen on this PC only, so Windows Firewall is given a rule that blocks it first
+//! (it takes an administrator, so Windows asks). Without that rule it isn't started, and Windows never pops up
+//! about it. The bridge reaches it either way: a PC talking to itself isn't filtered. It keeps nothing it's sent.
 
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
@@ -44,9 +45,114 @@ pub fn installed() -> bool {
     installed_in(&dir())
 }
 
-/// Whether questions go to Parakeet: it's there, and Whisper wasn't picked instead.
+/// Whether questions go to Parakeet: it's there, blocked from the network, and Whisper wasn't picked instead.
 pub fn chosen(v: &crate::VoiceCfg) -> bool {
-    v.questions_with != "whisper" && installed()
+    v.questions_with != "whisper" && installed() && shielded()
+}
+
+/// What's said before Windows asks for an administrator.
+pub const ASKING: &str = "Windows will ask permission so speech stays on this PC only";
+pub const REFUSED: &str = "Windows' permission wasn't given, so Whisper carries on. Nothing was changed.";
+
+/// The page tests' stand-in for the firewall: a list of rules in a file. It isn't there unless a test makes it.
+fn stand_in() -> Option<PathBuf> {
+    std::env::var_os("DESKBOT_TEST_FIREWALL").map(PathBuf::from).filter(|p| p.is_file())
+}
+
+/// The firewall's own list of rules, as Windows keeps it (anyone on the PC may read it, in any language).
+fn rules() -> Option<Vec<String>> {
+    if let Some(f) = stand_in() {
+        return Some(std::fs::read_to_string(f).unwrap_or_default().lines().map(String::from).collect());
+    }
+    #[cfg(windows)]
+    {
+        use winreg::{RegKey, enums::HKEY_LOCAL_MACHINE};
+        let key = RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey(r"SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules");
+        Some(key.map(|k| k.enum_values().filter_map(|v| v.ok()).filter_map(|(name, _)| k.get_value::<String, _>(name).ok()).collect()).unwrap_or_default())
+    }
+    #[cfg(not(windows))]
+    None
+}
+
+/// The parts of a rule that make it count for less than everything that comes in.
+const NARROWS: [&str; 19] = ["Profile=", "Protocol=", "LPort=", "RPort=", "LPort2", "RPort2", "LA4=", "RA4=", "LA6=", "RA6=", "IFType=", "IF=",
+    "Svc=", "AppPkgId=", "RMauth=", "RUAuth=", "LUAuth=", "Security=", "Security2"];
+
+/// Whether a rule shuts this program off from every network: blocking, on, incoming, and not only for some
+/// kinds of network or some ports (the rules Windows makes itself at its own prompt are).
+fn blocks(rule: &str, program: &str) -> bool {
+    let has = |w: &str| rule.split('|').any(|f| f.eq_ignore_ascii_case(w));
+    let narrowed = rule.split('|').any(|f| NARROWS.iter().any(|k| f.starts_with(k)));
+    has("Action=Block") && has("Active=TRUE") && has("Dir=In") && !narrowed
+        && rule.split('|').filter_map(|f| f.strip_prefix("App=")).any(|a| a.to_lowercase() == program.to_lowercase())
+}
+
+fn program() -> PathBuf {
+    let p = server_path(&dir());
+    std::path::absolute(&p).unwrap_or(p)
+}
+
+/// Whether the server can be started without Windows asking anything (always so where there's no such firewall).
+pub fn shielded() -> bool {
+    let program = program().to_string_lossy().into_owned();
+    rules().is_none_or(|r| r.iter().any(|r| blocks(r, &program)))
+}
+
+/// Block it in Windows Firewall, with Windows asking for an administrator. Fine to call when it's done already.
+pub async fn shield() -> Result<String> {
+    let done = "Speech stays on this PC only";
+    if shielded() {
+        return Ok(done.into());
+    }
+    hub().log(ASKING);
+    crate::downloads::line(ASKING);
+    tokio::time::sleep(Duration::from_millis(1500)).await; // (long enough to be read)
+    add_rule(&program()).await?;
+    hub().event(serde_json::json!({"k": "state"}));
+    if !shielded() {
+        bail!("{REFUSED}");
+    }
+    Ok(done.into())
+}
+
+async fn add_rule(program: &Path) -> Result<()> {
+    if let Some(f) = stand_in() {
+        // (a test says no by leaving a file beside it)
+        if !f.with_extension("no").exists() {
+            let mut all = std::fs::read_to_string(&f)?;
+            all.push_str(&format!("v2.31|Action=Block|Active=TRUE|Dir=In|App={}|Name=test|\n", program.display()));
+            std::fs::write(&f, all)?;
+        }
+        return Ok(());
+    }
+    // the program's path goes in by the environment, so nothing in it is ever read as part of the script
+    // netsh is the part that gets an administrator's rights, so both come from the folder Windows itself names
+    let system = system_folder();
+    let script = "$q=[char]34; $a='advfirewall firewall add rule name='+$q+'DeskBudai speech (this PC only)'+$q+' dir=in action=block profile=any enable=yes program='+$q+$env:DESKBUDAI_PROGRAM+$q; \
+                  try { $p=Start-Process -FilePath $env:DESKBUDAI_NETSH -ArgumentList $a -Verb RunAs -WindowStyle Hidden -Wait -PassThru -ErrorAction Stop; exit $p.ExitCode } catch { exit 3 }";
+    let mut c = tokio::process::Command::new(if cfg!(windows) { system.join(r"WindowsPowerShell\v1.0\powershell.exe") } else { "powershell".into() });
+    c.args(["-NoProfile", "-NonInteractive", "-Command", script]).env("DESKBUDAI_PROGRAM", program).env("DESKBUDAI_NETSH", system.join("netsh.exe")).stdin(std::process::Stdio::null());
+    #[cfg(windows)]
+    c.creation_flags(0x0800_0000); // no window
+    if !c.output().await.context("couldn't ask Windows")?.status.success() {
+        bail!("{REFUSED}");
+    }
+    Ok(())
+}
+
+/// Windows' own System32, asked of Windows: not whatever the environment says it is.
+fn system_folder() -> PathBuf {
+    #[cfg(windows)]
+    {
+        use std::os::windows::ffi::OsStringExt;
+        let mut buf = [0u16; 260];
+        // SAFETY: the buffer is ours, and Windows is told how long it is
+        let n = unsafe { windows::Win32::System::SystemInformation::GetSystemDirectoryW(Some(&mut buf)) } as usize;
+        if n > 0 && n < buf.len() {
+            return std::ffi::OsString::from_wide(&buf[..n]).into();
+        }
+    }
+    r"C:\Windows\System32".into()
 }
 
 /// Unpack what's wanted from a download into a folder of its own, and move it into place only when all of it is out.
@@ -83,8 +189,11 @@ pub async fn install() -> Result<String> {
         bail!("the Parakeet installer downloads Windows programs");
     }
     if installed() {
+        shield().await?;
         return Ok("Parakeet was already there".into());
     }
+    // asked first, while whoever pressed Download is still there, and before anything is fetched
+    shield().await?;
     let from = base("DESKBOT_PARAKEET_URL", RELEASES);
     close();
     let program = server_path(&dir()).is_file();
@@ -114,6 +223,9 @@ async fn alive() -> bool {
 }
 
 async fn ensure() -> Result<()> {
+    if !shielded() {
+        bail!("Parakeet isn't blocked from the network yet");
+    }
     if alive().await {
         return Ok(());
     }
@@ -171,15 +283,15 @@ pub fn warm() {
     });
 }
 
-/// Close it when nobody has asked anything for a while: the model takes a lot of memory.
+/// Close it when nobody has asked anything for a while: the model takes a lot of memory. And at once if it isn't
+/// blocked from the network (the rule taken away, or one left running by an older version).
 pub async fn rest(after: Duration) {
-    if WANTED.lock().unwrap().is_some_and(|t| t.elapsed() < after) {
+    let idle = WANTED.lock().unwrap().is_none_or(|t| t.elapsed() >= after);
+    if !(CHILD.lock().unwrap().is_some() || alive().await) || !idle && shielded() {
         return;
     }
-    if CHILD.lock().unwrap().is_some() || alive().await {
-        let _ = tokio::task::spawn_blocking(close).await;
-        info!("questions: Parakeet is resting until the next one");
-    }
+    let _ = tokio::task::spawn_blocking(close).await;
+    info!("questions: Parakeet is closed until the next one");
 }
 
 /// Stop it, including one left from an earlier run.
@@ -255,6 +367,16 @@ mod tests {
         let pcm = [16384i16.to_le_bytes(), (-32768i16).to_le_bytes()].concat();
         assert_eq!(ask(&url, &pcm, 16000).await.unwrap(), "Open Steam.");
         server.await.unwrap();
+    }
+
+    #[test]
+    fn only_a_rule_for_every_network_counts() {
+        let p = r"C:\Users\A B\parakeet\bin\server.exe";
+        let ours = format!("v2.31|Action=Block|Active=TRUE|Dir=In|App={}|Name=DeskBudai speech (this PC only)|", p.to_lowercase());
+        assert!(blocks(&ours, p));
+        for (was, now) in [("Action=Block", "Action=Allow"), ("Active=TRUE", "Active=FALSE"), ("Dir=In", "Dir=Out"), ("Dir=In", "Dir=In|Profile=Public"), ("Dir=In", "Dir=In|Protocol=6"), ("Dir=In", "Dir=In|LA6=fe80::1"), ("Dir=In", "Dir=In|IFType=Lan"), ("Dir=In", "Dir=In|Svc=x"), ("server.exe", "other.exe")] {
+            assert!(!blocks(&ours.replace(was, now), p), "{now}");
+        }
     }
 
     #[test]

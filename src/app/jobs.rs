@@ -17,7 +17,7 @@ pub(crate) async fn post_build(Json(v): Json<Value>) -> Response {
 pub(crate) fn start_job(what: &str) -> Result<bool> {
     let what = what.to_string();
     let install = what.strip_prefix("install_").map(String::from);
-    if !["bridge", "flash", "ota", "fw", "update", "addbot"].contains(&what.as_str()) && !install.as_deref().is_some_and(|w| w == "speech" || w == "parakeet" || w == "ollama" || crate::install::tool_steps(w).is_some()) {
+    if !["bridge", "flash", "ota", "fw", "update", "addbot", "speech_firewall"].contains(&what.as_str()) && !install.as_deref().is_some_and(|w| w == "speech" || w == "parakeet" || w == "ollama" || crate::install::tool_steps(w).is_some()) {
         bail!("unknown build");
     }
     {
@@ -63,6 +63,7 @@ pub(crate) fn start_job(what: &str) -> Result<bool> {
             "update" => crate::update::install().await,
             "install_speech" => crate::install::speech().await,
             "install_parakeet" => crate::parakeet::install().await,
+            "speech_firewall" => crate::parakeet::shield().await,
             "install_ollama" => crate::ollama::install().await,
             w => install_tool(w.trim_start_matches("install_")).await,
         }

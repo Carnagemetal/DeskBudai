@@ -22,7 +22,7 @@ use windows::Win32::Graphics::Gdi::*;
 use windows::Win32::Media::{timeBeginPeriod, timeEndPeriod};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::HiDpi::*;
-use windows::Win32::UI::Input::KeyboardAndMouse::{ReleaseCapture, SetCapture};
+use windows::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, ReleaseCapture, SetCapture, VK_LBUTTON, VK_RBUTTON};
 use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::{PCWSTR, w};
 
@@ -854,10 +854,15 @@ impl Shell {
     }
     /// The one the others go with has moved: they come along.
     fn bring_others(&self, e: &Engine) {
-        let (Some(g), Some((x, y))) = (e.team.hosting(), e.team.cell(&e.team.me)) else { return };
-        if self.chat.is_some() || self.spring.is_some() {
+        if e.team.hosting().is_none() || self.chat.is_some() || self.spring.is_some() {
             return;
         }
+        self.place_others(e);
+    }
+    /// Every other one of the group goes to its place beside this one. Always a place, never a step: a window that hasn't
+    /// taken the last move yet would lose it, and they'd come apart.
+    fn place_others(&self, e: &Engine) {
+        let (Some(g), Some((x, y))) = (e.team.group(), e.team.cell(&e.team.me)) else { return };
         let r = self.rect();
         let side = r.right - r.left - 2 * self.margin();
         for c in g.cells.iter().filter(|c| c.0 != e.team.me) {
@@ -869,17 +874,9 @@ impl Shell {
         }
     }
     /// One that's joined to others is dragged: they all move, itself too.
-    fn move_group(&self, e: &Engine, dx: i32, dy: i32) {
-        let Some(g) = e.team.group() else { return };
-        for c in &g.cells {
-            let h = if c.0 == e.team.me { Some(self.h) } else { sibling(&c.0, e.size(), e.edge()).map(|s| s.0) };
-            let mut r = RECT::default();
-            unsafe {
-                if let Some(h) = h.filter(|h| GetWindowRect(*h, &mut r).is_ok()) {
-                    let _ = SetWindowPos(h, None, r.left + dx, r.top + dy, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS);
-                }
-            }
-        }
+    fn move_group(&self, e: &Engine, x: i32, y: i32) {
+        self.move_to(x, y);
+        self.place_others(e);
     }
     /// The one the others go with has to have its middle on a screen: if it was dragged off by another of them, they all
     /// come back.
@@ -893,7 +890,8 @@ impl Shell {
             let _ = GetMonitorInfoW(MonitorFromWindow(h, MONITOR_DEFAULTTONEAREST), &mut mi);
             let a = mi.rcWork;
             let to = (at.0.min(a.right - side).max(a.left), at.1.min(a.bottom - side).max(a.top));
-            self.move_group(e, to.0 - at.0, to.1 - at.1);
+            let r = self.rect();
+            self.move_group(e, r.left + to.0 - at.0, r.top + to.1 - at.1);
         }
     }
     /// It's wanted here and now: home at once from whatever they were showing together. The others are told, and follow.
@@ -912,7 +910,11 @@ impl Shell {
     fn keep_place(&mut self, e: &Engine, now: u64) {
         let was = std::mem::replace(&mut self.cells, e.team.group().map_or(vec![], |g| g.cells.clone()));
         // (they're being knocked about: it's put back when that's over)
-        if e.grp.shaking() || self.shook != (0, 0) || e.upd.left_out(now) {
+        // (another of them has the whole group on the mouse: that one puts everyone in place, and going after the box's
+        // one, which may not have got there yet, would pull against it)
+        // (either button: they're the other way round for a left-handed mouse)
+        let hauled = e.grp.hauled() && [VK_LBUTTON, VK_RBUTTON].iter().any(|k| unsafe { GetAsyncKeyState(k.0 as i32) } < 0);
+        if hauled || e.grp.shaking() || self.shook != (0, 0) || e.upd.left_out(now) {
             return;
         }
         let Some(g) = e.team.guest().filter(|_| self.drag.is_none() && self.chat.is_none() && self.spring.is_none()) else {
@@ -3103,7 +3105,7 @@ fn main_loop(sh: &mut Shell, e: &mut Engine, ask: &mut Ask, bub: &mut Bubbles, s
             if sh.drag.is_some_and(|d| d.2) {
                 if (x, y) != (r.left, r.top) {
                     if e.team.guest().is_some() && sh.chat.is_none() {
-                        sh.move_group(e, x - r.left, y - r.top); // they go together
+                        sh.move_group(e, x, y); // they go together
                     } else {
                         sh.move_to(x, y);
                         sh.bring_others(e);

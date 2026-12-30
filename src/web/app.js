@@ -1258,10 +1258,21 @@ $("vquiet").onchange = (e) => { S.voice.quiet_controls = e.target.checked; queue
 $("vcmd").onchange = (e) => { S.voice.commands = e.target.checked; queueSave({voice: {commands: e.target.checked}}, 0); };
 $("speak").onchange = (e) => queueSave({voice: {speak: e.target.value}}, 0);
 $("sttWith").onchange = (e) => queueSave({voice: {questions_with: e.target.value}}, 0);
-$("pkGet").onclick = async () => {
-  try { await api("/api/build", {what: "install_parakeet"}); }
+// Windows asks for an administrator to block the speech program from the network, so say why first
+const PK_WHY = "Windows will ask permission so speech stays on this PC only.";
+async function pkRun(what) {
+  try { await api("/api/build", {what}); }
   catch (e) { $("pkState").textContent = e.message; }
-};
+}
+$("pkGet").onclick = () => { if (confirm(PK_WHY)) pkRun("install_parakeet"); };
+$("pkAllow").onclick = () => { if (confirm(PK_WHY)) pkRun("speech_firewall"); };
+/** A PC that already has Parakeet is asked once, when the page is opened; the button stays for later. */
+let pkAsked = false;
+function pkOffer() {
+  if (pkAsked || !S.voice.parakeet_ask || S.job || localStorage.getItem("pkAsked")) return;
+  pkAsked = true;
+  setTimeout(() => { localStorage.setItem("pkAsked", "1"); if (confirm(PK_WHY)) pkRun("speech_firewall"); }, 800);
+}
 $("voice").onchange = (e) => queueSave({voice: {voice: e.target.value}}, 0);
 /** Where each kind of sound plays now, whichever way it was chosen. */
 function mixNow() { const v = S.voice, o = v.output || "bot"; return o === "mixed" ? {speech: "pc", listen: "bot", alerts: "bot", ...(v.mix || {})} : o === "both" ? {speech: "both", listen: "bot", alerts: "bot"} : {speech: o, listen: o, alerts: o}; }
@@ -1335,6 +1346,7 @@ function renderDevice() {
 const vLabel = (x) => x.name + " \u00b7 " + (x.quality || "").replace("x_low", "extra low");
 function renderVoice() {
   $("sttWith").value = S.voice.questions_with || "parakeet";
+  pkOffer();
   $("speak").value = S.voice.speak; $("pace").value = S.voice.pace || 1.12; paceLabel();
   renderOut();
   $("pcVol").value = S.voice.pc_volume ?? 1; pcVolLabel(); $("langs").checked = S.voice.languages !== false;

@@ -18,6 +18,19 @@ The big additions since 0.9.29:
 - **Everyday:** routines, NFC tags, Morning Briefing, Quiet Hours, Backup and Restore.
 - **Fun:** hundreds of new animations for the chat box, groups of Companions, messages and updates.
 
+## [0.12.5] - 2026-12-30
+
+### App
+
+**Fixed**
+- Disconnect now waits until slow Companions have been told to close.
+- Tighter checks on the firewall rule that keeps speech on this PC.
+
+### Firmware
+
+**Fixed**
+- The vibration motor is stopped before the bot restarts.
+
 ## [0.12.4] - 2026-12-30
 
 ### App

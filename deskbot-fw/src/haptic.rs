@@ -108,6 +108,14 @@ impl Motor {
         self.out = Some(c);
         Some(())
     }
+    /// Still, before the bot restarts: left running, it could carry on until the bot is back.
+    pub fn stop(&mut self) {
+        NEXT.store(0, Relaxed);
+        (self.play.what, self.level) = (0, 0);
+        if let Some(c) = &self.out {
+            let _ = c.set_duty(0);
+        }
+    }
     /// Once for each frame.
     pub fn run(&mut self, now: u64, m: &crate::model::Motor, tries: u32) {
         ALERTS.store(m.on && m.alerts, Relaxed);

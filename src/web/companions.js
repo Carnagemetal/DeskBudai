@@ -88,6 +88,7 @@
     r.append(eyeDrop(c, r), tiltDrop(c));
     const s = sw(c.name + " on the desktop", !!((d.all ?? d.on) && (c.on || !on)), (yes) => { if (yes && d.all != null) d.all = true; act({op: "set", id: c.id, on: yes}).then((ok) => { if (ok && !many()) d.on = yes; draw(true); }); }, !d.supported);
     r.append(el("div", "wcon", el("b", "", "On Desktop"), s));
+    r.append(el("div", "wcon", el("b", "", "Now Playing Banner"), sw(c.name + "'s Now Playing Banner", c.banner !== false, (on) => act({op: "set", id: c.id, banner: on}))));
     if (c.id !== "desk") r.append(btn("Remove", () => { if (confirm("Remove " + c.name + "?\n\nIts settings go. Its chats stay in this PC's DeskBudai folder.")) act({op: "remove", id: c.id}); }, "danger wcrm"));
     return r;
   }
@@ -109,7 +110,7 @@
       line("Talk to One by Name", "“" + other.name + ", what's the weather?” Say no name and the main one answers.", sw("Talk to One by Name", o.by_name !== false, (on) => act({op: "options", by_name: on}), !many())),
       line("Separate Chats", "Each keeps its own conversation and history.", sw("Separate Chats", o.separate !== false, (on) => act({op: "options", separate: on}), !many())),
       line("Start With Windows", "They come back by themselves when you sign in to this PC.", start)),
-      el("p", "hint", "Drag one against another and they join, with one chat window between them. Drag it away to split them again. They only join on this PC's screen."));
+      el("p", "hint", "Drag one against another and they join, with one chat window between them. Drag it away to split them again. They only join on this PC's screen. Joined, only the main one shows the Now Playing banner."));
     pick();
     const f = k && [...box.querySelectorAll("[data-k]"), ...picker.querySelectorAll("[data-k]")].find((x) => x.dataset.k === k); if (f) f.focus();
   }

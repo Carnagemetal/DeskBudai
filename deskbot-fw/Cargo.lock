@@ -421,7 +421,7 @@ dependencies = [
 
 [[package]]
 name = "deskbot-fw"
-version = "0.12.3"
+version = "0.12.5"
 dependencies = [
  "allocator-api2",
  "chacha20poly1305",

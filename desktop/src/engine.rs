@@ -1763,6 +1763,12 @@ impl Engine {
         let set = self.prefs.anim.clone();
         if self.calm() { set.calm() } else { set }
     }
+    /// Where the banner isn't wanted, what's playing stays on its own page only.
+    fn hush_banner(&mut self) {
+        if let Some(n) = self.snap.np.as_mut().filter(|_| !self.team.banner_here()) {
+            (n.face, n.marquee) = (false, false);
+        }
+    }
     /// Someone has joined, left, or been picked in the shared box. The one that has that box keeps the group's chat apart from
     /// its own, which comes back when they split.
     fn set_team(&mut self, t: crate::team::Team) {
@@ -1777,7 +1783,14 @@ impl Engine {
             // (and its box, if that's open already, turns to its jobs)
             self.jobs.ui.tab = true;
         }
+        let banner = self.team.banner_here();
         self.team = t;
+        if banner != self.team.banner_here() {
+            // (a new look at what's playing, and a new picture)
+            self.snap.ver = self.snap.ver.wrapping_sub(1);
+            self.still = None;
+            self.ui.invalidate();
+        }
         // (kept, for the next time it starts)
         self.prefs.calm = self.team.task.as_ref().is_some_and(|t| t.calm);
         let host = self.team.hosting().is_some();
@@ -2132,6 +2145,7 @@ impl Engine {
         if net::with(|s| s.ver) != self.snap.ver {
             self.snap = net::with(|s| s.clone());
             self.mail = std::mem::take(&mut self.snap.mail);
+            self.hush_banner();
         }
         self.bat(now);
         // (with the box open Intercom's card is in the conversation, not on the small screen)

@@ -1293,6 +1293,37 @@ fn face_comes_back() {
     assert!((0..6).any(|_| white(&run(&mut e)) > before / 2));
 }
 
+/// The Now Playing banner: off where it's been switched off, and of those joined together only on the main one.
+#[test]
+fn banner_on_the_main_one() {
+    let team = |me: &str, host: &str, off: &str| crate::team::Team::read(&crate::json::parse(&format!(r#"{{"me":"{me}","list":[{{"id":"desk","main":true}},{{"id":"desk2"}},{{"id":"desk3"}},{{"id":"desk4"}}],"groups":[{{"cells":[["desk",0,0],["desk2",1,0]],"host":"{host}"}},{{"cells":[["desk3",0,0],["desk4",1,0]],"host":"desk4"}}],"no_banner":[{off}]}}"#)).unwrap());
+    // (the main one, even where the box is another's; the one with the box in a group without it)
+    assert!(team("desk", "desk2", "").banner_here() && !team("desk2", "desk2", "").banner_here());
+    assert!(team("desk4", "desk", "").banner_here() && !team("desk3", "desk", "").banner_here());
+    assert!(!team("desk", "desk", r#""desk""#).banner_here() && !team("desk2", "desk", r#""desk""#).banner_here());
+    let _alone = alone();
+    let mut e = Engine::new(Prefs { playful: false, follow_pointer: false, ..Prefs::default() });
+    net::change(|s| s.link = net::Link::Online);
+    let mut now = 0;
+    let mut run = |e: &mut Engine| {
+        for _ in 0..40 {
+            now += 33;
+            e.tick(now, None);
+        }
+        e.screen.pm.data().to_vec()
+    };
+    let white = |p: &[u8]| p.chunks_exact(4).filter(|c| c[0] > 200 && c[1] > 200 && c[2] > 200).count();
+    let before = white(&run(&mut e));
+    msg(r#"{"t":"np","on":true,"mode":"face","face":true,"always":false,"song":"A Song","artist":"Someone","album":"","playing":true,"pos":1000,"dur":200000}"#);
+    assert!(white(&run(&mut e)) < before / 2);
+    // switched off: the face is back, though the song plays on; on again: the song is back
+    msg(r#"{"t":"companions","me":"desk","list":[],"groups":[],"no_banner":["desk"]}"#);
+    assert!(white(&run(&mut e)) > before / 2);
+    msg(r#"{"t":"companions","me":"desk","list":[],"groups":[],"no_banner":[]}"#);
+    assert!(white(&run(&mut e)) < before / 2);
+    msg(r#"{"t":"np","on":false}"#);
+}
+
 /// The app being updated shows on the companion: it follows how much is likely in, makes way for being used, and shows
 /// off the new version once it's back. A film of it: `UPGRADE=folder` as above (`app-<style>.raw`).
 #[test]

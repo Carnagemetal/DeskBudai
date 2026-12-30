@@ -28,7 +28,7 @@ def wait(f,s=12):
     return False
 D=lambda: api('/api/downloads')
 with sync_playwright() as p:
-    b=p.chromium.launch(); er=[]; pg=b.new_page(viewport={'width':1211,'height':900},locale='en-GB'); pg.on('pageerror',lambda e:er.append(str(e))); w=pg.wait_for_timeout; T=pg.inner_text
+    b=p.chromium.launch(); er=[]; pg=b.new_page(viewport={'width':1211,'height':900},locale='en-GB'); pg.on('pageerror',lambda e:er.append(str(e))); pg.on('dialog',lambda d:d.accept()); w=pg.wait_for_timeout; T=pg.inner_text
     page=lambda: (pg.click('nav button[data-s=device]'),w(300),pg.click('#subs-device button:has-text("Downloads")'),w(400))
     shot=lambda n: os.environ.get('SHOTS') and pg.screenshot(path=f"{os.environ['SHOTS']}/{n}.png")
     pg.goto(B); w(2300); page(); ok('nothing yet','Nothing is downloading' in T('#devDown') and 'Waiting' not in T('#devDown') and 'Finished' not in T('#devDown'))

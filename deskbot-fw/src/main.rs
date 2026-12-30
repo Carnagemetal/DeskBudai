@@ -884,6 +884,7 @@ async fn main(spawner: embassy_executor::Spawner) -> ! {
                         // Keyboard Mode's other way back, in case the screen can't be used
                         if away && b == Btn::Boot && now.saturating_sub(t0) >= 5000 {
                             if let Some(st) = store.as_mut() {
+                                motor.stop();
                                 change_mode(false, st, &prefs, &mut panel).await;
                             }
                         }
@@ -933,6 +934,7 @@ async fn main(spawner: embassy_executor::Spawner) -> ! {
                     }
                     panel.fill_rect(0, 0, W, H, BLACK);
                     embassy_time::Timer::after_millis(150).await;
+                    motor.stop();
                     esp_hal::system::software_reset();
                 }
                 Some(false) if pmu_ok => {
@@ -1203,6 +1205,7 @@ async fn main(spawner: embassy_executor::Spawner) -> ! {
                         if text.is_empty() { st.has_kept() } else { st.keep(&text) }
                     };
                     if kept {
+                        motor.stop();
                         change_mode(on, st, &prefs, &mut panel).await;
                     }
                 }
@@ -1553,6 +1556,7 @@ async fn main(spawner: embassy_executor::Spawner) -> ! {
                                 face.frame(&mut panel, now, None);
                                 embassy_time::Timer::after_millis(70).await;
                             }
+                            motor.stop();
                             esp_hal::system::software_reset();
                         }
                         Err(e) => {

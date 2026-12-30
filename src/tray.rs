@@ -147,6 +147,9 @@ mod win {
             }
             QUIT => {
                 info!("tray: disconnect asked for: stopping the bridge");
+                // the Companions close too, as from the app page: left behind they'd stay on the desktop, cut off, and
+                // get in the way of the ones the next start opens
+                crate::app::hub().close_desks();
                 crate::app::leave(0);
             }
             _ => {}

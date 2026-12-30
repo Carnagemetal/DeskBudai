@@ -742,7 +742,7 @@ dependencies = [
 
 [[package]]
 name = "deskbot-bridge"
-version = "0.12.3"
+version = "0.12.5"
 dependencies = [
  "anyhow",
  "arboard",
@@ -791,7 +791,7 @@ dependencies = [
 
 [[package]]
 name = "deskbudai-desktop"
-version = "0.12.3"
+version = "0.12.5"
 dependencies = [
  "allocator-api2",
  "anyhow",

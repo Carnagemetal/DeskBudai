@@ -73,6 +73,8 @@ pub struct Team {
     /// every task group there is, and the one it's in while that's on
     pub tasks: Vec<Task>,
     pub task: Option<InTask>,
+    /// this one's Now Playing banner has been switched off
+    pub no_banner: bool,
 }
 impl Team {
     pub fn read(v: &Json) -> Team {
@@ -109,7 +111,9 @@ impl Team {
         let task = v.get("task").and_then(|t| Some(InTask { id: t.str("id")?.into(), name: s(t, "name"), chat: s(t, "chat"), since: t.int("since").unwrap_or(0).max(0) as u64, calm: t.bool("calm") == Some(true) }));
         // (the chat's name is part of a file's: nothing but letters and digits)
         let task = task.filter(|t| !t.chat.is_empty() && t.chat.len() < 80 && t.chat.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'));
-        Team { me: s(v, "me"), list, groups, tasks, task }
+        let me = s(v, "me");
+        let no_banner = v.arr("no_banner").iter().any(|i| i.as_str() == Some(me.as_str()));
+        Team { me, list, groups, tasks, task, no_banner }
     }
     /// The task group whose chat is in this one's box: joined to others, only the one with their box has it.
     pub fn at_task(&self) -> Option<&InTask> {
@@ -135,6 +139,14 @@ impl Team {
     /// It's joined to others, and another one has the box.
     pub fn guest(&self) -> Option<&Group> {
         self.group().filter(|g| g.host != self.me)
+    }
+    /// Whether the song that's playing shows here: not if it's been switched off, and of those joined together only on the
+    /// main one (on the one with their box, in a group without it).
+    pub fn banner_here(&self) -> bool {
+        !self.no_banner && self.group().is_none_or(|g| match g.cells.iter().find(|c| self.get(&c.0).is_some_and(|m| m.main)) {
+            Some(main) => main.0 == self.me,
+            None => g.host == self.me,
+        })
     }
     /// Those in its group: the main one always first (beside the side bar), then as they've been dragged about in the chat
     /// box, else from left to right with the top row first; and whether the next message goes to that one.

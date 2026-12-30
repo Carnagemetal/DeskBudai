@@ -50,7 +50,9 @@ pub fn saw(line: &str) {
 pub fn plain(what: &str, err: &str) -> String {
     let all = format!("{}\n{}", err.to_ascii_lowercase(), TAIL.lock().unwrap().iter().cloned().collect::<Vec<_>>().join("\n"));
     let has = |a: &[&str]| a.iter().any(|x| all.contains(x));
-    if has(&["no space left", "os error 112", "not enough space"]) {
+    if err == crate::parakeet::REFUSED {
+        err.into()
+    } else if has(&["no space left", "os error 112", "not enough space"]) {
         "This PC's disk is full. Free up about 2 GB, then try again.".into()
     } else if !["install_speech", "install_parakeet", "install_ollama"].contains(&what) && has(&["access is denied", "permission denied", "failed to open serial", "can't open com"]) {
         "Another program is using the bot's USB port. Close it, then try again.".into()

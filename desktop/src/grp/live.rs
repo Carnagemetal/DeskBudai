@@ -164,6 +164,10 @@ impl Live {
     pub fn carried(&self) -> Option<(&str, &str)> {
         self.carried.as_ref().map(|c| (c.0.as_str(), c.1.as_str()))
     }
+    /// Another of the group is dragging them all.
+    pub fn hauled(&self) -> bool {
+        self.hauled.is_some()
+    }
     /// It's knocked about, so where the windows are isn't where they belong.
     pub fn shaking(&self) -> bool {
         self.game.as_ref().is_some_and(|g| matches!(g.kind, (Part::Idle, 6 | 7)))
